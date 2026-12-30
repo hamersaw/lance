@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Row ID & Lineage — Lance</title>
+<title>Row ID &amp; Lineage — Lance</title>
 
 
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/format/table/row_id_lineage/">
+
 <link rel="icon" href="../../../logo/logo.png">
 <link rel="stylesheet" href="../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../..">Home</a>
       <a class="ld-toptab" href="../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../guide/spark/">User Guide</a>
       <a class="ld-toptab active" href="../../">Specification</a>
       <a class="ld-toptab" href="../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../../integrations/">Integrations</a>
@@ -70,213 +71,464 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+          <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Specification</div>
+      
     <a href="../../">Overview</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">File Format</div>
+      
     <a href="../../file/">Specification</a>
+      
     <a href="../../file/encoding/">Encoding Strategy</a>
+      
     <a href="../../file/versioning/">Versioning</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Table Format</div>
+      
     <a href="../">Lance Table Format</a>
+      
     <a href="../schema/">Schema</a>
+      
+    <a href="../blob/">Blob v2</a>
+      
+    <a href="../table_config/">Table Config</a>
+      
     <a href="../versioning/">Versioning</a>
+      
     <a href="../transaction/">Transactions</a>
+      
     <a href="../layout/">Layout</a>
-    <a href="../branch_tag/">Branch & Tag</a>
-    <a class="active" href="./">Row ID & Lineage</a>
+      
+    <a href="../branch_tag/">Branch &amp; Tag</a>
+      
+    <a class="active" href="./">Row ID &amp; Lineage</a>
+      
     <a href="../data_overlay_file/">Data Overlay Files</a>
+      
+    <a href="../clustering/">Clustering Metadata</a>
+      
     <a href="../fragment_metadata/">Fragment Metadata Tree</a>
-    <a href="../mem_wal/">MemTable & WAL</a>
-  </div><div class="ld-sidenav__group">
+      
+    <a href="../mem_wal/">MemTable &amp; WAL</a>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Index Formats</div>
+      
     <a href="../../index/">Overview</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Scalar Indices</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Scalar Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../index/scalar/btree/">BTree</a>
+        
     <a href="../../index/scalar/bitmap/">Bitmap</a>
+        
     <a href="../../index/scalar/label_list/">Label List</a>
+        
     <a href="../../index/scalar/zonemap/">Zone Map</a>
+        
+    <a href="../../index/scalar/zone_write_seeds/">Zone Write Seeds</a>
+        
     <a href="../../index/scalar/bloom_filter/">Bloom Filter</a>
+        
     <a href="../../index/scalar/fts/">Full Text Search</a>
+        
     <a href="../../index/scalar/ngram/">N-gram</a>
+        
     <a href="../../index/scalar/minhash_lsh/">MinHash LSH (experimental)</a>
+        
     <a href="../../index/scalar/fmindex/">FM-Index</a>
+        
     <a href="../../index/scalar/rtree/">RTree</a>
+        
     <a href="../../index/scalar/json/">JSON</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Vector Indices</div>
+        
+    <a href="../../index/scalar/list_element/">List Element (experimental)</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Vector Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../index/vector/">Vector Indices</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">System Indices</div>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>System Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../index/system/frag_reuse/">Fragment Reuse</a>
+        
     <a href="../../index/system/mem_wal/">MemWAL</a>
-  </div><div class="ld-sidenav__group">
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Catalog Specs</div>
+      
     <a href="../../catalog/">Overview</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Directory Catalog</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Directory Catalog</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../catalog/dir/">Lance Directory Catalog</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">REST Catalog</div>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>REST Catalog</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../catalog/rest/">Lance REST Catalog</a>
-  </div><div class="ld-sidenav__group">
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Namespace Client Spec</div>
+      
     <a href="../../namespace/">Overview</a>
-    <a href="../../namespace/object-relationship/">Objects & Relationships</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Operations</div>
+      
+    <a href="../../namespace/object-relationship/">Objects &amp; Relationships</a>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../namespace/operations/">Overview</a>
+        
     <a href="../../namespace/operations/errors/">Errors</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Models</div>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Models</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../namespace/operations/models/">Operation Models</a>
+        
     <a href="../../namespace/operations/models/AddColumnsEntry/">AddColumnsEntry</a>
+        
     <a href="../../namespace/operations/models/AddVirtualColumnEntry/">AddVirtualColumnEntry</a>
+        
     <a href="../../namespace/operations/models/AlterColumnsEntry/">AlterColumnsEntry</a>
+        
     <a href="../../namespace/operations/models/AlterTableAddColumnsRequest/">AlterTableAddColumnsRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTableAddColumnsResponse/">AlterTableAddColumnsResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTableAlterColumnsRequest/">AlterTableAlterColumnsRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTableAlterColumnsResponse/">AlterTableAlterColumnsResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTableBackfillColumnsRequest/">AlterTableBackfillColumnsRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTableBackfillColumnsResponse/">AlterTableBackfillColumnsResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTableDropColumnsRequest/">AlterTableDropColumnsRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTableDropColumnsResponse/">AlterTableDropColumnsResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionAction/">AlterTransactionAction</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionRequest/">AlterTransactionRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionResponse/">AlterTransactionResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionSetProperty/">AlterTransactionSetProperty</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionSetStatus/">AlterTransactionSetStatus</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionUnsetProperty/">AlterTransactionUnsetProperty</a>
+        
     <a href="../../namespace/operations/models/AlterVirtualColumnEntry/">AlterVirtualColumnEntry</a>
+        
     <a href="../../namespace/operations/models/AnalyzeTableQueryPlanRequest/">AnalyzeTableQueryPlanRequest</a>
+        
     <a href="../../namespace/operations/models/AnalyzeTableQueryPlanResponse/">AnalyzeTableQueryPlanResponse</a>
+        
     <a href="../../namespace/operations/models/BatchCommitTablesRequest/">BatchCommitTablesRequest</a>
+        
     <a href="../../namespace/operations/models/BatchCommitTablesResponse/">BatchCommitTablesResponse</a>
+        
     <a href="../../namespace/operations/models/BatchCreateTableVersionsRequest/">BatchCreateTableVersionsRequest</a>
+        
     <a href="../../namespace/operations/models/BatchCreateTableVersionsResponse/">BatchCreateTableVersionsResponse</a>
+        
     <a href="../../namespace/operations/models/BatchDeleteTableVersionsRequest/">BatchDeleteTableVersionsRequest</a>
+        
     <a href="../../namespace/operations/models/BatchDeleteTableVersionsResponse/">BatchDeleteTableVersionsResponse</a>
+        
     <a href="../../namespace/operations/models/BooleanQuery/">BooleanQuery</a>
+        
     <a href="../../namespace/operations/models/BoostQuery/">BoostQuery</a>
+        
     <a href="../../namespace/operations/models/CommitTableOperation/">CommitTableOperation</a>
+        
     <a href="../../namespace/operations/models/CommitTableResult/">CommitTableResult</a>
+        
     <a href="../../namespace/operations/models/CountTableRowsRequest/">CountTableRowsRequest</a>
+        
     <a href="../../namespace/operations/models/CreateNamespaceRequest/">CreateNamespaceRequest</a>
+        
     <a href="../../namespace/operations/models/CreateNamespaceResponse/">CreateNamespaceResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableIndexRequest/">CreateTableIndexRequest</a>
+        
     <a href="../../namespace/operations/models/CreateTableIndexResponse/">CreateTableIndexResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableRequest/">CreateTableRequest</a>
+        
     <a href="../../namespace/operations/models/CreateTableResponse/">CreateTableResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableScalarIndexResponse/">CreateTableScalarIndexResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableTagRequest/">CreateTableTagRequest</a>
+        
     <a href="../../namespace/operations/models/CreateTableTagResponse/">CreateTableTagResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableVersionEntry/">CreateTableVersionEntry</a>
+        
     <a href="../../namespace/operations/models/CreateTableVersionRequest/">CreateTableVersionRequest</a>
+        
     <a href="../../namespace/operations/models/CreateTableVersionResponse/">CreateTableVersionResponse</a>
+        
     <a href="../../namespace/operations/models/DeclareTableRequest/">DeclareTableRequest</a>
+        
     <a href="../../namespace/operations/models/DeclareTableResponse/">DeclareTableResponse</a>
+        
     <a href="../../namespace/operations/models/DeleteFromTableRequest/">DeleteFromTableRequest</a>
+        
     <a href="../../namespace/operations/models/DeleteFromTableResponse/">DeleteFromTableResponse</a>
+        
     <a href="../../namespace/operations/models/DeleteTableTagRequest/">DeleteTableTagRequest</a>
+        
     <a href="../../namespace/operations/models/DeleteTableTagResponse/">DeleteTableTagResponse</a>
+        
     <a href="../../namespace/operations/models/DeregisterTableRequest/">DeregisterTableRequest</a>
+        
     <a href="../../namespace/operations/models/DeregisterTableResponse/">DeregisterTableResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeNamespaceRequest/">DescribeNamespaceRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeNamespaceResponse/">DescribeNamespaceResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeTableIndexStatsRequest/">DescribeTableIndexStatsRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeTableIndexStatsResponse/">DescribeTableIndexStatsResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeTableRequest/">DescribeTableRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeTableResponse/">DescribeTableResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeTableVersionRequest/">DescribeTableVersionRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeTableVersionResponse/">DescribeTableVersionResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeTransactionRequest/">DescribeTransactionRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeTransactionResponse/">DescribeTransactionResponse</a>
+        
     <a href="../../namespace/operations/models/DropNamespaceRequest/">DropNamespaceRequest</a>
+        
     <a href="../../namespace/operations/models/DropNamespaceResponse/">DropNamespaceResponse</a>
+        
     <a href="../../namespace/operations/models/DropTableIndexRequest/">DropTableIndexRequest</a>
+        
     <a href="../../namespace/operations/models/DropTableIndexResponse/">DropTableIndexResponse</a>
+        
     <a href="../../namespace/operations/models/DropTableRequest/">DropTableRequest</a>
+        
     <a href="../../namespace/operations/models/DropTableResponse/">DropTableResponse</a>
+        
     <a href="../../namespace/operations/models/ErrorResponse/">ErrorResponse</a>
+        
     <a href="../../namespace/operations/models/ExplainTableQueryPlanRequest/">ExplainTableQueryPlanRequest</a>
+        
     <a href="../../namespace/operations/models/ExplainTableQueryPlanResponse/">ExplainTableQueryPlanResponse</a>
+        
     <a href="../../namespace/operations/models/FragmentStats/">FragmentStats</a>
+        
     <a href="../../namespace/operations/models/FragmentSummary/">FragmentSummary</a>
+        
     <a href="../../namespace/operations/models/FtsQuery/">FtsQuery</a>
+        
     <a href="../../namespace/operations/models/GetTableStatsRequest/">GetTableStatsRequest</a>
+        
     <a href="../../namespace/operations/models/GetTableStatsResponse/">GetTableStatsResponse</a>
+        
     <a href="../../namespace/operations/models/GetTableTagVersionRequest/">GetTableTagVersionRequest</a>
+        
     <a href="../../namespace/operations/models/GetTableTagVersionResponse/">GetTableTagVersionResponse</a>
+        
     <a href="../../namespace/operations/models/Identity/">Identity</a>
+        
     <a href="../../namespace/operations/models/IndexContent/">IndexContent</a>
+        
     <a href="../../namespace/operations/models/InsertIntoTableRequest/">InsertIntoTableRequest</a>
+        
     <a href="../../namespace/operations/models/InsertIntoTableResponse/">InsertIntoTableResponse</a>
+        
     <a href="../../namespace/operations/models/JsonArrowDataType/">JsonArrowDataType</a>
+        
     <a href="../../namespace/operations/models/JsonArrowField/">JsonArrowField</a>
+        
     <a href="../../namespace/operations/models/JsonArrowSchema/">JsonArrowSchema</a>
+        
     <a href="../../namespace/operations/models/ListNamespacesRequest/">ListNamespacesRequest</a>
+        
     <a href="../../namespace/operations/models/ListNamespacesResponse/">ListNamespacesResponse</a>
+        
     <a href="../../namespace/operations/models/ListTableIndicesRequest/">ListTableIndicesRequest</a>
+        
     <a href="../../namespace/operations/models/ListTableIndicesResponse/">ListTableIndicesResponse</a>
+        
     <a href="../../namespace/operations/models/ListTableTagsRequest/">ListTableTagsRequest</a>
+        
     <a href="../../namespace/operations/models/ListTableTagsResponse/">ListTableTagsResponse</a>
+        
     <a href="../../namespace/operations/models/ListTableVersionsRequest/">ListTableVersionsRequest</a>
+        
     <a href="../../namespace/operations/models/ListTableVersionsResponse/">ListTableVersionsResponse</a>
+        
     <a href="../../namespace/operations/models/ListTablesRequest/">ListTablesRequest</a>
+        
     <a href="../../namespace/operations/models/ListTablesResponse/">ListTablesResponse</a>
+        
     <a href="../../namespace/operations/models/MatchQuery/">MatchQuery</a>
+        
     <a href="../../namespace/operations/models/MergeInsertIntoTableRequest/">MergeInsertIntoTableRequest</a>
+        
     <a href="../../namespace/operations/models/MergeInsertIntoTableResponse/">MergeInsertIntoTableResponse</a>
+        
     <a href="../../namespace/operations/models/MultiMatchQuery/">MultiMatchQuery</a>
+        
     <a href="../../namespace/operations/models/NamespaceExistsRequest/">NamespaceExistsRequest</a>
+        
     <a href="../../namespace/operations/models/PartitionField/">PartitionField</a>
+        
     <a href="../../namespace/operations/models/PartitionSpec/">PartitionSpec</a>
+        
     <a href="../../namespace/operations/models/PartitionTransform/">PartitionTransform</a>
+        
     <a href="../../namespace/operations/models/PhraseQuery/">PhraseQuery</a>
+        
     <a href="../../namespace/operations/models/QueryTableRequest/">QueryTableRequest</a>
+        
     <a href="../../namespace/operations/models/QueryTableRequestColumns/">QueryTableRequestColumns</a>
+        
     <a href="../../namespace/operations/models/QueryTableRequestFullTextQuery/">QueryTableRequestFullTextQuery</a>
+        
     <a href="../../namespace/operations/models/QueryTableRequestVector/">QueryTableRequestVector</a>
+        
     <a href="../../namespace/operations/models/RefreshMaterializedViewRequest/">RefreshMaterializedViewRequest</a>
+        
     <a href="../../namespace/operations/models/RefreshMaterializedViewResponse/">RefreshMaterializedViewResponse</a>
+        
     <a href="../../namespace/operations/models/RegisterTableRequest/">RegisterTableRequest</a>
+        
     <a href="../../namespace/operations/models/RegisterTableResponse/">RegisterTableResponse</a>
+        
     <a href="../../namespace/operations/models/RenameTableRequest/">RenameTableRequest</a>
+        
     <a href="../../namespace/operations/models/RenameTableResponse/">RenameTableResponse</a>
+        
     <a href="../../namespace/operations/models/RestoreTableRequest/">RestoreTableRequest</a>
+        
     <a href="../../namespace/operations/models/RestoreTableResponse/">RestoreTableResponse</a>
+        
     <a href="../../namespace/operations/models/StringFtsQuery/">StringFtsQuery</a>
+        
     <a href="../../namespace/operations/models/StructuredFtsQuery/">StructuredFtsQuery</a>
+        
     <a href="../../namespace/operations/models/TableBasicStats/">TableBasicStats</a>
+        
     <a href="../../namespace/operations/models/TableExistsRequest/">TableExistsRequest</a>
+        
     <a href="../../namespace/operations/models/TableVersion/">TableVersion</a>
+        
     <a href="../../namespace/operations/models/TagContents/">TagContents</a>
+        
     <a href="../../namespace/operations/models/UpdateTableRequest/">UpdateTableRequest</a>
+        
     <a href="../../namespace/operations/models/UpdateTableResponse/">UpdateTableResponse</a>
+        
     <a href="../../namespace/operations/models/UpdateTableSchemaMetadataRequest/">UpdateTableSchemaMetadataRequest</a>
+        
     <a href="../../namespace/operations/models/UpdateTableSchemaMetadataResponse/">UpdateTableSchemaMetadataResponse</a>
+        
     <a href="../../namespace/operations/models/UpdateTableTagRequest/">UpdateTableTagRequest</a>
+        
     <a href="../../namespace/operations/models/UpdateTableTagResponse/">UpdateTableTagResponse</a>
+        
     <a href="../../namespace/operations/models/VersionRange/">VersionRange</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Supported Catalogs</div>
+      </div>
+    </details>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Supported Catalogs</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../namespace/supported-catalogs/">Overview</a>
+        
     <a href="../../namespace/supported-catalogs/lance-dir/">Lance Directory Catalog</a>
+        
     <a href="../../namespace/supported-catalogs/lance-rest/">Lance REST Catalog</a>
+        
     <a href="../../namespace/supported-catalogs/gravitino/">Apache Gravitino</a>
+        
     <a href="../../namespace/supported-catalogs/hive2/">Apache Hive MetaStore V2</a>
+        
     <a href="../../namespace/supported-catalogs/hive3/">Apache Hive MetaStore V3</a>
+        
     <a href="../../namespace/supported-catalogs/iceberg/">Apache Iceberg REST Catalog</a>
+        
     <a href="../../namespace/supported-catalogs/polaris/">Apache Polaris</a>
+        
     <a href="../../namespace/supported-catalogs/glue/">AWS Glue</a>
+        
     <a href="../../namespace/supported-catalogs/biglake/">Google BigLake</a>
+        
     <a href="../../namespace/supported-catalogs/dataproc/">Google Dataproc</a>
+        
     <a href="../../namespace/supported-catalogs/onelake/">Microsoft OneLake</a>
+        
     <a href="../../namespace/supported-catalogs/unity/">Unity Catalog</a>
+        
     <a href="../../namespace/supported-catalogs/template/">Template</a>
+      </div>
+    </details>
   </div>
     </aside>
 
@@ -285,7 +537,7 @@
         <span>Docs</span>
         <span>/</span><span>Specification</span>
         <span>/</span><span>Table Format</span>
-        <span>/</span><b>Row ID & Lineage</b>
+        <span>/</span><b>Row ID &amp; Lineage</b>
       </div>
 
       <article class="ld-article">
@@ -387,15 +639,13 @@ Used for new fragments where row IDs are assigned sequentially.</p>
 <details>
 <summary>Range protobuf message</summary>
 
-<div class="language-protobuf highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">Range</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="c1">// The width of each decompressed value. Must be 32 or 64.</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="kt">uint64</span><span class="w"> </span><span class="na">uncompressed_bits_per_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="c1">// The first value in the sequence.</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="kt">uint64</span><span class="w"> </span><span class="na">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="c1">// The positive difference between adjacent values.</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="kt">uint64</span><span class="w"> </span><span class="na">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">}</span>
+<div class="language-protobuf highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="w">    </span><span class="c1">/// A range of u64 values.</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="kd">message</span><span class="w"> </span><span class="nc">Range</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="c1">/// The start of the range, inclusive.</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">        </span><span class="kt">uint64</span><span class="w"> </span><span class="na">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">        </span><span class="c1">/// The end of the range, exclusive.</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">        </span><span class="kt">uint64</span><span class="w"> </span><span class="na">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="p">}</span>
 </span></code></pre></div>
 
 </details>
@@ -426,7 +676,7 @@ Used for fragments with sparse deletions where maintaining the range is efficien
 
 <h5 id="range-with-bitmap-dense-deletions">Range with Bitmap (Dense Deletions)<a class="headerlink" href="#range-with-bitmap-dense-deletions" title="Permanent link">&para;</a></h5>
 <p>For sorted values with many gaps.
-The bitmap encodes 8 values per byte, with the most significant bit representing the first value.
+The bitmap encodes 8 values per byte, with the least significant bit representing the first value.
 Used for fragments with dense deletion patterns.</p>
 <details>
 <summary>RangeWithBitmap protobuf message</summary>
@@ -439,13 +689,12 @@ Used for fragments with dense deletion patterns.</p>
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="cm">/* A bitmap of the values in the range. The bitmap is a sequence of bytes,</span>
 </span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="cm">     * where each byte represents 8 values. The first byte represents values</span>
 </span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="cm">     * start to start + 7, the second byte represents values start + 8 to</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="cm">     * start + 15, and so on. The most significant bit of each byte represents</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="cm">     * the first value in the range, and the least significant bit represents</span>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="cm">     * the last value in the range. If the bit is set, the value is in the</span>
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="cm">     * range; if it is not set, the value is not in the range.</span>
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="cm">     */</span>
-</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">    </span><span class="kt">bytes</span><span class="w"> </span><span class="na">bitmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
-</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="p">}</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="cm">     * start + 15, and so on. Within each byte, the least significant bit</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="cm">     * represents the first of its eight values. A set bit means the value</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="cm">     * is present.</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="cm">     */</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="kt">bytes</span><span class="w"> </span><span class="na">bitmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">}</span>
 </span></code></pre></div>
 
 </details>
@@ -576,43 +825,54 @@ flag does not opt a table into spilling.</p>
 </details>
 
 <h3 id="row-id-index">Row ID Index<a class="headerlink" href="#row-id-index" title="Permanent link">&para;</a></h3>
-<h4 id="construction">Construction<a class="headerlink" href="#construction" title="Permanent link">&para;</a></h4>
-<p>The row ID index is built at table load time by aggregating row ID sequences from all fragments:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>For each fragment F with ID f:
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  For each (position p, row_id r) in F.row_id_sequence:
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    index[r] = (f, p)
-</span></code></pre></div>
-<p>This creates a mapping from row ID to current row address.</p>
+<p>Row ID resolution maps a stable row ID to its live physical row address in a chosen
+dataset snapshot. The format does not require readers to build a complete mapping
+when opening the table.</p>
+<h4 id="persisted-reverse-lookup">Persisted Reverse Lookup<a class="headerlink" href="#persisted-reverse-lookup" title="Permanent link">&para;</a></h4>
+<p>An ordinary <a href="../../index/scalar/btree/#stable-row-id-reverse-lookup">BTree index</a>
+may index the logical <code>_rowid</code> field, using reserved field ID <code>-3</code> in its index
+metadata. This field has the same identity for inline and spilled row-ID sequences
+and does not become part of the user schema. The BTree stores stable IDs as keys
+and physical addresses as payloads, using its existing address-domain format.</p>
+<p>The index is optional and may cover only part of the table. Readers resolve any
+remaining fragments through their row-ID sequences, including hidden columns.
+An index miss alone cannot distinguish an absent row from an uncovered row.</p>
+<h4 id="in-memory-construction">In-Memory Construction<a class="headerlink" href="#in-memory-construction" title="Permanent link">&para;</a></h4>
+<p>An in-memory reverse index may instead be derived from the snapshot's fragment
+sequences. For each fragment, the reader pairs each row's position with its stable
+ID, excludes positions marked deleted, and maps each remaining ID to that
+fragment and position. This is a reader implementation, not a separate persisted
+index format. It remains valid for existing tables and historical readers.</p>
 <h4 id="index-invalidation-with-updates">Index Invalidation with Updates<a class="headerlink" href="#index-invalidation-with-updates" title="Permanent link">&para;</a></h4>
-<p>When rows are updated and stable row IDs are enabled, the row ID index for a given dataset version only contains mappings for live physical rows. Tombstoned rows are excluded using deletion vectors, and logical row IDs whose contents have changed simply map to new row addresses.</p>
-<p><strong>Example Scenario:</strong></p>
+<p>When an update moves a row, the new physical row keeps its stable ID and the old
+physical row is tombstoned. Resolution in the new snapshot must return only the
+new live address. An in-memory index can exclude the old address during
+construction; an immutable BTree can retain it on disk and exclude it during
+lookup. Both must apply the selected snapshot's deletion and coverage metadata.
+Historical snapshots continue to resolve using their own data and index state.</p>
+<p>For example, with addresses written as <code>(fragment_id, row_offset)</code>:</p>
 <ol>
-<li>Initial state (version V): Fragment 1 contains rows with IDs <code>[1, 2, 3]</code> at offsets <code>[0, 1, 2]</code>.</li>
-<li>An update operation modifies the row with <code>_rowid = 2</code>:<ul>
-<li>A new fragment 2 is created with a row for <code>_rowid = 2</code> at offset <code>0</code>.</li>
-<li>In fragment 1, the original physical row at offset <code>1</code> is marked deleted in the deletion vector.</li>
-</ul>
-</li>
-<li>Row ID index in version V+1:<ul>
-<li><code>1 → (1, 0)</code> ✓ Valid</li>
-<li><code>2 → (2, 0)</code> ✓ Valid (updated row in fragment 2)</li>
-<li><code>3 → (1, 2)</code> ✓ Valid</li>
-</ul>
-</li>
+<li>In version V, fragment 1 contains row IDs <code>[1, 2, 3]</code> at offsets <code>[0, 1, 2]</code>.</li>
+<li>An update writes the row with <code>_rowid = 2</code> to fragment 2 at offset <code>0</code> and marks
+    its old position <code>(1, 1)</code> deleted in the deletion vector.</li>
+<li>In version V+1, row IDs <code>1</code>, <code>2</code>, and <code>3</code> resolve to <code>(1, 0)</code>, <code>(2, 0)</code>, and
+    <code>(1, 2)</code>, respectively.</li>
 </ol>
-<p>The address <code>(1, 1)</code> is no longer reachable via the row ID index because it is filtered out by the deletion vector when the index is constructed.</p>
+<p>An immutable BTree may still contain the old entry for row ID <code>2</code> at <code>(1, 1)</code>, but
+the deletion vector excludes it from version V+1 lookups. Version V still resolves
+row ID <code>2</code> to <code>(1, 1)</code>.</p>
 <h4 id="fragment-bitmaps-for-index-masking">Fragment Bitmaps for Index Masking<a class="headerlink" href="#fragment-bitmaps-for-index-masking" title="Permanent link">&para;</a></h4>
 <p>Secondary indices use fragment bitmaps to track which row IDs remain valid:</p>
 <p><strong>Without Row Updates:</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>String Index on column "str":
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  Fragment Bitmap: {1, 2}  (covers fragments 1 and 2)
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  All indexed row addresses are valid
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>String Index on column "str":
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  Fragment Bitmap: {1, 2}  (covers fragments 1 and 2)
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  All indexed row addresses are valid
 </span></code></pre></div>
 <p><strong>With Row Updates:</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Vector Index on column "vec":
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>  Fragment Bitmap: {1}  (only fragment 1)
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>  The row with _rowid = 2 was updated, so the index entry that points to its old physical address is stale
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>  Index queries filter out the stale address using deletion vectors while returning the row at its new address
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Vector Index on column "vec":
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  Fragment Bitmap: {1}  (only fragment 1)
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  The row with _rowid = 2 was updated, so the index entry that points to its old physical address is stale
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  Index queries filter out the stale address using deletion vectors while returning the row at its new address
 </span></code></pre></div>
 <p>This bitmap-based approach allows indices to remain immutable while accounting for row modifications.</p>
 <h2 id="row-version-tracking">Row Version Tracking<a class="headerlink" href="#row-version-tracking" title="Permanent link">&para;</a></h2>
@@ -622,21 +882,21 @@ flag does not opt a table into spilling.</p>
 For rows that are later updated, this creation version remains the version in which the row first appeared; updates do not change it.
 The sequence uses run-length encoding for efficient storage, where each run specifies a span of consecutive rows and the version they were created in.</p>
 <p>Example: Fragment with 1000 rows created in version 5:
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>RowDatasetVersionSequence {
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>  runs: [
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    RowDatasetVersionRun { span: Range{start: 0, end: 1000}, version: 5 }
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>  ]
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>}
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>RowDatasetVersionSequence {
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>  runs: [
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    RowDatasetVersionRun { span: Range{start: 0, end: 1000}, version: 5 }
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>  ]
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>}
 </span></code></pre></div></p>
 <details>
 <summary>DataFragment created_at_version_sequence field</summary>
 
-<div class="language-protobuf highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">DataFragment</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="k">oneof</span><span class="w"> </span><span class="n">created_at_version_sequence</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="kt">bytes</span><span class="w"> </span><span class="na">inline_created_at_versions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="n">RowLineageColumn</span><span class="w"> </span><span class="na">column_created_at_versions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span><span class="p">;</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="p">}</span>
+<div class="language-protobuf highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">DataFragment</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="k">oneof</span><span class="w"> </span><span class="n">created_at_version_sequence</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="kt">bytes</span><span class="w"> </span><span class="na">inline_created_at_versions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="n">RowLineageColumn</span><span class="w"> </span><span class="na">column_created_at_versions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span><span class="p">;</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="p">}</span>
 </span></code></pre></div>
 
 </details>
@@ -644,10 +904,10 @@ The sequence uses run-length encoding for efficient storage, where each run spec
 <details>
 <summary>RowDatasetVersionSequence protobuf messages</summary>
 
-<div class="language-protobuf highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">RowDatasetVersionSequence</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">repeated</span><span class="w"> </span><span class="n">RowDatasetVersionRun</span><span class="w"> </span><span class="na">runs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="p">}</span>
+<div class="language-protobuf highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">RowDatasetVersionSequence</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">repeated</span><span class="w"> </span><span class="n">RowDatasetVersionRun</span><span class="w"> </span><span class="na">runs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="p">}</span>
 </span></code></pre></div>
 
 </details>
@@ -657,25 +917,25 @@ The sequence uses run-length encoding for efficient storage, where each run spec
 When a row is created, <code>last_updated_at_version</code> equals <code>created_at_version</code>.</p>
 <p>When stable row IDs are enabled and a row is updated, Lance writes a new physical row for the same logical <code>_rowid</code> while tombstoning the old physical row. The <code>created_at_version</code> for that logical row is preserved from the original row, and <code>last_updated_at_version</code> is set to the current dataset version at the time of the update.</p>
 <p>Example: Row created in version 3, updated in version 7:
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Old physical row (tombstoned):
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>  _rowid: R
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>  created_at_version: 3
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>  last_updated_at_version: 3
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>New physical row (current):
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>  _rowid: R
-</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>  created_at_version: 3
-</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>  last_updated_at_version: 7
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Old physical row (tombstoned):
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  _rowid: R
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  created_at_version: 3
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>  last_updated_at_version: 3
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>New physical row (current):
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>  _rowid: R
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>  created_at_version: 3
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>  last_updated_at_version: 7
 </span></code></pre></div></p>
 <details>
 <summary>DataFragment last_updated_at_version_sequence field</summary>
 
-<div class="language-protobuf highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">DataFragment</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="k">oneof</span><span class="w"> </span><span class="n">last_updated_at_version_sequence</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="kt">bytes</span><span class="w"> </span><span class="na">inline_last_updated_at_versions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="n">RowLineageColumn</span><span class="w"> </span><span class="na">column_last_updated_at_versions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span><span class="p">;</span>
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="p">}</span>
+<div class="language-protobuf highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">DataFragment</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="k">oneof</span><span class="w"> </span><span class="n">last_updated_at_version_sequence</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="kt">bytes</span><span class="w"> </span><span class="na">inline_last_updated_at_versions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="n">RowLineageColumn</span><span class="w"> </span><span class="na">column_last_updated_at_versions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span><span class="p">;</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="p">}</span>
 </span></code></pre></div>
 
 </details>
@@ -685,17 +945,17 @@ When a row is created, <code>last_updated_at_version</code> equals <code>created
 These queries can be expressed as standard SQL predicates on the <code>_row_created_at_version</code> and <code>_row_last_updated_at_version</code> columns.</p>
 <h3 id="inserted-rows">Inserted Rows<a class="headerlink" href="#inserted-rows" title="Permanent link">&para;</a></h3>
 <p>Rows created between two versions can be retrieved by filtering on <code>_row_created_at_version</code>:</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">dataset</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">_row_created_at_version</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="err">{</span><span class="n">begin_version</span><span class="err">}</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">_row_created_at_version</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="err">{</span><span class="n">end_version</span><span class="err">}</span>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">dataset</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">_row_created_at_version</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="err">{</span><span class="n">begin_version</span><span class="err">}</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">_row_created_at_version</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="err">{</span><span class="n">end_version</span><span class="err">}</span>
 </span></code></pre></div>
 <p>This query returns all rows inserted in the specified version range, including the version metadata columns <code>_row_created_at_version</code>, <code>_row_last_updated_at_version</code>, and <code>_rowid</code>.</p>
 <h3 id="updated-rows">Updated Rows<a class="headerlink" href="#updated-rows" title="Permanent link">&para;</a></h3>
 <p>Rows modified (but not newly created) between two versions can be retrieved by combining filters on both version columns:</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">dataset</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">_row_created_at_version</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="err">{</span><span class="n">begin_version</span><span class="err">}</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">_row_last_updated_at_version</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="err">{</span><span class="n">begin_version</span><span class="err">}</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">_row_last_updated_at_version</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="err">{</span><span class="n">end_version</span><span class="err">}</span>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">dataset</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">_row_created_at_version</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="err">{</span><span class="n">begin_version</span><span class="err">}</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">_row_last_updated_at_version</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="err">{</span><span class="n">begin_version</span><span class="err">}</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">_row_last_updated_at_version</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="err">{</span><span class="n">end_version</span><span class="err">}</span>
 </span></code></pre></div>
 <p>This query excludes newly inserted rows by requiring <code>_row_created_at_version &lt;= {begin_version}</code>, ensuring only pre-existing rows that were subsequently updated are returned.</p>
       </article>

@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/format/index/scalar/fts/">
+
 <link rel="icon" href="../../../../logo/logo.png">
 <link rel="stylesheet" href="../../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../../..">Home</a>
       <a class="ld-toptab" href="../../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../../guide/spark/">User Guide</a>
       <a class="ld-toptab active" href="../../../">Specification</a>
       <a class="ld-toptab" href="../../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../../../integrations/">Integrations</a>
@@ -70,213 +71,464 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+          <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Specification</div>
+      
     <a href="../../../">Overview</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">File Format</div>
+      
     <a href="../../../file/">Specification</a>
+      
     <a href="../../../file/encoding/">Encoding Strategy</a>
+      
     <a href="../../../file/versioning/">Versioning</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Table Format</div>
+      
     <a href="../../../table/">Lance Table Format</a>
+      
     <a href="../../../table/schema/">Schema</a>
+      
+    <a href="../../../table/blob/">Blob v2</a>
+      
+    <a href="../../../table/table_config/">Table Config</a>
+      
     <a href="../../../table/versioning/">Versioning</a>
+      
     <a href="../../../table/transaction/">Transactions</a>
+      
     <a href="../../../table/layout/">Layout</a>
-    <a href="../../../table/branch_tag/">Branch & Tag</a>
-    <a href="../../../table/row_id_lineage/">Row ID & Lineage</a>
+      
+    <a href="../../../table/branch_tag/">Branch &amp; Tag</a>
+      
+    <a href="../../../table/row_id_lineage/">Row ID &amp; Lineage</a>
+      
     <a href="../../../table/data_overlay_file/">Data Overlay Files</a>
+      
+    <a href="../../../table/clustering/">Clustering Metadata</a>
+      
     <a href="../../../table/fragment_metadata/">Fragment Metadata Tree</a>
-    <a href="../../../table/mem_wal/">MemTable & WAL</a>
-  </div><div class="ld-sidenav__group">
+      
+    <a href="../../../table/mem_wal/">MemTable &amp; WAL</a>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Index Formats</div>
+      
     <a href="../../">Overview</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Scalar Indices</div>
+      
+    <details class="ld-sidenav__sub" open="open">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Scalar Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../btree/">BTree</a>
+        
     <a href="../bitmap/">Bitmap</a>
+        
     <a href="../label_list/">Label List</a>
+        
     <a href="../zonemap/">Zone Map</a>
+        
+    <a href="../zone_write_seeds/">Zone Write Seeds</a>
+        
     <a href="../bloom_filter/">Bloom Filter</a>
+        
     <a class="active" href="./">Full Text Search</a>
+        
     <a href="../ngram/">N-gram</a>
+        
     <a href="../minhash_lsh/">MinHash LSH (experimental)</a>
+        
     <a href="../fmindex/">FM-Index</a>
+        
     <a href="../rtree/">RTree</a>
+        
     <a href="../json/">JSON</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Vector Indices</div>
+        
+    <a href="../list_element/">List Element (experimental)</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Vector Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../vector/">Vector Indices</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">System Indices</div>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>System Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../system/frag_reuse/">Fragment Reuse</a>
+        
     <a href="../../system/mem_wal/">MemWAL</a>
-  </div><div class="ld-sidenav__group">
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Catalog Specs</div>
+      
     <a href="../../../catalog/">Overview</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Directory Catalog</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Directory Catalog</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../../catalog/dir/">Lance Directory Catalog</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">REST Catalog</div>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>REST Catalog</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../../catalog/rest/">Lance REST Catalog</a>
-  </div><div class="ld-sidenav__group">
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Namespace Client Spec</div>
+      
     <a href="../../../namespace/">Overview</a>
-    <a href="../../../namespace/object-relationship/">Objects & Relationships</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Operations</div>
+      
+    <a href="../../../namespace/object-relationship/">Objects &amp; Relationships</a>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../../namespace/operations/">Overview</a>
+        
     <a href="../../../namespace/operations/errors/">Errors</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Models</div>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Models</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../../namespace/operations/models/">Operation Models</a>
+        
     <a href="../../../namespace/operations/models/AddColumnsEntry/">AddColumnsEntry</a>
+        
     <a href="../../../namespace/operations/models/AddVirtualColumnEntry/">AddVirtualColumnEntry</a>
+        
     <a href="../../../namespace/operations/models/AlterColumnsEntry/">AlterColumnsEntry</a>
+        
     <a href="../../../namespace/operations/models/AlterTableAddColumnsRequest/">AlterTableAddColumnsRequest</a>
+        
     <a href="../../../namespace/operations/models/AlterTableAddColumnsResponse/">AlterTableAddColumnsResponse</a>
+        
     <a href="../../../namespace/operations/models/AlterTableAlterColumnsRequest/">AlterTableAlterColumnsRequest</a>
+        
     <a href="../../../namespace/operations/models/AlterTableAlterColumnsResponse/">AlterTableAlterColumnsResponse</a>
+        
     <a href="../../../namespace/operations/models/AlterTableBackfillColumnsRequest/">AlterTableBackfillColumnsRequest</a>
+        
     <a href="../../../namespace/operations/models/AlterTableBackfillColumnsResponse/">AlterTableBackfillColumnsResponse</a>
+        
     <a href="../../../namespace/operations/models/AlterTableDropColumnsRequest/">AlterTableDropColumnsRequest</a>
+        
     <a href="../../../namespace/operations/models/AlterTableDropColumnsResponse/">AlterTableDropColumnsResponse</a>
+        
     <a href="../../../namespace/operations/models/AlterTransactionAction/">AlterTransactionAction</a>
+        
     <a href="../../../namespace/operations/models/AlterTransactionRequest/">AlterTransactionRequest</a>
+        
     <a href="../../../namespace/operations/models/AlterTransactionResponse/">AlterTransactionResponse</a>
+        
     <a href="../../../namespace/operations/models/AlterTransactionSetProperty/">AlterTransactionSetProperty</a>
+        
     <a href="../../../namespace/operations/models/AlterTransactionSetStatus/">AlterTransactionSetStatus</a>
+        
     <a href="../../../namespace/operations/models/AlterTransactionUnsetProperty/">AlterTransactionUnsetProperty</a>
+        
     <a href="../../../namespace/operations/models/AlterVirtualColumnEntry/">AlterVirtualColumnEntry</a>
+        
     <a href="../../../namespace/operations/models/AnalyzeTableQueryPlanRequest/">AnalyzeTableQueryPlanRequest</a>
+        
     <a href="../../../namespace/operations/models/AnalyzeTableQueryPlanResponse/">AnalyzeTableQueryPlanResponse</a>
+        
     <a href="../../../namespace/operations/models/BatchCommitTablesRequest/">BatchCommitTablesRequest</a>
+        
     <a href="../../../namespace/operations/models/BatchCommitTablesResponse/">BatchCommitTablesResponse</a>
+        
     <a href="../../../namespace/operations/models/BatchCreateTableVersionsRequest/">BatchCreateTableVersionsRequest</a>
+        
     <a href="../../../namespace/operations/models/BatchCreateTableVersionsResponse/">BatchCreateTableVersionsResponse</a>
+        
     <a href="../../../namespace/operations/models/BatchDeleteTableVersionsRequest/">BatchDeleteTableVersionsRequest</a>
+        
     <a href="../../../namespace/operations/models/BatchDeleteTableVersionsResponse/">BatchDeleteTableVersionsResponse</a>
+        
     <a href="../../../namespace/operations/models/BooleanQuery/">BooleanQuery</a>
+        
     <a href="../../../namespace/operations/models/BoostQuery/">BoostQuery</a>
+        
     <a href="../../../namespace/operations/models/CommitTableOperation/">CommitTableOperation</a>
+        
     <a href="../../../namespace/operations/models/CommitTableResult/">CommitTableResult</a>
+        
     <a href="../../../namespace/operations/models/CountTableRowsRequest/">CountTableRowsRequest</a>
+        
     <a href="../../../namespace/operations/models/CreateNamespaceRequest/">CreateNamespaceRequest</a>
+        
     <a href="../../../namespace/operations/models/CreateNamespaceResponse/">CreateNamespaceResponse</a>
+        
     <a href="../../../namespace/operations/models/CreateTableIndexRequest/">CreateTableIndexRequest</a>
+        
     <a href="../../../namespace/operations/models/CreateTableIndexResponse/">CreateTableIndexResponse</a>
+        
     <a href="../../../namespace/operations/models/CreateTableRequest/">CreateTableRequest</a>
+        
     <a href="../../../namespace/operations/models/CreateTableResponse/">CreateTableResponse</a>
+        
     <a href="../../../namespace/operations/models/CreateTableScalarIndexResponse/">CreateTableScalarIndexResponse</a>
+        
     <a href="../../../namespace/operations/models/CreateTableTagRequest/">CreateTableTagRequest</a>
+        
     <a href="../../../namespace/operations/models/CreateTableTagResponse/">CreateTableTagResponse</a>
+        
     <a href="../../../namespace/operations/models/CreateTableVersionEntry/">CreateTableVersionEntry</a>
+        
     <a href="../../../namespace/operations/models/CreateTableVersionRequest/">CreateTableVersionRequest</a>
+        
     <a href="../../../namespace/operations/models/CreateTableVersionResponse/">CreateTableVersionResponse</a>
+        
     <a href="../../../namespace/operations/models/DeclareTableRequest/">DeclareTableRequest</a>
+        
     <a href="../../../namespace/operations/models/DeclareTableResponse/">DeclareTableResponse</a>
+        
     <a href="../../../namespace/operations/models/DeleteFromTableRequest/">DeleteFromTableRequest</a>
+        
     <a href="../../../namespace/operations/models/DeleteFromTableResponse/">DeleteFromTableResponse</a>
+        
     <a href="../../../namespace/operations/models/DeleteTableTagRequest/">DeleteTableTagRequest</a>
+        
     <a href="../../../namespace/operations/models/DeleteTableTagResponse/">DeleteTableTagResponse</a>
+        
     <a href="../../../namespace/operations/models/DeregisterTableRequest/">DeregisterTableRequest</a>
+        
     <a href="../../../namespace/operations/models/DeregisterTableResponse/">DeregisterTableResponse</a>
+        
     <a href="../../../namespace/operations/models/DescribeNamespaceRequest/">DescribeNamespaceRequest</a>
+        
     <a href="../../../namespace/operations/models/DescribeNamespaceResponse/">DescribeNamespaceResponse</a>
+        
     <a href="../../../namespace/operations/models/DescribeTableIndexStatsRequest/">DescribeTableIndexStatsRequest</a>
+        
     <a href="../../../namespace/operations/models/DescribeTableIndexStatsResponse/">DescribeTableIndexStatsResponse</a>
+        
     <a href="../../../namespace/operations/models/DescribeTableRequest/">DescribeTableRequest</a>
+        
     <a href="../../../namespace/operations/models/DescribeTableResponse/">DescribeTableResponse</a>
+        
     <a href="../../../namespace/operations/models/DescribeTableVersionRequest/">DescribeTableVersionRequest</a>
+        
     <a href="../../../namespace/operations/models/DescribeTableVersionResponse/">DescribeTableVersionResponse</a>
+        
     <a href="../../../namespace/operations/models/DescribeTransactionRequest/">DescribeTransactionRequest</a>
+        
     <a href="../../../namespace/operations/models/DescribeTransactionResponse/">DescribeTransactionResponse</a>
+        
     <a href="../../../namespace/operations/models/DropNamespaceRequest/">DropNamespaceRequest</a>
+        
     <a href="../../../namespace/operations/models/DropNamespaceResponse/">DropNamespaceResponse</a>
+        
     <a href="../../../namespace/operations/models/DropTableIndexRequest/">DropTableIndexRequest</a>
+        
     <a href="../../../namespace/operations/models/DropTableIndexResponse/">DropTableIndexResponse</a>
+        
     <a href="../../../namespace/operations/models/DropTableRequest/">DropTableRequest</a>
+        
     <a href="../../../namespace/operations/models/DropTableResponse/">DropTableResponse</a>
+        
     <a href="../../../namespace/operations/models/ErrorResponse/">ErrorResponse</a>
+        
     <a href="../../../namespace/operations/models/ExplainTableQueryPlanRequest/">ExplainTableQueryPlanRequest</a>
+        
     <a href="../../../namespace/operations/models/ExplainTableQueryPlanResponse/">ExplainTableQueryPlanResponse</a>
+        
     <a href="../../../namespace/operations/models/FragmentStats/">FragmentStats</a>
+        
     <a href="../../../namespace/operations/models/FragmentSummary/">FragmentSummary</a>
+        
     <a href="../../../namespace/operations/models/FtsQuery/">FtsQuery</a>
+        
     <a href="../../../namespace/operations/models/GetTableStatsRequest/">GetTableStatsRequest</a>
+        
     <a href="../../../namespace/operations/models/GetTableStatsResponse/">GetTableStatsResponse</a>
+        
     <a href="../../../namespace/operations/models/GetTableTagVersionRequest/">GetTableTagVersionRequest</a>
+        
     <a href="../../../namespace/operations/models/GetTableTagVersionResponse/">GetTableTagVersionResponse</a>
+        
     <a href="../../../namespace/operations/models/Identity/">Identity</a>
+        
     <a href="../../../namespace/operations/models/IndexContent/">IndexContent</a>
+        
     <a href="../../../namespace/operations/models/InsertIntoTableRequest/">InsertIntoTableRequest</a>
+        
     <a href="../../../namespace/operations/models/InsertIntoTableResponse/">InsertIntoTableResponse</a>
+        
     <a href="../../../namespace/operations/models/JsonArrowDataType/">JsonArrowDataType</a>
+        
     <a href="../../../namespace/operations/models/JsonArrowField/">JsonArrowField</a>
+        
     <a href="../../../namespace/operations/models/JsonArrowSchema/">JsonArrowSchema</a>
+        
     <a href="../../../namespace/operations/models/ListNamespacesRequest/">ListNamespacesRequest</a>
+        
     <a href="../../../namespace/operations/models/ListNamespacesResponse/">ListNamespacesResponse</a>
+        
     <a href="../../../namespace/operations/models/ListTableIndicesRequest/">ListTableIndicesRequest</a>
+        
     <a href="../../../namespace/operations/models/ListTableIndicesResponse/">ListTableIndicesResponse</a>
+        
     <a href="../../../namespace/operations/models/ListTableTagsRequest/">ListTableTagsRequest</a>
+        
     <a href="../../../namespace/operations/models/ListTableTagsResponse/">ListTableTagsResponse</a>
+        
     <a href="../../../namespace/operations/models/ListTableVersionsRequest/">ListTableVersionsRequest</a>
+        
     <a href="../../../namespace/operations/models/ListTableVersionsResponse/">ListTableVersionsResponse</a>
+        
     <a href="../../../namespace/operations/models/ListTablesRequest/">ListTablesRequest</a>
+        
     <a href="../../../namespace/operations/models/ListTablesResponse/">ListTablesResponse</a>
+        
     <a href="../../../namespace/operations/models/MatchQuery/">MatchQuery</a>
+        
     <a href="../../../namespace/operations/models/MergeInsertIntoTableRequest/">MergeInsertIntoTableRequest</a>
+        
     <a href="../../../namespace/operations/models/MergeInsertIntoTableResponse/">MergeInsertIntoTableResponse</a>
+        
     <a href="../../../namespace/operations/models/MultiMatchQuery/">MultiMatchQuery</a>
+        
     <a href="../../../namespace/operations/models/NamespaceExistsRequest/">NamespaceExistsRequest</a>
+        
     <a href="../../../namespace/operations/models/PartitionField/">PartitionField</a>
+        
     <a href="../../../namespace/operations/models/PartitionSpec/">PartitionSpec</a>
+        
     <a href="../../../namespace/operations/models/PartitionTransform/">PartitionTransform</a>
+        
     <a href="../../../namespace/operations/models/PhraseQuery/">PhraseQuery</a>
+        
     <a href="../../../namespace/operations/models/QueryTableRequest/">QueryTableRequest</a>
+        
     <a href="../../../namespace/operations/models/QueryTableRequestColumns/">QueryTableRequestColumns</a>
+        
     <a href="../../../namespace/operations/models/QueryTableRequestFullTextQuery/">QueryTableRequestFullTextQuery</a>
+        
     <a href="../../../namespace/operations/models/QueryTableRequestVector/">QueryTableRequestVector</a>
+        
     <a href="../../../namespace/operations/models/RefreshMaterializedViewRequest/">RefreshMaterializedViewRequest</a>
+        
     <a href="../../../namespace/operations/models/RefreshMaterializedViewResponse/">RefreshMaterializedViewResponse</a>
+        
     <a href="../../../namespace/operations/models/RegisterTableRequest/">RegisterTableRequest</a>
+        
     <a href="../../../namespace/operations/models/RegisterTableResponse/">RegisterTableResponse</a>
+        
     <a href="../../../namespace/operations/models/RenameTableRequest/">RenameTableRequest</a>
+        
     <a href="../../../namespace/operations/models/RenameTableResponse/">RenameTableResponse</a>
+        
     <a href="../../../namespace/operations/models/RestoreTableRequest/">RestoreTableRequest</a>
+        
     <a href="../../../namespace/operations/models/RestoreTableResponse/">RestoreTableResponse</a>
+        
     <a href="../../../namespace/operations/models/StringFtsQuery/">StringFtsQuery</a>
+        
     <a href="../../../namespace/operations/models/StructuredFtsQuery/">StructuredFtsQuery</a>
+        
     <a href="../../../namespace/operations/models/TableBasicStats/">TableBasicStats</a>
+        
     <a href="../../../namespace/operations/models/TableExistsRequest/">TableExistsRequest</a>
+        
     <a href="../../../namespace/operations/models/TableVersion/">TableVersion</a>
+        
     <a href="../../../namespace/operations/models/TagContents/">TagContents</a>
+        
     <a href="../../../namespace/operations/models/UpdateTableRequest/">UpdateTableRequest</a>
+        
     <a href="../../../namespace/operations/models/UpdateTableResponse/">UpdateTableResponse</a>
+        
     <a href="../../../namespace/operations/models/UpdateTableSchemaMetadataRequest/">UpdateTableSchemaMetadataRequest</a>
+        
     <a href="../../../namespace/operations/models/UpdateTableSchemaMetadataResponse/">UpdateTableSchemaMetadataResponse</a>
+        
     <a href="../../../namespace/operations/models/UpdateTableTagRequest/">UpdateTableTagRequest</a>
+        
     <a href="../../../namespace/operations/models/UpdateTableTagResponse/">UpdateTableTagResponse</a>
+        
     <a href="../../../namespace/operations/models/VersionRange/">VersionRange</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Supported Catalogs</div>
+      </div>
+    </details>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Supported Catalogs</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../../namespace/supported-catalogs/">Overview</a>
+        
     <a href="../../../namespace/supported-catalogs/lance-dir/">Lance Directory Catalog</a>
+        
     <a href="../../../namespace/supported-catalogs/lance-rest/">Lance REST Catalog</a>
+        
     <a href="../../../namespace/supported-catalogs/gravitino/">Apache Gravitino</a>
+        
     <a href="../../../namespace/supported-catalogs/hive2/">Apache Hive MetaStore V2</a>
+        
     <a href="../../../namespace/supported-catalogs/hive3/">Apache Hive MetaStore V3</a>
+        
     <a href="../../../namespace/supported-catalogs/iceberg/">Apache Iceberg REST Catalog</a>
+        
     <a href="../../../namespace/supported-catalogs/polaris/">Apache Polaris</a>
+        
     <a href="../../../namespace/supported-catalogs/glue/">AWS Glue</a>
+        
     <a href="../../../namespace/supported-catalogs/biglake/">Google BigLake</a>
+        
     <a href="../../../namespace/supported-catalogs/dataproc/">Google Dataproc</a>
+        
     <a href="../../../namespace/supported-catalogs/onelake/">Microsoft OneLake</a>
+        
     <a href="../../../namespace/supported-catalogs/unity/">Unity Catalog</a>
+        
     <a href="../../../namespace/supported-catalogs/template/">Template</a>
+      </div>
+    </details>
   </div>
     </aside>
 
@@ -370,6 +622,7 @@ It's designed for high-performance text search with support for various scoring 
 <li><code>metadata.lance</code> - Index metadata and configuration</li>
 </ol>
 <p>An FTS index may contain multiple partitions. Each partition has its own set of token, document, and posting list files, prefixed with the partition ID (e.g. <code>part_0_tokens.lance</code>, <code>part_0_docs.lance</code>, <code>part_0_invert.lance</code>). The <code>metadata.lance</code> file lists all partition IDs in the index. At query time, every partition must be searched and the results combined to produce the final ranked output. Fewer partitions generally means better query performance, since each partition requires its own token dictionary lookup and posting list scan. The number of partitions is controlled by the training configuration -- specifically <code>LANCE_FTS_TARGET_SIZE</code> determines how large each merged partition can grow (see <a href="#training-process">Training Process</a> for details).</p>
+<p>From format version 4 onward, a segment stores a physical row address (<code>fragment_id &lt;&lt; 32 | offset</code>) in <code>docs.lance._rowid</code> instead of the dataset's logical row id. A segment persisted before version 4 stores a row id there instead. The current implementation supports format versions 1 through 3; format version 4 is specified here but is not yet implemented.</p>
 <h3 id="token-dictionary-file-schema">Token Dictionary File Schema<a class="headerlink" href="#token-dictionary-file-schema" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -410,7 +663,13 @@ It's designed for high-performance text search with support for various scoring 
 <td><code>_rowid</code></td>
 <td>UInt64</td>
 <td>false</td>
-<td>Document row ID</td>
+<td>Document row ID (only if format version &lt;= 3)</td>
+</tr>
+<tr>
+<td><code>_rowaddr</code></td>
+<td>UInt64</td>
+<td>false</td>
+<td>Physical row address (<code>fragment_id &lt;&lt; 32 \| offset</code>) of the document (only if format version &gt;= 4)</td>
 </tr>
 <tr>
 <td><code>_num_tokens</code></td>
@@ -428,6 +687,85 @@ when the key is absent, they compute the sum from <code>_num_tokens</code>. Writ
 the key from the same document table in the same file commit. A present value
 that cannot be parsed, or that differs when <code>_num_tokens</code> is subsequently
 loaded, is file corruption.</p>
+<h3 id="optional-covering-columns">Optional covering columns<a class="headerlink" href="#optional-covering-columns" title="Permanent link">&para;</a></h3>
+<p>An FTS segment that indexes each dataset row as a single document
+(<code>InvertedIndexDetails.document_granularity = ROW</code>) can carry additional columns.
+The segment declares their dataset field IDs in <code>IndexMetadata.covering_fields</code>.
+The manifest must use <a href="../../#activating-independent-declarations">independent covering declarations</a>.</p>
+<p>Eligible fields are top-level Arrow numeric and temporal primitives, Boolean,
+Utf8, LargeUtf8, Binary, LargeBinary and FixedSizeBinary. Writers must exclude
+blob fields and readers must take their values from the table.</p>
+<p>In <code>part_&lt;id&gt;_docs.lance</code>, the document address and token count remain the
+first two columns. Each trailing column has the same data type as its dataset
+field and one value per document ordinal. A merge may retain an ordinal for a
+document deleted since indexing. Its carried value may be null even when the
+dataset field is non-nullable. Readers must apply the queried version's
+<a href="../../#handling-deleted-and-invalidated-rows">fragment and deletion metadata</a>
+before serving values. For every visible document, a stored null must be the
+field's actual value.</p>
+<p>The schema metadata key <code>covering_field_ids</code> is present exactly when the file
+holds carried columns. It lists one distinct dataset field ID per trailing
+column, in physical column order, separated by single commas. Each ID is a
+nonnegative signed 32-bit integer in decimal, with no sign, leading zeros
+or whitespace (<code>0</code> represents zero). Eligible fields have no child IDs.</p>
+<p>Each physical column name must be unique. The reserved names in this file are
+<code>_rowid</code>, <code>_rowaddr</code>, <code>_rowoffset</code>, <code>_row_created_at_version</code>,
+<code>_row_last_updated_at_version</code>, <code>_num_tokens</code>, <code>_score</code>, <code>_doc_index</code> and
+every name starting with <code>_doc_index_</code>.</p>
+<p>If a dataset field has a reserved name, the writer gives the physical column
+an alias and records its original field ID. For example, the following document
+file carries field 3 (<code>id</code>) and field 7 (a dataset field named <code>_doc_index_0</code>).</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">pa</span><span class="o">.</span><span class="n">schema</span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="p">[</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        <span class="n">pa</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s2">"_rowid"</span><span class="p">,</span> <span class="n">pa</span><span class="o">.</span><span class="n">uint64</span><span class="p">(),</span> <span class="n">nullable</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        <span class="n">pa</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s2">"_num_tokens"</span><span class="p">,</span> <span class="n">pa</span><span class="o">.</span><span class="n">uint32</span><span class="p">(),</span> <span class="n">nullable</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        <span class="n">pa</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="n">pa</span><span class="o">.</span><span class="n">string</span><span class="p">()),</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        <span class="n">pa</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="s2">"__covering_7"</span><span class="p">,</span> <span class="n">pa</span><span class="o">.</span><span class="n">uint32</span><span class="p">()),</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="p">],</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">"covering_field_ids"</span><span class="p">:</span> <span class="s2">"3,7"</span><span class="p">},</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Scoring and row-ID retrieval must project only the required system columns.
+A reader uses the hit's document ordinal as the row number in its segment's
+partition file. Before serving a carried value, it must verify the two system
+columns and the file's complete mapping. Every ID must occur in the segment's
+<code>covering_fields</code>, and every trailing column must have a distinct, nonreserved
+name. If any check fails, all carried columns in that file are unavailable.
+This includes a missing or malformed list, a wrong ID count, duplicate IDs
+or names, an undeclared ID and a reserved payload name. Ordinary FTS reads
+still follow the document file rules above, including the corruption checks
+for <code>total_tokens</code>.</p>
+<p>For the requested field, the reader must verify that the ID still identifies
+the same eligible field in the queried version and that its data type matches,
+including type parameters. The physical name and top-level nullability may
+differ from the dataset field's. A rename preserves field identity.
+On a table that permits <a href="../../../table/schema/#field-ids">field ID reuse</a>,
+matching the current ID and type alone cannot establish identity. From the
+snapshot that supplied the values to the queried snapshot, the reader may
+rely on non-reusable IDs in effect throughout that lineage or verify that the
+field survived every intervening schema change. Copying the column to a new
+file does not establish a new source snapshot. If the reader cannot establish
+the binding, it must take the value from the queried snapshot. Values for
+unindexed hits also come from that snapshot. The combined hits must retain
+their rank order.</p>
+<p>A writer merging partitions must align each carried value with the output
+ordinal used in its document's postings. For each visible document it must
+either copy an input value whose binding is valid for that row and field in
+the snapshot being indexed, or read the value from that snapshot's table
+using the document's verified row identity.
+If neither source supplies a value for a visible document, the writer must
+omit that column and its ID from the output file. When compaction removes a
+document, it must remove the corresponding value from every retained column.
+A change of row address alone preserves the document's values.</p>
+<p>A manifest that removes or replaces a declared field must drop the affected
+FTS segment in the same commit, even if a replacement has the same ID and
+type. A writer may instead reject the schema change. Before publishing,
+rebasing or reusing staged files, a writer must establish that each dependency
+still identifies the field it did at build time. If it cannot, it must rebuild
+the affected data or discard it. A restore must pair the index section with
+the schema of the restored version. For updates, overlays and withdrawal of
+physical columns, the <a href="../../#serving-carried-columns">common serving rules</a>
+apply. A withdrawn field may remain in <code>covering_fields</code>.</p>
 <h3 id="fts-list-file-schema">FTS List File Schema<a class="headerlink" href="#fts-list-file-schema" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -443,7 +781,7 @@ loaded, is file corruption.</p>
 <td><code>_posting</code></td>
 <td>List<LargeBinary></td>
 <td>false</td>
-<td>Compressed posting lists (delta-encoded row IDs and frequencies)</td>
+<td>Compressed posting lists (delta-encoded document IDs and frequencies). A document ID is a dense, partition-local <code>u32</code> assigned when the document is appended, not a row id or row address; it is resolved to the document's row through <code>docs.lance._rowid</code> or <code>docs.lance._rowaddr</code>.</td>
 </tr>
 <tr>
 <td><code>_max_score</code></td>
@@ -501,16 +839,22 @@ loaded, is file corruption.</p>
 </thead>
 <tbody>
 <tr>
+<td><code>lance_tokenizer</code></td>
+<td>String?</td>
+<td>null</td>
+<td>Document-level tokenizer: <code>text</code> for string documents, <code>json</code> for JSON string documents. When absent, it is inferred from the Arrow field type during index build.</td>
+</tr>
+<tr>
 <td><code>base_tokenizer</code></td>
 <td>String</td>
 <td>"simple"</td>
-<td>Base tokenizer type (see Tokenizers section)</td>
+<td>Lexical tokenizer type (see Tokenizers section)</td>
 </tr>
 <tr>
 <td><code>language</code></td>
 <td>String</td>
 <td>"English"</td>
-<td>Language for stemming and stop words</td>
+<td>Language for stemming and non-ICU built-in stop words</td>
 </tr>
 <tr>
 <td><code>with_position</code></td>
@@ -521,8 +865,8 @@ loaded, is file corruption.</p>
 <tr>
 <td><code>max_token_length</code></td>
 <td>UInt32?</td>
-<td>None</td>
-<td>Maximum token length (tokens longer than this are removed)</td>
+<td>40</td>
+<td>Remove tokens whose UTF-8 byte length is greater than or equal to this value. Null disables the limit.</td>
 </tr>
 <tr>
 <td><code>lower_case</code></td>
@@ -533,14 +877,20 @@ loaded, is file corruption.</p>
 <tr>
 <td><code>stem</code></td>
 <td>Boolean</td>
-<td>false</td>
+<td>true (code: false)</td>
 <td>Apply language-specific stemming</td>
 </tr>
 <tr>
 <td><code>remove_stop_words</code></td>
 <td>Boolean</td>
-<td>false</td>
-<td>Remove common stop words for the specified language</td>
+<td>true (code: false)</td>
+<td>Remove stop words using the custom or built-in list</td>
+</tr>
+<tr>
+<td><code>custom_stop_words</code></td>
+<td>Array<String>?</td>
+<td>null</td>
+<td>Replace the built-in stop word list when <code>remove_stop_words</code> is true. Null uses the multilingual built-in list for <code>icu</code> and <code>icu/split</code>, or the list for <code>language</code> for other tokenizers.</td>
 </tr>
 <tr>
 <td><code>ascii_folding</code></td>
@@ -549,15 +899,15 @@ loaded, is file corruption.</p>
 <td>Convert accented characters to ASCII equivalents</td>
 </tr>
 <tr>
-<td><code>min_gram</code></td>
+<td><code>min_ngram_length</code></td>
 <td>UInt32</td>
-<td>2</td>
+<td>3</td>
 <td>Minimum n-gram length (only for ngram tokenizer)</td>
 </tr>
 <tr>
-<td><code>max_gram</code></td>
+<td><code>max_ngram_length</code></td>
 <td>UInt32</td>
-<td>15</td>
+<td>3</td>
 <td>Maximum n-gram length (only for ngram tokenizer)</td>
 </tr>
 <tr>
@@ -572,8 +922,34 @@ loaded, is file corruption.</p>
 <td>128</td>
 <td>Documents per compressed posting block. Must be 128 or 256. Missing values from older indexes read as 128. <code>256</code> is experimental and may introduce breaking changes.</td>
 </tr>
+<tr>
+<td><code>split_identifiers</code></td>
+<td>Boolean</td>
+<td>false</td>
+<td>Split code identifiers into subwords (code tokenizer only)</td>
+</tr>
+<tr>
+<td><code>split_on_numerics</code></td>
+<td>Boolean</td>
+<td>false (code: true)</td>
+<td>Split identifier subwords at letter/number boundaries (code tokenizer only)</td>
+</tr>
+<tr>
+<td><code>preserve_original</code></td>
+<td>Boolean</td>
+<td>false (code: true)</td>
+<td>Index the complete identifier in addition to its subwords (code tokenizer only)</td>
+</tr>
+<tr>
+<td><code>index_operators</code></td>
+<td>Boolean</td>
+<td>false</td>
+<td>Index operator tokens such as <code>::</code>, <code>-&gt;</code>, and <code>!=</code> (code tokenizer only)</td>
+</tr>
 </tbody>
 </table>
+<p>The defaults above are for the text analyzer profile (<code>base_tokenizer = "simple"</code>); entries marked <code>(code: ...)</code> show the <code>code</code> profile's values. The <code>ngram</code> tokenizer disables stemming and stop word removal unless they are set explicitly. The <code>analyzer</code> key (<code>"text"</code> or <code>"code"</code>) is an input-only preset that is expanded into <code>base_tokenizer</code> and the flags above before params are persisted.</p>
+<p>The <code>document_granularity</code> field is persisted in the index details, not in this params object. <code>memory_limit</code> (build memory cap in MiB), <code>num_workers</code> (build worker count), and the input <code>format_version</code> are creation-time fields accepted for builds but omitted from the params object. Creation resolves <code>format_version</code> as: explicit value, then the <code>LANCE_FTS_FORMAT_VERSION</code> environment variable, then the configuration default -- code analysis writes format version 3; text analysis writes version 2 with block size 128 and version 3 with block size 256. The resolved value is persisted in <code>metadata.lance</code> schema metadata and in <code>InvertedIndexDetails.posting_format_version</code>. Code analysis always requires format version 3. Existing indexes keep their format version when they are updated or optimized.</p>
 <h2 id="tokenizers">Tokenizers<a class="headerlink" href="#tokenizers" title="Permanent link">&para;</a></h2>
 <p>The full text search index supports multiple tokenizer types for different text processing needs:</p>
 <h3 id="base-tokenizers">Base Tokenizers<a class="headerlink" href="#base-tokenizers" title="Permanent link">&para;</a></h3>
@@ -600,6 +976,11 @@ loaded, is file corruption.</p>
 <td><strong>raw</strong></td>
 <td>No tokenization, treats entire text as single token</td>
 <td>Exact matching</td>
+</tr>
+<tr>
+<td><strong>code</strong></td>
+<td>Code-aware tokenization of identifiers, with optional subword splitting</td>
+<td>Source code search</td>
 </tr>
 <tr>
 <td><strong>ngram</strong></td>
@@ -639,6 +1020,17 @@ loaded, is file corruption.</p>
 <li>Dictionary-based segmentation for Chinese, Japanese, Khmer, Lao, Myanmar, and Thai</li>
 <li>No external language model download required</li>
 </ul>
+<h4 id="code-tokenizer-source-code">Code Tokenizer (Source code)<a class="headerlink" href="#code-tokenizer-source-code" title="Permanent link">&para;</a></h4>
+<p>The <code>code</code> tokenizer lexes source code instead of natural language: whitespace and punctuation delimit tokens, identifiers are kept whole by default, and identifiers can optionally be split into subwords. Select it with <code>base_tokenizer: "code"</code>, or with the <code>analyzer: "code"</code> preset in client SDKs, which also applies the code profile defaults. Stemming and stop word removal are disabled by default for this tokenizer.</p>
+<ul>
+<li><strong>Flags</strong> (only valid for the <code>code</code> tokenizer):</li>
+<li><code>split_identifiers</code> (default <code>false</code>): split each identifier into subwords, e.g. <code>getUserName</code> becomes <code>get</code>, <code>user</code>, and <code>name</code>.</li>
+<li><code>split_on_numerics</code> (default <code>true</code> for the code tokenizer): split subwords at letter/number boundaries, e.g. <code>HTML2JSON</code> becomes <code>html</code>, <code>2</code>, and <code>json</code>.</li>
+<li><code>preserve_original</code> (default <code>true</code> for the code tokenizer): also index the complete identifier, e.g. <code>getUserName</code> in addition to its subwords.</li>
+<li><code>index_operators</code> (default <code>false</code>): also index operator tokens such as <code>::</code>, <code>-&gt;</code>, and <code>!=</code>.</li>
+<li><strong>Word delimiter stage</strong>: when <code>split_identifiers</code> is enabled, a word-delimiter filter splits identifiers at case, digit, and delimiter boundaries. A preserved original shares the position of its first subword, and the remaining subwords follow at consecutive positions.</li>
+<li><strong>Format version</strong>: the <code>code</code> tokenizer requires on-disk FTS format version 3. Creating a code index with an explicit lower <code>format_version</code>, or while <code>LANCE_FTS_FORMAT_VERSION</code> is set to <code>1</code> or <code>2</code>, fails; without an override, code indexes default to version 3.</li>
+</ul>
 <h4 id="jieba-tokenizer-chinese">Jieba Tokenizer (Chinese)<a class="headerlink" href="#jieba-tokenizer-chinese" title="Permanent link">&para;</a></h4>
 <p>Jieba is a popular Chinese text segmentation library that uses a dictionary-based approach with statistical methods for word segmentation.</p>
 <ul>
@@ -646,10 +1038,10 @@ loaded, is file corruption.</p>
 <li><strong>Models</strong>: Must be downloaded and placed in the Lance home directory under <code>jieba/</code></li>
 <li><strong>Usage</strong>: Specify as <code>jieba/&lt;model_name&gt;</code> or just <code>jieba</code> for the default model</li>
 <li><strong>Config Structure</strong>:
-  <div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"main"</span><span class="p">:</span><span class="w"> </span><span class="s2">"path/to/main/dictionary"</span><span class="p">,</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"users"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"path/to/user/dict1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"path/to/user/dict2"</span><span class="p">]</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">}</span>
+  <div class="language-json highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"main"</span><span class="p">:</span><span class="w"> </span><span class="s2">"path/to/main/dictionary"</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"users"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"path/to/user/dict1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"path/to/user/dict2"</span><span class="p">]</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">}</span>
 </span></code></pre></div></li>
 <li><strong>Features</strong>:</li>
 <li>Accurate word segmentation for Simplified and Traditional Chinese</li>
@@ -679,8 +1071,13 @@ loaded, is file corruption.</p>
 </thead>
 <tbody>
 <tr>
+<td><strong>WordDelimiter</strong></td>
+<td>Splits identifier tokens into subwords at case, digit, and delimiter boundaries (<code>code</code> tokenizer only; applied before the filters below)</td>
+<td><code>split_identifiers</code>, <code>split_on_numerics</code>, <code>preserve_original</code></td>
+</tr>
+<tr>
 <td><strong>RemoveLong</strong></td>
-<td>Removes tokens exceeding max_token_length</td>
+<td>Removes tokens whose UTF-8 byte length is greater than or equal to <code>max_token_length</code></td>
 <td><code>max_token_length</code></td>
 </tr>
 <tr>
@@ -714,14 +1111,14 @@ parse tokens in different format.</p>
 <h3 id="text-type">Text Type<a class="headerlink" href="#text-type" title="Permanent link">&para;</a></h3>
 <p>Text type includes text and list of text. Tokens are generated by base_tokenizer.</p>
 <p>The example below shows how text document is parsed into tokens. 
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Tom lives in San Francisco.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Tom lives in San Francisco.
 </span></code></pre></div></p>
 <p>The tokens are below.
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Tom
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>lives
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>in
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>San
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>Francisco
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Tom
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>lives
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>in
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>San
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Francisco
 </span></code></pre></div></p>
 <h3 id="json-type">Json Type<a class="headerlink" href="#json-type" title="Permanent link">&para;</a></h3>
 <p>Json is a nested structure, lance breaks down json document into tokens in triplet format <code>path,type,value</code>. The valid
@@ -731,27 +1128,27 @@ resulting in multiple triplet tokens.</p>
 <p>During querying, the Json Tokenizer uses the triplet format instead of the json format, which simplifies the query
 syntax.</p>
 <p>The example below shows how the json document is tokenized. Assume we have the following json document:
-<div class="language-json highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lance"</span><span class="p">,</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">"legal.age"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">"address"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="nt">"city"</span><span class="p">:</span><span class="w"> </span><span class="s2">"San Francisco"</span><span class="p">,</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="nt">"zip:us"</span><span class="p">:</span><span class="w"> </span><span class="mi">94102</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lance"</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">"legal.age"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nt">"address"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nt">"city"</span><span class="p">:</span><span class="w"> </span><span class="s2">"San Francisco"</span><span class="p">,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="nt">"zip:us"</span><span class="p">:</span><span class="w"> </span><span class="mi">94102</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">}</span>
 </span></code></pre></div></p>
 <p>After parsing, the document will be tokenized into the following tokens:
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>name,str,Lance
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>legal.age,number,30
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>address.city,str,San
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>address.city,str,Francisco
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>address.zip:us,number,94102
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>name,str,Lance
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>legal.age,number,30
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>address.city,str,San
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>address.city,str,Francisco
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>address.zip:us,number,94102
 </span></code></pre></div></p>
 <p>Then we do full text search in triplet format. To search for "San Francisco," we can search with one of the triplets
 below:
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>address.city:San Francisco
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>address.city:San
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>address.city:Francisco
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>address.city:San Francisco
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>address.city:San
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>address.city:Francisco
 </span></code></pre></div></p>
 <h2 id="training-process">Training Process<a class="headerlink" href="#training-process" title="Permanent link">&para;</a></h2>
 <p>Building an FTS index is a multi-phase pipeline: the source column is scanned, documents are tokenized in parallel, intermediate results are spilled to part files on disk, and the part files are merged into final output partitions.</p>
@@ -884,6 +1281,7 @@ Here are the query types enabled by the FTS index:</p>
       <a class="ld-toc__h2" href="#storage-layout">Storage Layout</a>
       <a class="ld-toc__h3" href="#token-dictionary-file-schema">Token Dictionary File Schema</a>
       <a class="ld-toc__h3" href="#document-file-schema">Document File Schema</a>
+      <a class="ld-toc__h3" href="#optional-covering-columns">Optional covering columns</a>
       <a class="ld-toc__h3" href="#fts-list-file-schema">FTS List File Schema</a>
       <a class="ld-toc__h3" href="#metadata-file-schema">Metadata File Schema</a>
       <a class="ld-toc__h2" href="#tokenizers">Tokenizers</a>

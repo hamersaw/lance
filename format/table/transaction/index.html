@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/format/table/transaction/">
+
 <link rel="icon" href="../../../logo/logo.png">
 <link rel="stylesheet" href="../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../..">Home</a>
       <a class="ld-toptab" href="../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../guide/spark/">User Guide</a>
       <a class="ld-toptab active" href="../../">Specification</a>
       <a class="ld-toptab" href="../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../../integrations/">Integrations</a>
@@ -70,213 +71,464 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+          <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Specification</div>
+      
     <a href="../../">Overview</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">File Format</div>
+      
     <a href="../../file/">Specification</a>
+      
     <a href="../../file/encoding/">Encoding Strategy</a>
+      
     <a href="../../file/versioning/">Versioning</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Table Format</div>
+      
     <a href="../">Lance Table Format</a>
+      
     <a href="../schema/">Schema</a>
+      
+    <a href="../blob/">Blob v2</a>
+      
+    <a href="../table_config/">Table Config</a>
+      
     <a href="../versioning/">Versioning</a>
+      
     <a class="active" href="./">Transactions</a>
+      
     <a href="../layout/">Layout</a>
-    <a href="../branch_tag/">Branch & Tag</a>
-    <a href="../row_id_lineage/">Row ID & Lineage</a>
+      
+    <a href="../branch_tag/">Branch &amp; Tag</a>
+      
+    <a href="../row_id_lineage/">Row ID &amp; Lineage</a>
+      
     <a href="../data_overlay_file/">Data Overlay Files</a>
+      
+    <a href="../clustering/">Clustering Metadata</a>
+      
     <a href="../fragment_metadata/">Fragment Metadata Tree</a>
-    <a href="../mem_wal/">MemTable & WAL</a>
-  </div><div class="ld-sidenav__group">
+      
+    <a href="../mem_wal/">MemTable &amp; WAL</a>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Index Formats</div>
+      
     <a href="../../index/">Overview</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Scalar Indices</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Scalar Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../index/scalar/btree/">BTree</a>
+        
     <a href="../../index/scalar/bitmap/">Bitmap</a>
+        
     <a href="../../index/scalar/label_list/">Label List</a>
+        
     <a href="../../index/scalar/zonemap/">Zone Map</a>
+        
+    <a href="../../index/scalar/zone_write_seeds/">Zone Write Seeds</a>
+        
     <a href="../../index/scalar/bloom_filter/">Bloom Filter</a>
+        
     <a href="../../index/scalar/fts/">Full Text Search</a>
+        
     <a href="../../index/scalar/ngram/">N-gram</a>
+        
     <a href="../../index/scalar/minhash_lsh/">MinHash LSH (experimental)</a>
+        
     <a href="../../index/scalar/fmindex/">FM-Index</a>
+        
     <a href="../../index/scalar/rtree/">RTree</a>
+        
     <a href="../../index/scalar/json/">JSON</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Vector Indices</div>
+        
+    <a href="../../index/scalar/list_element/">List Element (experimental)</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Vector Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../index/vector/">Vector Indices</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">System Indices</div>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>System Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../index/system/frag_reuse/">Fragment Reuse</a>
+        
     <a href="../../index/system/mem_wal/">MemWAL</a>
-  </div><div class="ld-sidenav__group">
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Catalog Specs</div>
+      
     <a href="../../catalog/">Overview</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Directory Catalog</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Directory Catalog</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../catalog/dir/">Lance Directory Catalog</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">REST Catalog</div>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>REST Catalog</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../catalog/rest/">Lance REST Catalog</a>
-  </div><div class="ld-sidenav__group">
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Namespace Client Spec</div>
+      
     <a href="../../namespace/">Overview</a>
-    <a href="../../namespace/object-relationship/">Objects & Relationships</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Operations</div>
+      
+    <a href="../../namespace/object-relationship/">Objects &amp; Relationships</a>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../namespace/operations/">Overview</a>
+        
     <a href="../../namespace/operations/errors/">Errors</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Models</div>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Models</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../namespace/operations/models/">Operation Models</a>
+        
     <a href="../../namespace/operations/models/AddColumnsEntry/">AddColumnsEntry</a>
+        
     <a href="../../namespace/operations/models/AddVirtualColumnEntry/">AddVirtualColumnEntry</a>
+        
     <a href="../../namespace/operations/models/AlterColumnsEntry/">AlterColumnsEntry</a>
+        
     <a href="../../namespace/operations/models/AlterTableAddColumnsRequest/">AlterTableAddColumnsRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTableAddColumnsResponse/">AlterTableAddColumnsResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTableAlterColumnsRequest/">AlterTableAlterColumnsRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTableAlterColumnsResponse/">AlterTableAlterColumnsResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTableBackfillColumnsRequest/">AlterTableBackfillColumnsRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTableBackfillColumnsResponse/">AlterTableBackfillColumnsResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTableDropColumnsRequest/">AlterTableDropColumnsRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTableDropColumnsResponse/">AlterTableDropColumnsResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionAction/">AlterTransactionAction</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionRequest/">AlterTransactionRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionResponse/">AlterTransactionResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionSetProperty/">AlterTransactionSetProperty</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionSetStatus/">AlterTransactionSetStatus</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionUnsetProperty/">AlterTransactionUnsetProperty</a>
+        
     <a href="../../namespace/operations/models/AlterVirtualColumnEntry/">AlterVirtualColumnEntry</a>
+        
     <a href="../../namespace/operations/models/AnalyzeTableQueryPlanRequest/">AnalyzeTableQueryPlanRequest</a>
+        
     <a href="../../namespace/operations/models/AnalyzeTableQueryPlanResponse/">AnalyzeTableQueryPlanResponse</a>
+        
     <a href="../../namespace/operations/models/BatchCommitTablesRequest/">BatchCommitTablesRequest</a>
+        
     <a href="../../namespace/operations/models/BatchCommitTablesResponse/">BatchCommitTablesResponse</a>
+        
     <a href="../../namespace/operations/models/BatchCreateTableVersionsRequest/">BatchCreateTableVersionsRequest</a>
+        
     <a href="../../namespace/operations/models/BatchCreateTableVersionsResponse/">BatchCreateTableVersionsResponse</a>
+        
     <a href="../../namespace/operations/models/BatchDeleteTableVersionsRequest/">BatchDeleteTableVersionsRequest</a>
+        
     <a href="../../namespace/operations/models/BatchDeleteTableVersionsResponse/">BatchDeleteTableVersionsResponse</a>
+        
     <a href="../../namespace/operations/models/BooleanQuery/">BooleanQuery</a>
+        
     <a href="../../namespace/operations/models/BoostQuery/">BoostQuery</a>
+        
     <a href="../../namespace/operations/models/CommitTableOperation/">CommitTableOperation</a>
+        
     <a href="../../namespace/operations/models/CommitTableResult/">CommitTableResult</a>
+        
     <a href="../../namespace/operations/models/CountTableRowsRequest/">CountTableRowsRequest</a>
+        
     <a href="../../namespace/operations/models/CreateNamespaceRequest/">CreateNamespaceRequest</a>
+        
     <a href="../../namespace/operations/models/CreateNamespaceResponse/">CreateNamespaceResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableIndexRequest/">CreateTableIndexRequest</a>
+        
     <a href="../../namespace/operations/models/CreateTableIndexResponse/">CreateTableIndexResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableRequest/">CreateTableRequest</a>
+        
     <a href="../../namespace/operations/models/CreateTableResponse/">CreateTableResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableScalarIndexResponse/">CreateTableScalarIndexResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableTagRequest/">CreateTableTagRequest</a>
+        
     <a href="../../namespace/operations/models/CreateTableTagResponse/">CreateTableTagResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableVersionEntry/">CreateTableVersionEntry</a>
+        
     <a href="../../namespace/operations/models/CreateTableVersionRequest/">CreateTableVersionRequest</a>
+        
     <a href="../../namespace/operations/models/CreateTableVersionResponse/">CreateTableVersionResponse</a>
+        
     <a href="../../namespace/operations/models/DeclareTableRequest/">DeclareTableRequest</a>
+        
     <a href="../../namespace/operations/models/DeclareTableResponse/">DeclareTableResponse</a>
+        
     <a href="../../namespace/operations/models/DeleteFromTableRequest/">DeleteFromTableRequest</a>
+        
     <a href="../../namespace/operations/models/DeleteFromTableResponse/">DeleteFromTableResponse</a>
+        
     <a href="../../namespace/operations/models/DeleteTableTagRequest/">DeleteTableTagRequest</a>
+        
     <a href="../../namespace/operations/models/DeleteTableTagResponse/">DeleteTableTagResponse</a>
+        
     <a href="../../namespace/operations/models/DeregisterTableRequest/">DeregisterTableRequest</a>
+        
     <a href="../../namespace/operations/models/DeregisterTableResponse/">DeregisterTableResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeNamespaceRequest/">DescribeNamespaceRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeNamespaceResponse/">DescribeNamespaceResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeTableIndexStatsRequest/">DescribeTableIndexStatsRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeTableIndexStatsResponse/">DescribeTableIndexStatsResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeTableRequest/">DescribeTableRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeTableResponse/">DescribeTableResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeTableVersionRequest/">DescribeTableVersionRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeTableVersionResponse/">DescribeTableVersionResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeTransactionRequest/">DescribeTransactionRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeTransactionResponse/">DescribeTransactionResponse</a>
+        
     <a href="../../namespace/operations/models/DropNamespaceRequest/">DropNamespaceRequest</a>
+        
     <a href="../../namespace/operations/models/DropNamespaceResponse/">DropNamespaceResponse</a>
+        
     <a href="../../namespace/operations/models/DropTableIndexRequest/">DropTableIndexRequest</a>
+        
     <a href="../../namespace/operations/models/DropTableIndexResponse/">DropTableIndexResponse</a>
+        
     <a href="../../namespace/operations/models/DropTableRequest/">DropTableRequest</a>
+        
     <a href="../../namespace/operations/models/DropTableResponse/">DropTableResponse</a>
+        
     <a href="../../namespace/operations/models/ErrorResponse/">ErrorResponse</a>
+        
     <a href="../../namespace/operations/models/ExplainTableQueryPlanRequest/">ExplainTableQueryPlanRequest</a>
+        
     <a href="../../namespace/operations/models/ExplainTableQueryPlanResponse/">ExplainTableQueryPlanResponse</a>
+        
     <a href="../../namespace/operations/models/FragmentStats/">FragmentStats</a>
+        
     <a href="../../namespace/operations/models/FragmentSummary/">FragmentSummary</a>
+        
     <a href="../../namespace/operations/models/FtsQuery/">FtsQuery</a>
+        
     <a href="../../namespace/operations/models/GetTableStatsRequest/">GetTableStatsRequest</a>
+        
     <a href="../../namespace/operations/models/GetTableStatsResponse/">GetTableStatsResponse</a>
+        
     <a href="../../namespace/operations/models/GetTableTagVersionRequest/">GetTableTagVersionRequest</a>
+        
     <a href="../../namespace/operations/models/GetTableTagVersionResponse/">GetTableTagVersionResponse</a>
+        
     <a href="../../namespace/operations/models/Identity/">Identity</a>
+        
     <a href="../../namespace/operations/models/IndexContent/">IndexContent</a>
+        
     <a href="../../namespace/operations/models/InsertIntoTableRequest/">InsertIntoTableRequest</a>
+        
     <a href="../../namespace/operations/models/InsertIntoTableResponse/">InsertIntoTableResponse</a>
+        
     <a href="../../namespace/operations/models/JsonArrowDataType/">JsonArrowDataType</a>
+        
     <a href="../../namespace/operations/models/JsonArrowField/">JsonArrowField</a>
+        
     <a href="../../namespace/operations/models/JsonArrowSchema/">JsonArrowSchema</a>
+        
     <a href="../../namespace/operations/models/ListNamespacesRequest/">ListNamespacesRequest</a>
+        
     <a href="../../namespace/operations/models/ListNamespacesResponse/">ListNamespacesResponse</a>
+        
     <a href="../../namespace/operations/models/ListTableIndicesRequest/">ListTableIndicesRequest</a>
+        
     <a href="../../namespace/operations/models/ListTableIndicesResponse/">ListTableIndicesResponse</a>
+        
     <a href="../../namespace/operations/models/ListTableTagsRequest/">ListTableTagsRequest</a>
+        
     <a href="../../namespace/operations/models/ListTableTagsResponse/">ListTableTagsResponse</a>
+        
     <a href="../../namespace/operations/models/ListTableVersionsRequest/">ListTableVersionsRequest</a>
+        
     <a href="../../namespace/operations/models/ListTableVersionsResponse/">ListTableVersionsResponse</a>
+        
     <a href="../../namespace/operations/models/ListTablesRequest/">ListTablesRequest</a>
+        
     <a href="../../namespace/operations/models/ListTablesResponse/">ListTablesResponse</a>
+        
     <a href="../../namespace/operations/models/MatchQuery/">MatchQuery</a>
+        
     <a href="../../namespace/operations/models/MergeInsertIntoTableRequest/">MergeInsertIntoTableRequest</a>
+        
     <a href="../../namespace/operations/models/MergeInsertIntoTableResponse/">MergeInsertIntoTableResponse</a>
+        
     <a href="../../namespace/operations/models/MultiMatchQuery/">MultiMatchQuery</a>
+        
     <a href="../../namespace/operations/models/NamespaceExistsRequest/">NamespaceExistsRequest</a>
+        
     <a href="../../namespace/operations/models/PartitionField/">PartitionField</a>
+        
     <a href="../../namespace/operations/models/PartitionSpec/">PartitionSpec</a>
+        
     <a href="../../namespace/operations/models/PartitionTransform/">PartitionTransform</a>
+        
     <a href="../../namespace/operations/models/PhraseQuery/">PhraseQuery</a>
+        
     <a href="../../namespace/operations/models/QueryTableRequest/">QueryTableRequest</a>
+        
     <a href="../../namespace/operations/models/QueryTableRequestColumns/">QueryTableRequestColumns</a>
+        
     <a href="../../namespace/operations/models/QueryTableRequestFullTextQuery/">QueryTableRequestFullTextQuery</a>
+        
     <a href="../../namespace/operations/models/QueryTableRequestVector/">QueryTableRequestVector</a>
+        
     <a href="../../namespace/operations/models/RefreshMaterializedViewRequest/">RefreshMaterializedViewRequest</a>
+        
     <a href="../../namespace/operations/models/RefreshMaterializedViewResponse/">RefreshMaterializedViewResponse</a>
+        
     <a href="../../namespace/operations/models/RegisterTableRequest/">RegisterTableRequest</a>
+        
     <a href="../../namespace/operations/models/RegisterTableResponse/">RegisterTableResponse</a>
+        
     <a href="../../namespace/operations/models/RenameTableRequest/">RenameTableRequest</a>
+        
     <a href="../../namespace/operations/models/RenameTableResponse/">RenameTableResponse</a>
+        
     <a href="../../namespace/operations/models/RestoreTableRequest/">RestoreTableRequest</a>
+        
     <a href="../../namespace/operations/models/RestoreTableResponse/">RestoreTableResponse</a>
+        
     <a href="../../namespace/operations/models/StringFtsQuery/">StringFtsQuery</a>
+        
     <a href="../../namespace/operations/models/StructuredFtsQuery/">StructuredFtsQuery</a>
+        
     <a href="../../namespace/operations/models/TableBasicStats/">TableBasicStats</a>
+        
     <a href="../../namespace/operations/models/TableExistsRequest/">TableExistsRequest</a>
+        
     <a href="../../namespace/operations/models/TableVersion/">TableVersion</a>
+        
     <a href="../../namespace/operations/models/TagContents/">TagContents</a>
+        
     <a href="../../namespace/operations/models/UpdateTableRequest/">UpdateTableRequest</a>
+        
     <a href="../../namespace/operations/models/UpdateTableResponse/">UpdateTableResponse</a>
+        
     <a href="../../namespace/operations/models/UpdateTableSchemaMetadataRequest/">UpdateTableSchemaMetadataRequest</a>
+        
     <a href="../../namespace/operations/models/UpdateTableSchemaMetadataResponse/">UpdateTableSchemaMetadataResponse</a>
+        
     <a href="../../namespace/operations/models/UpdateTableTagRequest/">UpdateTableTagRequest</a>
+        
     <a href="../../namespace/operations/models/UpdateTableTagResponse/">UpdateTableTagResponse</a>
+        
     <a href="../../namespace/operations/models/VersionRange/">VersionRange</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Supported Catalogs</div>
+      </div>
+    </details>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Supported Catalogs</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../namespace/supported-catalogs/">Overview</a>
+        
     <a href="../../namespace/supported-catalogs/lance-dir/">Lance Directory Catalog</a>
+        
     <a href="../../namespace/supported-catalogs/lance-rest/">Lance REST Catalog</a>
+        
     <a href="../../namespace/supported-catalogs/gravitino/">Apache Gravitino</a>
+        
     <a href="../../namespace/supported-catalogs/hive2/">Apache Hive MetaStore V2</a>
+        
     <a href="../../namespace/supported-catalogs/hive3/">Apache Hive MetaStore V3</a>
+        
     <a href="../../namespace/supported-catalogs/iceberg/">Apache Iceberg REST Catalog</a>
+        
     <a href="../../namespace/supported-catalogs/polaris/">Apache Polaris</a>
+        
     <a href="../../namespace/supported-catalogs/glue/">AWS Glue</a>
+        
     <a href="../../namespace/supported-catalogs/biglake/">Google BigLake</a>
+        
     <a href="../../namespace/supported-catalogs/dataproc/">Google Dataproc</a>
+        
     <a href="../../namespace/supported-catalogs/onelake/">Microsoft OneLake</a>
+        
     <a href="../../namespace/supported-catalogs/unity/">Unity Catalog</a>
+        
     <a href="../../namespace/supported-catalogs/template/">Template</a>
+      </div>
+    </details>
   </div>
     </aside>
 
@@ -328,8 +580,27 @@ These files serve two purposes:</p>
 When concurrent writers conflict, the system loads transaction files to detect conflicts and attempts to rebase the transaction if possible.
 If the atomic commit fails, the process retries with updated transaction state.
 For detailed conflict detection and resolution mechanisms, see the <a href="#conflict-resolution">Conflict Resolution</a> section.</p>
+<h3 id="validation">Validation<a class="headerlink" href="#validation" title="Permanent link">&para;</a></h3>
+<p>Before writing a manifest, a writer validates the manifest its transaction
+would produce. These checks apply to every transaction, whether it names one of
+the operations below or carries a <code>CompositeOperation</code>. A transaction that
+fails one is rejected rather than committed, and a retry validates again
+against the version it rebased onto.</p>
+<ul>
+<li><strong>Required fields have data.</strong> A field is required when it and all of its
+  ancestors are non-nullable. Every fragment the transaction adds, or whose
+  data files it changes, must store data for each required field; a fragment
+  without it would read the field back as nulls. When the transaction makes a
+  field required, by adding it as non-nullable or by making it non-nullable,
+  every fragment is checked.</li>
+<li><strong>Every data file stores at least one field.</strong></li>
+<li><strong>Fragment IDs are unique</strong> within the manifest.</li>
+<li><strong>Field IDs follow the allocation rules.</strong> When the manifest sets
+  <code>max_allocated_field_id</code>, every field ID it references must satisfy the
+  <a href="../#manifest">non-reusable field ID rules</a>.</li>
+</ul>
 <h2 id="transaction-types">Transaction Types<a class="headerlink" href="#transaction-types" title="Permanent link">&para;</a></h2>
-<p>The authoritative specification for transaction types is defined in <a href="https://github.com/lancedb/lance/blob/main/protos/transaction.proto"><code>protos/transaction.proto</code></a>.</p>
+<p>The authoritative specification for transaction types is defined in <a href="https://github.com/lancedb/lance/tree/main/protos/transaction"><code>protos/transaction/</code></a>.</p>
 <p>Each transaction contains a <code>read_version</code> field indicating the table version from which the transaction was built,
 a <code>uuid</code> field uniquely identifying the transaction, and an <code>operation</code> field specifying one of the following transaction types:</p>
 <p>In the following section, we will describe each transaction type and its compatibility with other transaction types. This
@@ -402,14 +673,24 @@ Generally these conflicts are rebaseable or retryable.</p>
 <ul>
 <li>Merge (only if there are overlapping fragments)</li>
 <li>Rewrite (only if there are overlapping fragments)</li>
-<li>DataReplacement (only if there are overlapping fragments)</li>
+<li>DataReplacement (only if fragments overlap and <code>data_change</code> is either true or absent)</li>
 </ul>
-<p>These operations conflict with delete but can potentially be rebased. The deletion
-masks from the two operations will be merged. However, if both operations modified
-the same rows, then the conflict becomes a retryable conflict.</p>
+<p>A delete can rebase over an overlapping DataReplacement with <code>data_change</code> set to false. The replacement preserves the
+values used by the delete predicate and the physical row offsets used by the deletion vector. For each fragment the
+delete updates, the rebased transaction uses the current data files.</p>
+<p>These operations conflict with delete but can potentially be rebased. Two Deletes
+may merge their deletion vectors; if either operation is an Update, overlapping
+rows are a retryable conflict.</p>
 <ul>
-<li>Delete</li>
-<li>Update</li>
+<li>Delete: two Deletes that modify the same fragment may merge their deletion
+  vectors even when both delete the same rows. The merged vector must be the
+  union of the two, so each row appears once. A Delete keeps the fragment when the
+  fragment remains in the manifest with a deletion vector, even if that vector
+  covers every row. If the union covers every physical row, the rebased Delete may
+  remove the fragment. An implementation may return a retryable conflict instead.</li>
+<li>Update: a Delete and an Update that modified the same rows must not merge. The
+  conflict is retryable, because the Update may have moved or changed the rows the
+  Delete predicate selected on.</li>
 </ul>
 <h3 id="overwrite">Overwrite<a class="headerlink" href="#overwrite" title="Permanent link">&para;</a></h3>
 <p>Creates or completely overwrites the table with new data, schema, and configuration.</p>
@@ -480,7 +761,7 @@ row ids feature is enable, then the rewrite operation is compatible with index c
 that are retryable conflicts with index creation:</p>
 <ul>
 <li>Rewrite (only if overlapping fragments, no stable row ids, and no fragment reuse index)</li>
-<li>DataReplacement (only if overlapping fragments and the column being replaced is being indexed)</li>
+<li>DataReplacement (only if the column being replaced is being indexed and <code>data_change</code> is not false)</li>
 </ul>
 <p>Some indices are special singleton indices. For example, the fragment reuse index and the mem wal index. If a conflict occurs
 between two operations that are modifying the same singleton index, then we must rebase the operation and merge the indexes.
@@ -515,44 +796,52 @@ entry in the manifest's index section.</p>
 </span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="cm">   */</span>
 </span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataFragment</span><span class="w"> </span><span class="na">new_fragments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
 </span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
-</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="w">  </span><span class="cm">/* During a rewrite an index may be rewritten.  We only serialize the UUID</span>
-</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="cm">   * since a rewrite should not change the other index parameters.</span>
-</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="cm">   */</span>
-</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">  </span><span class="kd">message</span><span class="w"> </span><span class="nc">RewrittenIndex</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="w">    </span><span class="c1">// The id of the index that will be replaced</span>
-</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="w">    </span><span class="n">UUID</span><span class="w"> </span><span class="na">old_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">    </span><span class="c1">// the id of the new index</span>
-</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="w">    </span><span class="n">UUID</span><span class="w"> </span><span class="na">new_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
-</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="w">    </span><span class="c1">// the new index details</span>
-</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="w">    </span><span class="n">google.protobuf.Any</span><span class="w"> </span><span class="na">new_index_details</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
-</span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="w">    </span><span class="c1">// the version of the new index</span>
-</span><span id="__span-4-28"><a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="w">    </span><span class="kt">uint32</span><span class="w"> </span><span class="na">new_index_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
-</span><span id="__span-4-29"><a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="w">    </span><span class="cm">/* Files in the new index with their sizes.</span>
-</span><span id="__span-4-30"><a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a><span class="cm">     * Empty if file sizes are not available (e.g. older writers).</span>
-</span><span id="__span-4-31"><a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a><span class="cm">     */</span>
-</span><span id="__span-4-32"><a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a><span class="w">    </span><span class="k">repeated</span><span class="w"> </span><span class="n">IndexFile</span><span class="w"> </span><span class="na">new_index_files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
-</span><span id="__span-4-33"><a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-4-34"><a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a>
-</span><span id="__span-4-35"><a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a><span class="w">  </span><span class="c1">// A group of rewrite files that are all part of the same rewrite.</span>
-</span><span id="__span-4-36"><a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a><span class="w">  </span><span class="kd">message</span><span class="w"> </span><span class="nc">RewriteGroup</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-4-37"><a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a><span class="w">    </span><span class="cm">/* The old fragment that is being replaced</span>
-</span><span id="__span-4-38"><a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="cm">     *</span>
-</span><span id="__span-4-39"><a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a><span class="cm">     * This should have an existing fragment ID.</span>
-</span><span id="__span-4-40"><a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a><span class="cm">     */</span>
-</span><span id="__span-4-41"><a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a><span class="w">    </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataFragment</span><span class="w"> </span><span class="na">old_fragments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-4-42"><a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a><span class="w">    </span><span class="cm">/* The new fragment</span>
-</span><span id="__span-4-43"><a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a><span class="cm">     *</span>
-</span><span id="__span-4-44"><a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a><span class="cm">     * The ID should have been reserved by an earlier</span>
-</span><span id="__span-4-45"><a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a><span class="cm">     * reserve operation</span>
-</span><span id="__span-4-46"><a id="__codelineno-4-46" name="__codelineno-4-46" href="#__codelineno-4-46"></a><span class="cm">     */</span>
-</span><span id="__span-4-47"><a id="__codelineno-4-47" name="__codelineno-4-47" href="#__codelineno-4-47"></a><span class="w">    </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataFragment</span><span class="w"> </span><span class="na">new_fragments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
-</span><span id="__span-4-48"><a id="__codelineno-4-48" name="__codelineno-4-48" href="#__codelineno-4-48"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-4-49"><a id="__codelineno-4-49" name="__codelineno-4-49" href="#__codelineno-4-49"></a>
-</span><span id="__span-4-50"><a id="__codelineno-4-50" name="__codelineno-4-50" href="#__codelineno-4-50"></a><span class="w">  </span><span class="c1">// Groups of files that have been rewritten</span>
-</span><span id="__span-4-51"><a id="__codelineno-4-51" name="__codelineno-4-51" href="#__codelineno-4-51"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">RewriteGroup</span><span class="w"> </span><span class="na">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
-</span><span id="__span-4-52"><a id="__codelineno-4-52" name="__codelineno-4-52" href="#__codelineno-4-52"></a><span class="w">  </span><span class="c1">// Indices that have been rewritten</span>
-</span><span id="__span-4-53"><a id="__codelineno-4-53" name="__codelineno-4-53" href="#__codelineno-4-53"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">RewrittenIndex</span><span class="w"> </span><span class="na">rewritten_indices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
-</span><span id="__span-4-54"><a id="__codelineno-4-54" name="__codelineno-4-54" href="#__codelineno-4-54"></a><span class="p">}</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="w">  </span><span class="c1">// Identifies the replaced index segment and records its replacement metadata.</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">  </span><span class="kd">message</span><span class="w"> </span><span class="nc">RewrittenIndex</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="w">    </span><span class="c1">// The id of the index that will be replaced</span>
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">    </span><span class="n">UUID</span><span class="w"> </span><span class="na">old_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="w">    </span><span class="c1">// the id of the new index</span>
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="w">    </span><span class="n">UUID</span><span class="w"> </span><span class="na">new_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">    </span><span class="c1">// the new index details</span>
+</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="w">    </span><span class="n">google.protobuf.Any</span><span class="w"> </span><span class="na">new_index_details</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="w">    </span><span class="c1">// the version of the new index</span>
+</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="w">    </span><span class="kt">uint32</span><span class="w"> </span><span class="na">new_index_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+</span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="w">    </span><span class="cm">/* Files in the new index with their sizes.</span>
+</span><span id="__span-4-28"><a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="cm">     * Empty if file sizes are not available (e.g. older writers).</span>
+</span><span id="__span-4-29"><a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="cm">     */</span>
+</span><span id="__span-4-30"><a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a><span class="w">    </span><span class="k">repeated</span><span class="w"> </span><span class="n">IndexFile</span><span class="w"> </span><span class="na">new_index_files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</span><span id="__span-4-31"><a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a><span class="w">    </span><span class="cm">/* The minor version of the new index segment's layout, to record as</span>
+</span><span id="__span-4-32"><a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a><span class="cm">     * its IndexMetadata.minor_version. A writer that carries the old</span>
+</span><span id="__span-4-33"><a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="cm">     * segment's contents over states the lower of the old segment's minor</span>
+</span><span id="__span-4-34"><a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="cm">     * version and its own latest; one that rewrote them in its latest layout</span>
+</span><span id="__span-4-35"><a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a><span class="cm">     * states that layout's.</span>
+</span><span id="__span-4-36"><a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a><span class="cm">     *</span>
+</span><span id="__span-4-37"><a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a><span class="cm">     * Absent when the writer did not state one: the new segment then</span>
+</span><span id="__span-4-38"><a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="cm">     * records minor version 0. Not used when new_id equals old_id.</span>
+</span><span id="__span-4-39"><a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a><span class="cm">     */</span>
+</span><span id="__span-4-40"><a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a><span class="w">    </span><span class="k">optional</span><span class="w"> </span><span class="kt">uint32</span><span class="w"> </span><span class="na">new_minor_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+</span><span id="__span-4-41"><a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-4-42"><a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a>
+</span><span id="__span-4-43"><a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a><span class="w">  </span><span class="c1">// A group of rewrite files that are all part of the same rewrite.</span>
+</span><span id="__span-4-44"><a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a><span class="w">  </span><span class="kd">message</span><span class="w"> </span><span class="nc">RewriteGroup</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-45"><a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a><span class="w">    </span><span class="cm">/* The old fragment that is being replaced</span>
+</span><span id="__span-4-46"><a id="__codelineno-4-46" name="__codelineno-4-46" href="#__codelineno-4-46"></a><span class="cm">     *</span>
+</span><span id="__span-4-47"><a id="__codelineno-4-47" name="__codelineno-4-47" href="#__codelineno-4-47"></a><span class="cm">     * This should have an existing fragment ID.</span>
+</span><span id="__span-4-48"><a id="__codelineno-4-48" name="__codelineno-4-48" href="#__codelineno-4-48"></a><span class="cm">     */</span>
+</span><span id="__span-4-49"><a id="__codelineno-4-49" name="__codelineno-4-49" href="#__codelineno-4-49"></a><span class="w">    </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataFragment</span><span class="w"> </span><span class="na">old_fragments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-4-50"><a id="__codelineno-4-50" name="__codelineno-4-50" href="#__codelineno-4-50"></a><span class="w">    </span><span class="cm">/* The new fragment</span>
+</span><span id="__span-4-51"><a id="__codelineno-4-51" name="__codelineno-4-51" href="#__codelineno-4-51"></a><span class="cm">     *</span>
+</span><span id="__span-4-52"><a id="__codelineno-4-52" name="__codelineno-4-52" href="#__codelineno-4-52"></a><span class="cm">     * The ID should have been reserved by an earlier</span>
+</span><span id="__span-4-53"><a id="__codelineno-4-53" name="__codelineno-4-53" href="#__codelineno-4-53"></a><span class="cm">     * reserve operation</span>
+</span><span id="__span-4-54"><a id="__codelineno-4-54" name="__codelineno-4-54" href="#__codelineno-4-54"></a><span class="cm">     */</span>
+</span><span id="__span-4-55"><a id="__codelineno-4-55" name="__codelineno-4-55" href="#__codelineno-4-55"></a><span class="w">    </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataFragment</span><span class="w"> </span><span class="na">new_fragments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span id="__span-4-56"><a id="__codelineno-4-56" name="__codelineno-4-56" href="#__codelineno-4-56"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-4-57"><a id="__codelineno-4-57" name="__codelineno-4-57" href="#__codelineno-4-57"></a>
+</span><span id="__span-4-58"><a id="__codelineno-4-58" name="__codelineno-4-58" href="#__codelineno-4-58"></a><span class="w">  </span><span class="c1">// Groups of files that have been rewritten</span>
+</span><span id="__span-4-59"><a id="__codelineno-4-59" name="__codelineno-4-59" href="#__codelineno-4-59"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">RewriteGroup</span><span class="w"> </span><span class="na">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</span><span id="__span-4-60"><a id="__codelineno-4-60" name="__codelineno-4-60" href="#__codelineno-4-60"></a><span class="w">  </span><span class="c1">// Indices that have been rewritten</span>
+</span><span id="__span-4-61"><a id="__codelineno-4-61" name="__codelineno-4-61" href="#__codelineno-4-61"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">RewrittenIndex</span><span class="w"> </span><span class="na">rewritten_indices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+</span><span id="__span-4-62"><a id="__codelineno-4-62" name="__codelineno-4-62" href="#__codelineno-4-62"></a><span class="p">}</span>
 </span></code></pre></div>
 
 </details>
@@ -689,8 +978,14 @@ currently exist (project is cheap and easy enough to retry).</p>
 other operation. Here are the operations that conflict with Restore:</p>
 <ul>
 <li>UpdateMemWalState</li>
-<li>UpdateConfig (only if it updates schema or field metadata, which a restore rewinds)</li>
+<li>UpdateConfig (only if it changes schema or field metadata, or changes table metadata
+  by setting <code>table_metadata_updates.replace</code> or providing an <code>update_entries</code> entry)</li>
 </ul>
+<p>A config-only UpdateConfig and an empty, non-replacing <code>table_metadata_updates</code> are
+compatible with Restore. Any other table metadata change is an incompatible conflict:
+it must not be rebased over Restore, because Restore rewinds <code>Manifest.table_metadata</code>
+and provider metadata keys are opaque to Lance and may refer to clustering definitions
+the restore discarded. The writer must recompute the update from the restored snapshot.</p>
 <h3 id="reservefragments">ReserveFragments<a class="headerlink" href="#reservefragments" title="Permanent link">&para;</a></h3>
 <p>Pre-allocates fragment IDs for use in future <code>Rewrite</code> operations.
 This allows rewrite operations to reference fragment IDs before the rewrite transaction is committed.</p>
@@ -714,33 +1009,26 @@ only conflicts with operations that modify the max fragment id. Here are the ope
 <h3 id="clone">Clone<a class="headerlink" href="#clone" title="Permanent link">&para;</a></h3>
 <p>Creates a shallow or deep copy of the table.
 Shallow clones are metadata-only copies that reference original data files through <code>base_paths</code>.
-Deep clones are full copies using object storage native copy operations (e.g., S3 CopyObject).</p>
+Deep clones copy the source files to the destination before committing the clone.</p>
 <details>
 <summary>Clone protobuf message</summary>
 
 <div class="language-protobuf highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">Clone</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="cm">/* - true:  Performs a metadata-only clone (copies manifest without data files).</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="cm">   *          The cloned dataset references original data through `base_paths`,</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="cm">   *          suitable for experimental scenarios or rapid metadata migration.</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="cm">   * - false: Performs a full deep clone using the underlying object storage's native</span>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="cm">   *          copy API (e.g., S3 CopyObject, GCS rewrite). This leverages server-side</span>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="cm">   *          bulk copy operations to bypass download/upload bottlenecks, achieving</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="cm">   *          near-linear speedup for large datasets (typically 3-10x faster than</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="cm">   *          manual file transfers). The operation maintains atomicity and data</span>
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="cm">   *          integrity guarantees provided by the storage backend.</span>
-</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="cm">   */</span>
-</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="na">is_shallow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">  </span><span class="cm">/* the reference name in the source dataset</span>
-</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="cm">   * in most cases it should be the branch or tag name in the source dataset</span>
-</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="cm">   */</span>
-</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">ref_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
-</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="w">  </span><span class="c1">// the version of the source dataset for cloning</span>
-</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="w">  </span><span class="kt">uint64</span><span class="w"> </span><span class="na">ref_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
-</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="w">  </span><span class="c1">// the absolute base path of the source dataset for cloning</span>
-</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">ref_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
-</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="w">  </span><span class="c1">// if the target dataset is a branch, this is the branch name of the target dataset</span>
-</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">branch_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
-</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a><span class="p">}</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="cm">/* True for a shallow clone that references source files through `base_paths`.</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="cm">   * False for a deep clone that copies source files.</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="cm">   */</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="na">is_shallow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span><span class="cm">/* the reference name in the source dataset</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="cm">   * in most cases it should be the branch or tag name in the source dataset</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="cm">   */</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">ref_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">  </span><span class="c1">// the version of the source dataset for cloning</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">  </span><span class="kt">uint64</span><span class="w"> </span><span class="na">ref_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">  </span><span class="c1">// the absolute base path of the source dataset for cloning</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">ref_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">  </span><span class="c1">// if the target dataset is a branch, this is the branch name of the target dataset</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">branch_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="p">}</span>
 </span></code></pre></div>
 
 </details>
@@ -749,44 +1037,46 @@ Deep clones are full copies using object storage native copy operations (e.g., S
 <p>The Clone operation can only be the first operation in a dataset. If there is an existing dataset, then the Clone operation will fail.
 As a result, there is no such thing as a conflict with Clone.</p>
 <h3 id="update">Update<a class="headerlink" href="#update" title="Permanent link">&para;</a></h3>
-<p>Modifies row values without adding or removing rows.
+<p>Updates rows or applies merge-insert changes, including inserts and deletes.
 Supports two execution modes: REWRITE_ROWS deletes rows in current fragments and rewrites them in new fragments, which is optimal when the majority of columns are modified or only a small number of rows are affected; REWRITE_COLUMNS fully rewrites affected columns within fragments by tombstoning old column versions, which is optimal when most rows are affected but only a subset of columns are modified.</p>
 <details>
 <summary>Update protobuf message</summary>
 
 <div class="language-protobuf highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">Update</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="cm">/* The fragments that have been removed. These are fragments where all rows</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="cm">   * have been updated and moved to a new fragment.</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="cm">   */</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="na">removed_fragment_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">  </span><span class="c1">// The fragments that have been updated.</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataFragment</span><span class="w"> </span><span class="na">updated_fragments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">  </span><span class="c1">// The new fragments where updated rows have been moved to.</span>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataFragment</span><span class="w"> </span><span class="na">new_fragments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
-</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">  </span><span class="c1">// The ids of the fields that have been modified.</span>
-</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="kt">uint32</span><span class="w"> </span><span class="na">fields_modified</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
-</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">  </span><span class="c1">/// SSTables to mark as compacted after this transaction.</span>
-</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">CompactedSsTable</span><span class="w"> </span><span class="na">compacted_sstables</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
-</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">  </span><span class="cm">/* The fields that used to judge whether to preserve the new frag's id into</span>
-</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="cm">   * the frag bitmap of the specified indices.</span>
-</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="cm">   */</span>
-</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="kt">uint32</span><span class="w"> </span><span class="na">fields_for_preserving_frag_bitmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
-</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="w">  </span><span class="c1">// The mode of update</span>
-</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="w">  </span><span class="n">UpdateMode</span><span class="w"> </span><span class="na">update_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
-</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="w">  </span><span class="cm">/* Filter for checking existence of keys in newly inserted rows, used for conflict detection.</span>
-</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="cm">   * Only tracks keys from INSERT operations during merge insert, not updates.</span>
-</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="cm">   */</span>
-</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="n">KeyExistenceFilter</span><span class="w"> </span><span class="na">inserted_rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
-</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a><span class="w">  </span><span class="cm">/* Per-fragment physical row offsets that matched an update_columns hash join (RewriteColumns).</span>
-</span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a><span class="cm">   * Deprecated: use updated_fragment_offset_bitmaps (field 10) instead.</span>
-</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a><span class="cm">   */</span>
-</span><span id="__span-10-27"><a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a><span class="w">  </span><span class="n">map</span><span class="p">&lt;</span><span class="kt">uint64</span><span class="p">,</span><span class="w"> </span><span class="n">UInt32List</span><span class="p">&gt;</span><span class="w"> </span><span class="na">updated_fragment_offsets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
-</span><span id="__span-10-28"><a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a><span class="w">  </span><span class="cm">/* Per-fragment matched offsets as portable RoaringBitmap bytes (replaces field 9).</span>
-</span><span id="__span-10-29"><a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a><span class="cm">   * Writers emit field 10 only. Readers prefer field 10; fall back to field 9 for</span>
-</span><span id="__span-10-30"><a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a><span class="cm">   * manifests written before this change.</span>
-</span><span id="__span-10-31"><a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a><span class="cm">   */</span>
-</span><span id="__span-10-32"><a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a><span class="w">  </span><span class="n">map</span><span class="p">&lt;</span><span class="kt">uint64</span><span class="p">,</span><span class="w"> </span><span class="kt">bytes</span><span class="p">&gt;</span><span class="w"> </span><span class="na">updated_fragment_offset_bitmaps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
-</span><span id="__span-10-33"><a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a><span class="p">}</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="c1">// Fragments removed after all their rows were deleted or moved.</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="na">removed_fragment_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="c1">// The fragments that have been updated.</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataFragment</span><span class="w"> </span><span class="na">updated_fragments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">  </span><span class="c1">// New fragments containing inserted or rewritten rows.</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataFragment</span><span class="w"> </span><span class="na">new_fragments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">  </span><span class="c1">// The ids of the fields that have been modified.</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="kt">uint32</span><span class="w"> </span><span class="na">fields_modified</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">  </span><span class="c1">/// SSTables to mark as compacted after this transaction.</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">CompactedSsTable</span><span class="w"> </span><span class="na">compacted_sstables</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">  </span><span class="cm">/* The fields that used to judge whether to preserve the new frag's id into</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="cm">   * the frag bitmap of the specified indices.</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="cm">   */</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="kt">uint32</span><span class="w"> </span><span class="na">fields_for_preserving_frag_bitmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="w">  </span><span class="c1">// The mode of update</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">  </span><span class="n">UpdateMode</span><span class="w"> </span><span class="na">update_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="w">  </span><span class="cm">/* Filter for checking existence of keys in newly inserted rows, used for conflict detection.</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="cm">   * Only tracks keys from INSERT operations during merge insert, not updates.</span>
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="cm">   */</span>
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="n">lance.transaction.KeyExistenceFilter</span><span class="w"> </span><span class="na">inserted_rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="w">  </span><span class="cm">/* Per-fragment physical row offsets that matched an update_columns hash join (RewriteColumns).</span>
+</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="cm">   * Deprecated: use updated_fragment_offset_bitmaps (field 10) instead.</span>
+</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a><span class="cm">   */</span>
+</span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a><span class="w">  </span><span class="n">map</span><span class="p">&lt;</span><span class="kt">uint64</span><span class="p">,</span><span class="w"> </span><span class="n">UInt32List</span><span class="p">&gt;</span><span class="w"> </span><span class="na">updated_fragment_offsets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
+</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a><span class="w">  </span><span class="cm">/* Per-fragment matched offsets as portable RoaringBitmap bytes (replaces field 9).</span>
+</span><span id="__span-10-27"><a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a><span class="cm">   * Writers emit field 10 only. Readers prefer field 10; fall back to field 9 for</span>
+</span><span id="__span-10-28"><a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a><span class="cm">   * manifests written before this change.</span>
+</span><span id="__span-10-29"><a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a><span class="cm">   */</span>
+</span><span id="__span-10-30"><a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a><span class="w">  </span><span class="n">map</span><span class="p">&lt;</span><span class="kt">uint64</span><span class="p">,</span><span class="w"> </span><span class="kt">bytes</span><span class="p">&gt;</span><span class="w"> </span><span class="na">updated_fragment_offset_bitmaps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</span><span id="__span-10-31"><a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a><span class="w">  </span><span class="cm">/* The `dir_id` of the MemWAL `compacted_sstables` belongs to; required</span>
+</span><span id="__span-10-32"><a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a><span class="cm">   * when `compacted_sstables` is non-empty. See UpdateMemWalState.dir_id.</span>
+</span><span id="__span-10-33"><a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a><span class="cm">   */</span>
+</span><span id="__span-10-34"><a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">mem_wal_dir_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span><span class="p">;</span>
+</span><span id="__span-10-35"><a id="__codelineno-10-35" name="__codelineno-10-35" href="#__codelineno-10-35"></a><span class="p">}</span>
 </span></code></pre></div>
 
 </details>
@@ -811,16 +1101,25 @@ are rebaseable conflicts with Update:</p>
 <li>Delete</li>
 <li>Update</li>
 </ul>
+<p>An Update must not merge with a concurrent Delete or Update that modified the same
+rows; the conflict is retryable. The Update read its rows from a snapshot and wrote
+their new values against it. Rebased over a Delete of a row it selected, REWRITE_ROWS
+re-inserts the deleted row. Rebased over another Update on the same rows, REWRITE_ROWS
+inserts a second copy of the row, and REWRITE_COLUMNS leaves two column versions for
+the same rows, so one Update's values are lost. In the other direction, a pending
+Delete selected rows by values the committed Update has since changed, and
+REWRITE_ROWS may have moved them to other fragments. Two Deletes may merge; see
+<a href="#delete-compatibility">Delete Compatibility</a>.</p>
 <h3 id="updateconfig">UpdateConfig<a class="headerlink" href="#updateconfig" title="Permanent link">&para;</a></h3>
 <p>Modifies table configuration, table metadata, schema metadata, or field metadata without changing data.</p>
 <details>
 <summary>UpdateConfig protobuf message</summary>
 
 <div class="language-protobuf highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">UpdateConfig</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="n">UpdateMap</span><span class="w"> </span><span class="na">config_updates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="n">UpdateMap</span><span class="w"> </span><span class="na">table_metadata_updates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="n">UpdateMap</span><span class="w"> </span><span class="na">schema_metadata_updates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="n">map</span><span class="p">&lt;</span><span class="kt">int32</span><span class="p">,</span><span class="w"> </span><span class="n">UpdateMap</span><span class="p">&gt;</span><span class="w"> </span><span class="na">field_metadata_updates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="n">lance.transaction.UpdateMap</span><span class="w"> </span><span class="na">config_updates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="n">lance.transaction.UpdateMap</span><span class="w"> </span><span class="na">table_metadata_updates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="n">lance.transaction.UpdateMap</span><span class="w"> </span><span class="na">schema_metadata_updates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="n">map</span><span class="p">&lt;</span><span class="kt">int32</span><span class="p">,</span><span class="w"> </span><span class="n">lance.transaction.UpdateMap</span><span class="p">&gt;</span><span class="w"> </span><span class="na">field_metadata_updates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
 </span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
 </span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">  </span><span class="c1">// Deprecated -------------------------------</span>
 </span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">  </span><span class="n">map</span><span class="p">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="p">&gt;</span><span class="w"> </span><span class="na">upsert_values</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
@@ -837,41 +1136,84 @@ are rebaseable conflicts with Update:</p>
 </details>
 
 <h4 id="updateconfig-compatibility">UpdateConfig Compatibility<a class="headerlink" href="#updateconfig-compatibility" title="Permanent link">&para;</a></h4>
-<p>An UpdateConfig operation only modifies table config and tends to be compatible with other operations. Here
+<p>An UpdateConfig operation does not change data and tends to be compatible with other operations. Here
 are the operations that conflict with UpdateConfig:</p>
 <ul>
 <li>Overwrite</li>
-<li>Restore (only if the UpdateConfig updates schema or field metadata)</li>
+<li>Restore (only if the UpdateConfig changes schema or field metadata, or changes table
+  metadata by setting <code>table_metadata_updates.replace</code> or providing an <code>update_entries</code>
+  entry)</li>
 <li>UpdateConfig (only if the two operations modify the same config)</li>
 </ul>
 <h3 id="datareplacement">DataReplacement<a class="headerlink" href="#datareplacement" title="Permanent link">&para;</a></h3>
-<p>Replaces data in specific column regions with new data files.</p>
+<p>Replaces the data files backing some fields of existing fragments with new data files, without moving rows. Each
+<code>DataReplacementGroup</code> names a target fragment and one new data file for it. A fragment can be the target of several
+groups, one per new file, and different groups can carry different fields.</p>
+<p>The groups apply in order, each to the target fragment as it stands when the transaction commits (and as the previous
+groups left it), not to the fragment as the writer read it:</p>
+<ul>
+<li>If one of the fragment's data files lists the same field ids as the new file, in the same order and file version, the
+  new file's path, size and base replace that data file's.</li>
+<li>If none of the fragment's data files holds any of the new file's fields (for example, a column added as all nulls),
+  the new file is appended.</li>
+<li>If the fragment's data files hold all of the new file's fields, those fields are replaced with the tombstone id (<code>-2</code>)
+  in the files that hold them, and the new file is appended. A data file left with no field of the schema and none of
+  the fragment's spilled row lineage is removed from the fragment. A legacy (V1) data file can't tombstone single
+  fields, so a field a V1 file holds can only be replaced by an exact match.</li>
+<li>Any other replacement is rejected.</li>
+</ul>
+<p><code>data_change</code> says whether the new files change any value. When it is absent, as in every transaction written before
+the field existed, it means true. A replacement that changes data:</p>
+<ul>
+<li>withdraws, from every index on a replaced field, its coverage of the target fragments;</li>
+<li>tombstones the replaced fields in the target fragments' overlays committed at or before its read version, since the
+  new base values supersede them (see <a href="#dataoverlay">DataOverlay</a>);</li>
+<li>with stable row IDs, sets the last-updated-at version of every row in the target fragments to the new version.</li>
+</ul>
+<p>With <code>data_change</code> false, the writer asserts that the new files hold, for every physical row, the same base values the
+fragment's files held for those fields (overlays not applied), only laid out in different files. No value a reader sees
+changes, so none of the above happens: index coverage is kept, overlays keep shadowing the base, and no row's
+last-updated-at version moves. Nor does it count as writing values against a concurrent Project or Merge that may change
+a field's nullability. A compaction that repacks a fragment's columns into fewer files is such a replacement.</p>
 <details>
 <summary>DataReplacement protobuf message</summary>
 
 <div class="language-protobuf highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">DataReplacement</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataReplacementGroup</span><span class="w"> </span><span class="na">replacements</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">}</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="cm">/* A fragment can be the target of several groups, one per new file. The</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="cm">   * groups apply in order, each to the fragment as the previous ones left it.</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="cm">   */</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataReplacementGroup</span><span class="w"> </span><span class="na">replacements</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">  </span><span class="cm">/* Whether the new files change any value. Absent means true, which is what</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="cm">   * a writer that predates this field meant. False means the values were only</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="cm">   * moved to new files: index coverage, overlays, and row update versions are</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="cm">   * left as they are.</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="cm">   */</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="na">data_change</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="p">}</span>
 </span></code></pre></div>
 
 </details>
 
 <h4 id="datareplacement-compatibility">DataReplacement Compatibility<a class="headerlink" href="#datareplacement-compatibility" title="Permanent link">&para;</a></h4>
-<p>A DataReplacement operation only replaces a single column's worth of data. As a result, it can be safer and simpler than Merge
-or Update operations. It rewrites a column file positionally against the fragments it targets, so a concurrent operation only
-conflicts when it removes one of those fragments or invalidates the rows the column file covers. Here are the operations that
-conflict with DataReplacement (non-retryable):</p>
+<p>A DataReplacement operation only replaces the data of the fields its new files carry. As a result, it can be safer and
+simpler than Merge or Update operations. It rewrites column files positionally against the fragments it targets, so a
+concurrent operation conflicts when it removes one of those fragments or one of the replaced fields, moves or rewrites
+the rows the column files cover, or depends on the replaced values. Here are the operations that conflict with
+DataReplacement (non-retryable):</p>
 <ul>
 <li>Overwrite</li>
 <li>Restore</li>
 <li>UpdateMemWalState</li>
 <li>Delete (only if it removes a target fragment outright)</li>
 <li>Update (only if it removes a target fragment outright)</li>
+<li>Project (only if it drops a field being replaced)</li>
 </ul>
+<p>The last three are retryable instead when <code>data_change</code> is false: a replacement that only moves values can be planned
+again against the new version, while one that changes data would need new values from its caller.</p>
 <p>The following operations are retryable conflicts with DataReplacement:</p>
 <ul>
 <li>DataReplacement (only if same field and overlapping fragments)</li>
-<li>CreateIndex (only if the field being replaced is being indexed)</li>
+<li>CreateIndex (only if the field being replaced is being indexed, and <code>data_change</code> is not false)</li>
 <li>Rewrite (only if overlapping fragments)</li>
 <li>Update (only if it rewrites rows out of a target fragment, or rewrites one of the replaced fields in place)</li>
 <li>Merge (always)</li>
@@ -939,7 +1281,8 @@ field, it supersedes any older overlay on that field: the writer tombstones the
 overlay's entry for the rewritten field — replacing the field id with the obsolete
 sentinel, as with obsolete base columns — so the fresh base values are not silently
 shadowed. Overlay entries for other fields are preserved, and an overlay left with
-no live fields is dropped.</p>
+no live fields is dropped. A DataReplacement with <code>data_change</code> false writes no new
+values, so it tombstones nothing.</p>
 <h3 id="updatememwalstate">UpdateMemWalState<a class="headerlink" href="#updatememwalstate" title="Permanent link">&para;</a></h3>
 <p>Updates the state of MemWal indices (write-ahead log based indices).</p>
 <details>
@@ -948,7 +1291,11 @@ no live fields is dropped.</p>
 <div class="language-protobuf highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">UpdateMemWalState</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="c1">// SSTables being marked as compacted.</span>
 </span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">CompactedSsTable</span><span class="w"> </span><span class="na">compacted_sstables</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="p">}</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">  </span><span class="cm">/* The `dir_id` of the MemWAL this update was built for. The commit is</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="cm">   * rejected unless the manifest it builds on carries that MemWAL.</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="cm">   */</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">dir_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="p">}</span>
 </span></code></pre></div>
 
 </details>
@@ -970,6 +1317,197 @@ no live fields is dropped.</p>
 <p>An UpdateBases operation only modifies the base paths. As a result, it only conflicts with other
 UpdateBases operations and even then only conflicts if the two operations have base paths with the
 same id, name, or path.</p>
+<h2 id="action-based-transactions-transaction-v2">Action-Based Transactions (Transaction V2)<a class="headerlink" href="#action-based-transactions-transaction-v2" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Readers before v14.0.0 fail on a <code>CompositeOperation</code></p>
+<p>Any reader can open and scan a table version committed as a
+<code>CompositeOperation</code>: the inline transaction lives in manifest field 23,
+which older readers ignore
+(<a href="https://github.com/lance-format/lance/pull/9482">#9482</a>, v14.0.0). A
+reader before v14.0.0 that decodes the transaction itself, to read the
+transaction history or to check a concurrent commit for conflicts, fails
+on the unrecognized operation. For conflict checking that failure aborts
+the older writer's commit, which is the safe outcome.</p>
+<p>Writers commit a <code>CompositeOperation</code> only when the calling code opts in
+per commit.</p>
+</div>
+<p>Every operation above is a single named verb. A transaction may instead carry a
+<code>CompositeOperation</code>: an ordered list of granular <em>actions</em> that apply
+atomically as one manifest change. This lets one commit express a change no
+single named operation covers, such as appending a fragment and updating table
+config together, and makes the transaction a true diff of the manifest rather
+than a description of intent.</p>
+<details>
+<summary>CompositeOperation protobuf message</summary>
+
+<div class="language-protobuf highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kd">message</span><span class="w"> </span><span class="nc">CompositeOperation</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="c1">// The ordered list of user steps applied by this operation.</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">UserStep</span><span class="w"> </span><span class="na">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="p">}</span>
+</span></code></pre></div>
+
+</details>
+
+<p>A <code>CompositeOperation</code> holds <code>UserStep</code>s, each a human-recognizable step with
+a description, which in turn hold the granular <code>Action</code>s applied to the
+manifest. The two levels support multi-statement transactions: each statement
+becomes one step, so the transaction history still shows what each statement
+did, while all of the steps' actions apply as one atomic change.</p>
+<p>Actions are deltas rather than post-images, and an action that allocates a new
+identifier (a field, fragment, base, or clustering id) names it with a local placeholder.
+When building the manifest before commit, the local placeholders are translated
+into concrete identifiers. Both properties, true deltas and local placeholders,
+are what let a composite operation be replayed against a newer version, or onto
+a different branch, without rewriting it.</p>
+<p>A committed identifier, by contrast, must have been allocated by the
+operation's read version: it is at or below the read version's high-water mark
+for that id space, either naming an existing object or, for a fragment, an id
+an earlier commit reserved. Apply rejects a committed fragment, field, base,
+or clustering id above the mark, since a concurrent commit may have minted it
+for an unrelated object in the meantime.</p>
+<p>The full action vocabulary and the reasoning behind its shape are defined in
+<code>protos/transaction/actions.proto</code>.</p>
+<p>Fragment and index-segment additions carrying object metadata use distinct
+action variants, so older transaction decoders reject them instead of skipping
+the metadata. <code>FLAG_OBJECT_METADATA</code> alone does not guard transaction replay:
+some writers support that manifest flag but not these action variants.</p>
+<p>Actions apply in order, with one exception: <code>ReserveFragmentIds</code> and
+<code>ReserveRowIds</code> are summed and taken after the operation's own mints, wherever
+they appear. A reservation creates nothing another action can reference, so
+this has no other visible effect within the operation, and a fragment can claim
+a reserved id only from an earlier commit's reservation. <code>ResetTable</code> discards
+objects but never rewinds the id counters.</p>
+<p><code>data_unchanged</code> is per action and defaults to false. <code>true</code> asserts the action
+changes no row's values: the rows it adds, removes, or rebinds are the same
+logical rows with the same values before and after, as when compaction moves
+rows or a column file is re-encoded. Change-data-capture readers emit rows only
+from actions where it is false, and one operation may mix both. A writer that
+omits it claims a data change, which is the conservative reading.</p>
+<p>On a <code>TombstoneFieldData</code>, the flag is the inverse of
+<code>DataReplacement.data_change</code>. A tombstone that changes data tombstones the fields' entries in the
+fragment's overlays, since new base values supersede them, and withdraws every
+index on those fields from the fragment. A tombstone with <code>data_unchanged</code> true
+is one half of a re-encode: the same operation re-binds every tombstoned field
+in that fragment with an <code>AddDataFile</code> that also has <code>data_unchanged</code> true and
+holds the same base values (overlays not applied) for every physical row. No
+value a reader sees changes, so overlays keep shadowing the base, index
+coverage is kept, and no row's last-updated-at version moves. Nor does it count
+as writing values against a concurrent overlay of those fields, a concurrent
+index build over them, or a concurrent change that makes one of them required.
+It does count as a write against <code>AssertCellsUnchanged</code> and <code>AssertUniqueKeys</code>:
+apply cannot verify that the values are unchanged, and those assertions guard
+correctness. Apply rejects an unchanged tombstone whose fields are not all
+re-bound that way, and an <code>AddDataFile</code> whose <code>data_unchanged</code> differs from
+that of the tombstone it re-binds.</p>
+<h3 id="fragment-reuse-history">Fragment Reuse History<a class="headerlink" href="#fragment-reuse-history" title="Permanent link">&para;</a></h3>
+<p>The <a href="../../index/system/frag_reuse/">fragment reuse history</a> is not an index in
+a <code>CompositeOperation</code>. Apply rejects <code>AddIndexSegment</code>, <code>RemoveIndexSegment</code>,
+<code>AdjustIndexCoverage</code>, and <code>DropIndex</code> when they name <code>__lance_frag_reuse</code>.
+The history changes only through two actions, and neither refers to the
+history's index entry, its UUID, or its <code>index_version</code>. A <code>ResetTable</code>
+discards the history along with the indices.</p>
+<p><code>AppendFragReuseTransition</code> records that a compaction in the same operation
+moved rows from its <code>sources</code> to its <code>destinations</code>, with one ordered
+compaction or stable partition mapping. It is a delta: on every commit attempt,
+apply appends the transition to the history as it stands on the version being
+committed on top of, never to a copy the writer read. Transitions with disjoint
+sources therefore commute. The transition carries no fragment digests. Apply
+derives each source digest from the fragment as it stands (its physical rows
+and deleted rows) and each destination digest from its <code>AddFragment</code> (its
+physical rows and no deleted rows).</p>
+<p>Apply validates the transition without reading any file, and rejects it unless:</p>
+<ul>
+<li>every source is removed in the same operation by a <code>RemoveFragment</code> with
+  <code>data_unchanged</code> true;</li>
+<li>every destination is added in the same operation by an <code>AddFragment</code>, under a
+  local or a reserved committed id, and has no deletion file;</li>
+<li>each source's surviving-row count in the mapping equals its physical rows
+  minus its deleted rows, and the sources' surviving rows total the
+  destinations' physical rows;</li>
+<li>no source is consumed by any other transition, in the history or in the same
+  operation;</li>
+<li>every index on the table returns row addresses. The history translates row
+  addresses, so it would mistranslate an index that returns stable row ids,
+  which only a table with stable row ids can have. For the same reason, an
+  <code>AddIndexSegment</code> for an index that returns stable row ids must not be
+  committed while the history is tagged (<code>index_version</code> 1 or higher);</li>
+<li>a stable partition has between 1 and 65,536 destinations.</li>
+</ul>
+<p>Apply then creates the history if the table has none, converts a version 0
+history to version 1 (keeping its <code>legacy_versions</code>), sets
+<code>FLAG_FRAGMENT_REUSE_INDEX</code>, and, on a table with stable row ids, also sets
+<code>FLAG_FRAG_REUSE_WITH_STABLE_ROW_IDS</code>. A history over the inline size limit is
+written to an external details file.</p>
+<p>Recording a transition is never required. A compaction that moves covered rows
+without one is legal: the indices lose coverage of those rows, which are then
+scanned, and since fragment ids are never reused nothing is served wrongly.
+Recording a transition on every compaction is a writer default, not a rule
+apply enforces. The writer is responsible only for the mapping payload being
+correct.</p>
+<p><code>TrimFragReuse</code> is declarative. On every commit attempt, apply drops every
+transition that no index on the version being committed on top of still needs.
+It names no transition, so it never conflicts; an implementation may keep a
+transition it cannot prove unneeded.</p>
+<p>Neither action adds a conflict claim of its own. A transition's sources are
+removed by <code>RemoveFragment</code>s in the same operation, which already make two
+compactions of the same fragment, or a compaction and a concurrent deletion
+from one of its sources, conflict.</p>
+<h3 id="index-builds-and-removed-fragments">Index Builds and Removed Fragments<a class="headerlink" href="#index-builds-and-removed-fragments" title="Permanent link">&para;</a></h3>
+<p>An <code>AddIndexSegment</code> requires the data it covers, and so does an
+<code>AdjustIndexCoverage</code> for the fragments it adds: a concurrent commit that
+replaces those fields' values in place (an <code>AddDataFile</code> or a
+<code>TombstoneFieldData</code> with <code>data_unchanged</code> false, or an <code>AlterField</code> of one of the
+fields) conflicts with it, because a reader cannot tell from the metadata that
+the indexed values changed. Removing a whole fragment does not conflict with
+that requirement. Like a deletion or an overlay, a removal is visible in the
+metadata: a segment naming a removed fragment either reaches its rows through
+the fragment reuse history or loses that coverage. So neither a removal nor a
+compaction conflicts with building an index, whether or not the compaction
+records a transition, and this does not depend on what else the removing
+operation contains. A data file written into a committed fragment still
+conflicts with that fragment's removal, which destroys the written cells, and
+an <code>AdjustIndexCoverage</code> still requires each committed fragment it adds to
+exist.</p>
+<p>After such a race, an index can hold two segments whose coverage overlaps once
+the history is applied: one built late over a compacted source, and one built
+over the destination. A reader must serve a fragment from a segment that
+covers it directly rather than translating another segment's coverage through
+the history, so the overlap never returns a row twice. Apply does not prune the
+overlap; dropping the superseded segment is the index maintenance's concern,
+and it only ever loses coverage; it is never a conflict.</p>
+<h3 id="isolation">Isolation<a class="headerlink" href="#isolation" title="Permanent link">&para;</a></h3>
+<p>Two <code>CompositeOperation</code>s conflict when they change the same part of the
+manifest in ways that cannot both apply, or when one breaks a precondition the
+other asserts. Some changes to the same part do both apply: two overlays of the
+same cells both land and the newer wins, an overlay and a re-encode of its
+column both land, and fragment reuse transitions with disjoint sources both
+append to the history. Without
+assertions this is snapshot isolation: concurrent writers that each read a
+value the other overwrites can both commit. A writer whose values depend on
+what it read must declare the read with <code>AssertCellsUnchanged</code>. For example,
+<code>UPDATE t SET a = b</code> and <code>UPDATE t SET b = a</code> from the same snapshot write
+disjoint columns, so without assertions both commit and the columns end up
+swapped, which neither serial order produces (either leaves them equal); each
+declaring the column it read makes the second commit conflict.</p>
+<h3 id="compatibility">Compatibility<a class="headerlink" href="#compatibility" title="Permanent link">&para;</a></h3>
+<p>A <code>CompositeOperation</code> produces an ordinary manifest, so a reader that scans a
+table whose latest version was written this way needs no knowledge of the
+feature. Readers are affected in two places:</p>
+<ul>
+<li>A reader that decodes the transaction itself — reading the transaction
+  history, or checking a concurrent commit for conflicts — sees an operation it
+  does not recognize. Implementations must reject it rather than treat it as a
+  no-op, so that a concurrent V2 commit aborts an in-flight commit instead of
+  being silently skipped.</li>
+<li>Transactions are usually inlined into the manifest. Opening a table never
+  requires decoding them (see
+  <a href="#inline-transaction-sections">Inline Transaction Sections</a>), so an
+  undecodable inline <code>CompositeOperation</code> does not prevent reading data.</li>
+</ul>
+<p>Conflict resolution between two <code>CompositeOperation</code>s is computed from the
+actions themselves. Between a <code>CompositeOperation</code> and any named operation it
+fails closed: the commit is rejected as a conflict rather than compared.</p>
 <h2 id="conflict-resolution">Conflict Resolution<a class="headerlink" href="#conflict-resolution" title="Permanent link">&para;</a></h2>
 <h3 id="terminology">Terminology<a class="headerlink" href="#terminology" title="Permanent link">&para;</a></h3>
 <p>When concurrent transactions attempt to commit against the same read version, Lance employs conflict resolution to determine whether the transactions can coexist.
@@ -1001,14 +1539,15 @@ Three outcomes are possible:</p>
 <p>When a concurrent transaction is detected, the rebase process:</p>
 <ol>
 <li>Compares fragment modifications to determine if there is overlap</li>
-<li>For Delete/Update operations, compares <code>affected_rows</code> to detect whether the same rows were modified</li>
-<li>Merges deletion vectors when both transactions delete rows from the same fragment</li>
+<li>On overlapping rows, applies the <a href="#delete-compatibility">Delete Compatibility</a> and
+   <a href="#update-compatibility">Update Compatibility</a> rules</li>
+<li>Merges deletion vectors when both transactions delete rows from the same fragment, including rows both delete</li>
 <li>Accumulates fragment reuse index updates when concurrent Rewrites change fragment IDs</li>
 <li>Modifies the transaction if rebasable, or returns a retryable/incompatible conflict error</li>
 </ol>
 <h3 id="conflict-scenarios">Conflict Scenarios<a class="headerlink" href="#conflict-scenarios" title="Permanent link">&para;</a></h3>
 <h4 id="rebasable-conflict-example">Rebasable Conflict Example<a class="headerlink" href="#rebasable-conflict-example" title="Permanent link">&para;</a></h4>
-<p>The following diagram illustrates a rebasable conflict where two Delete operations modify different rows in the same fragment:</p>
+<p>The following diagram illustrates a rebasable conflict where two Delete operations modify overlapping rows in the same fragment:</p>
 <pre class="mermaid"><code>gitGraph
     commit id: "v1"
     commit id: "v2"
@@ -1017,7 +1556,7 @@ Three outcomes are possible:</p>
     checkout writer-a
     commit id: "Delete rows 100-199" tag: "read_version=2"
     checkout writer-b
-    commit id: "Delete rows 500-599" tag: "read_version=2"
+    commit id: "Delete rows 150-249" tag: "read_version=2"
     checkout main
     merge writer-a tag: "v3"
     checkout writer-b
@@ -1028,8 +1567,8 @@ Three outcomes are possible:</p>
 <ul>
 <li>Writer A deletes rows 100-199 and successfully commits version 3</li>
 <li>Writer B attempts to commit but detects version 3 exists</li>
-<li>Writer B's transaction is rebasable because it only modified deletion vectors (not data files) and <code>affected_rows</code> do not overlap</li>
-<li>Writer B rebases by merging Writer A's deletion vector with its own, write it to storage</li>
+<li>Writer B's transaction is rebasable because it only modified deletion vectors (not data files); rows 150-199 are already deleted by Writer A, and deleting them again is a no-op</li>
+<li>Writer B rebases by merging Writer A's deletion vector with its own, writing it to storage</li>
 <li>Writer B successfully commits version 4</li>
 </ul>
 <h4 id="retryable-conflict-example">Retryable Conflict Example<a class="headerlink" href="#retryable-conflict-example" title="Permanent link">&para;</a></h4>
@@ -1192,6 +1731,7 @@ the rolling upgrade converges; no row migration or quiesced cutover is required.
       <a class="ld-toc__h3" href="#transaction-files">Transaction Files</a>
       <a class="ld-toc__h3" href="#inline-transaction-sections">Inline Transaction Sections</a>
       <a class="ld-toc__h3" href="#commit-algorithm">Commit Algorithm</a>
+      <a class="ld-toc__h3" href="#validation">Validation</a>
       <a class="ld-toc__h2" href="#transaction-types">Transaction Types</a>
       <a class="ld-toc__h3" href="#append">Append</a>
       <a class="ld-toc__h3" href="#delete">Delete</a>
@@ -1209,6 +1749,11 @@ the rolling upgrade converges; no row migration or quiesced cutover is required.
       <a class="ld-toc__h3" href="#dataoverlay">DataOverlay</a>
       <a class="ld-toc__h3" href="#updatememwalstate">UpdateMemWalState</a>
       <a class="ld-toc__h3" href="#updatebases">UpdateBases</a>
+      <a class="ld-toc__h2" href="#action-based-transactions-transaction-v2">Action-Based Transactions (Transaction V2)</a>
+      <a class="ld-toc__h3" href="#fragment-reuse-history">Fragment Reuse History</a>
+      <a class="ld-toc__h3" href="#index-builds-and-removed-fragments">Index Builds and Removed Fragments</a>
+      <a class="ld-toc__h3" href="#isolation">Isolation</a>
+      <a class="ld-toc__h3" href="#compatibility">Compatibility</a>
       <a class="ld-toc__h2" href="#conflict-resolution">Conflict Resolution</a>
       <a class="ld-toc__h3" href="#terminology">Terminology</a>
       <a class="ld-toc__h3" href="#rebase-mechanism">Rebase Mechanism</a>

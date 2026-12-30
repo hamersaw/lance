@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Getting Started with Lance — Lance</title>
+<title>LanceDB — Lance</title>
 
 
-<meta name="description" content="Get started with Lance - create datasets, convert from Parquet, and learn the basics">
+<meta name="description" content="Get started with Lance using LanceDB - create a table, query it, and run vector and full-text search">
 
 <link rel="canonical" href="https://lance.org/quickstart/">
+
 <link rel="icon" href="../logo/logo.png">
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="..">Home</a>
       <a class="ld-toptab active" href="./">Getting Started</a>
-      <a class="ld-toptab" href="../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../guide/spark/">User Guide</a>
       <a class="ld-toptab" href="../format/">Specification</a>
       <a class="ld-toptab" href="../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../integrations/">Integrations</a>
@@ -70,12 +71,34 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+    <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Getting Started</div>
-    <a class="active" href="./">Getting Started with Lance</a>
+      
+    <a class="active" href="./">LanceDB</a>
+      
+    <a href="spark/">Apache Spark</a>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>PyLance</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="pylance/">Getting Started</a>
+        
     <a href="versioning/">Versioning</a>
+        
     <a href="vector-search/">Vector Search</a>
+        
     <a href="full-text-search/">Full-Text Search</a>
+      </div>
+    </details>
+      
+    <a href="rust/">Rust</a>
+      
+    <a href="java/">Java</a>
   </div>
     </aside>
 
@@ -83,83 +106,134 @@
       <div class="ld-crumbs">
         <span>Docs</span>
         <span>/</span><span>Getting Started</span>
-        <span>/</span><b>Getting Started with Lance</b>
+        <span>/</span><b>LanceDB</b>
       </div>
 
       <article class="ld-article">
-        <h1 id="getting-started-with-lance-tables">Getting Started with Lance Tables<a class="headerlink" href="#getting-started-with-lance-tables" title="Permanent link">&para;</a></h1>
-<p>This quickstart guide will walk you through the core features of Lance including creating datasets, versioning, and vector search.</p>
-<p>By the end of this tutorial, you'll be able to create Lance datasets from pandas DataFrames and convert existing Parquet files to Lance format. You'll also understand the basic workflow for working with Lance datasets and be prepared to explore advanced features like versioning and vector search.</p>
-<h2 id="install-the-python-sdk">Install the Python SDK<a class="headerlink" href="#install-the-python-sdk" title="Permanent link">&para;</a></h2>
-<p>The easiest way to get started with Lance is via our Python SDK <code>pylance</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pylance
+        <h1 id="getting-started-with-lancedb">Getting Started with LanceDB<a class="headerlink" href="#getting-started-with-lancedb" title="Permanent link">&para;</a></h1>
+<p>Lance is an open table format. You can work with Lance tables from many engines, and this quickstart covers:</p>
+<ul>
+<li><strong>LanceDB</strong> (this page) is a retrieval database built on Lance. It runs embedded in your application or as a distributed service.</li>
+<li><strong><a href="spark/">Apache Spark</a></strong> runs SQL and distributed data processing on Lance tables.</li>
+<li><strong>Format SDKs (<a href="pylance/">PyLance</a>, <a href="rust/">Rust</a>, <a href="java/">Java</a>, <a href="https://github.com/lance-format/lance-c#quickstart">C/C++</a>, <a href="https://github.com/lance-format/lance-go#quickstart">Go</a>)</strong> provide low-level control over Lance datasets when building custom engines or pipelines.</li>
+</ul>
+<p>All of these tools read and write the same format, so a table you create with one of them can be opened with the others.</p>
+<p>In this guide, you'll create a small product catalog with LanceDB, filter it, search it by vector similarity and by keyword, modify it, and look back at earlier versions.</p>
+<h2 id="install-lancedb">Install LanceDB<a class="headerlink" href="#install-lancedb" title="Permanent link">&para;</a></h2>
+<p>This guide displays results as pandas DataFrames, so install pandas as well:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>lancedb<span class="w"> </span>pandas
 </span></code></pre></div>
-<p>For the latest features and bug fixes, you can install the preview version:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">pip</label><label for="__tabbed_1_2">uv</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>--extra-index-url<span class="w"> </span>https://pypi.fury.io/lance-format<span class="w"> </span>pylance
+<h2 id="connect-to-a-database">Connect to a Database<a class="headerlink" href="#connect-to-a-database" title="Permanent link">&para;</a></h2>
+<p>This guide uses LanceDB in embedded mode, where a database is a directory of Lance tables, on local disk or in object storage such as <code>s3://</code>. Connect to a local path; LanceDB creates it if it doesn't exist:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">lancedb</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">db</span> <span class="o">=</span> <span class="n">lancedb</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"/tmp/lancedb-quickstart"</span><span class="p">)</span>
 </span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>venv
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--prerelease<span class="w"> </span>allow<span class="w"> </span>--index<span class="w"> </span>https://pypi.fury.io/lance-format<span class="w"> </span>pylance
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># To add to pyproject.toml, just do:</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>uv<span class="w"> </span>add<span class="w"> </span>--prerelease<span class="w"> </span>allow<span class="w"> </span>--index<span class="w"> </span>https://pypi.fury.io/lance-format<span class="w"> </span>pylance
+<p>The same client connects to a distributed LanceDB deployment when you pass a <code>db://</code> URI instead of a path.</p>
+<h2 id="create-a-table">Create a Table<a class="headerlink" href="#create-a-table" title="Permanent link">&para;</a></h2>
+<p>Create a table from a list of dictionaries. LanceDB infers the schema and stores the <code>vector</code> column as a fixed-size vector:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">data</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"red running shoes"</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">:</span> <span class="s2">"shoes"</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">:</span> <span class="mf">89.0</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">]},</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"blue trail running shoes"</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">:</span> <span class="s2">"shoes"</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">:</span> <span class="mf">120.0</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.875</span><span class="p">,</span> <span class="mf">0.125</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.375</span><span class="p">]},</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"leather hiking boots"</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">:</span> <span class="s2">"shoes"</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">:</span> <span class="mf">150.0</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.625</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">]},</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"waterproof rain jacket"</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">:</span> <span class="s2">"outerwear"</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">:</span> <span class="mf">99.0</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]},</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"wool winter coat"</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">:</span> <span class="s2">"outerwear"</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">:</span> <span class="mf">210.0</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.625</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]},</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">]</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">table</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">create_table</span><span class="p">(</span><span class="s2">"products"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">)</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">table</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
 </span></code></pre></div>
-</div>
-</div>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Preview releases receive the same level of testing as regular releases.</p>
-</div>
-<h2 id="set-up-your-environment">Set Up Your Environment<a class="headerlink" href="#set-up-your-environment" title="Permanent link">&para;</a></h2>
-<p>First, let's import the necessary libraries:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">lance</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pa</span>
+<div class="language-output highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="go">   id                      name   category  price                      vector</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="go">0   1         red running shoes      shoes   89.0       [1.0, 0.0, 0.0, 0.25]</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="go">1   2  blue trail running shoes      shoes  120.0  [0.875, 0.125, 0.0, 0.375]</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="go">2   3      leather hiking boots      shoes  150.0     [0.625, 0.0, 0.5, 0.25]</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="go">3   4    waterproof rain jacket  outerwear   99.0       [0.0, 1.0, 0.25, 0.0]</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="go">4   5          wool winter coat  outerwear  210.0    [0.25, 0.75, 0.625, 0.0]</span>
 </span></code></pre></div>
-<h2 id="create-your-first-dataset">Create Your First Dataset<a class="headerlink" href="#create-your-first-dataset" title="Permanent link">&para;</a></h2>
-<p>Lance is built on top of Apache Arrow, making it incredibly easy to work with pandas DataFrames and Arrow tables. You can create Lance datasets from various data sources including pandas DataFrames, Arrow tables, and existing Parquet files. Lance automatically handles the conversion and optimization for you.</p>
-<h3 id="create-a-simple-dataset">Create a Simple Dataset<a class="headerlink" href="#create-a-simple-dataset" title="Permanent link">&para;</a></h3>
-<p>You'll create a simple dataframe and then write it to Lance format. This demonstrates the basic workflow for creating Lance datasets.</p>
-<p>Create a simple dataframe:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">]})</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">df</span>
+<p>LanceDB also accepts pandas DataFrames, Polars DataFrames, and Arrow tables as input.</p>
+<h2 id="filter-rows">Filter Rows<a class="headerlink" href="#filter-rows" title="Permanent link">&para;</a></h2>
+<p>Use SQL expressions to filter rows and choose columns:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">table</span><span class="o">.</span><span class="n">search</span><span class="p">()</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="s2">"price &lt; 100"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">([</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">])</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
 </span></code></pre></div>
-<p>Now you'll write this dataframe to Lance format and verify the data was saved correctly:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="s2">"/tmp/test.lance"</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">dataset</span> <span class="o">=</span> <span class="n">lance</span><span class="o">.</span><span class="n">write_dataset</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s2">"/tmp/test.lance"</span><span class="p">)</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">dataset</span><span class="o">.</span><span class="n">to_table</span><span class="p">()</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
+<div class="language-output highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="go">   id                    name  price</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="go">0   1       red running shoes   89.0</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="go">1   4  waterproof rain jacket   99.0</span>
 </span></code></pre></div>
-<h3 id="convert-your-existing-parquet-files">Convert Your Existing Parquet Files<a class="headerlink" href="#convert-your-existing-parquet-files" title="Permanent link">&para;</a></h3>
-<p>You'll convert an existing Parquet file to Lance format. This shows how to migrate your existing data to Lance.</p>
-<p>First, you'll create a Parquet file and then convert it to Lance:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="s2">"/tmp/test.parquet"</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="s2">"/tmp/test.lance"</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">tbl</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="o">.</span><span class="n">from_pandas</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">pa</span><span class="o">.</span><span class="n">dataset</span><span class="o">.</span><span class="n">write_dataset</span><span class="p">(</span><span class="n">tbl</span><span class="p">,</span> <span class="s2">"/tmp/test.parquet"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'parquet'</span><span class="p">)</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">parquet</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">dataset</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span><span class="s2">"/tmp/test.parquet"</span><span class="p">)</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">parquet</span><span class="o">.</span><span class="n">to_table</span><span class="p">()</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
+<h2 id="search-by-vector-similarity">Search by Vector Similarity<a class="headerlink" href="#search-by-vector-similarity" title="Permanent link">&para;</a></h2>
+<p>Pass a query vector to <code>search</code> to find the nearest rows. The <code>_distance</code> column holds each row's distance from the query:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">query</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.875</span><span class="p">,</span> <span class="mf">0.125</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">]</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">table</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">query</span><span class="p">)</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">([</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="s2">"_distance"</span><span class="p">])</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
 </span></code></pre></div>
-<p>Now you'll convert the Parquet dataset to Lance format in a single line:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">dataset</span> <span class="o">=</span> <span class="n">lance</span><span class="o">.</span><span class="n">write_dataset</span><span class="p">(</span><span class="n">parquet</span><span class="p">,</span> <span class="s2">"/tmp/test.lance"</span><span class="p">)</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Make sure it's the same</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">dataset</span><span class="o">.</span><span class="n">to_table</span><span class="p">()</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
+<div class="language-output highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="go">   id                      name  _distance</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="go">0   2  blue trail running shoes     0.0156</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="go">1   1         red running shoes     0.0312</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="go">2   3      leather hiking boots     0.3281</span>
+</span></code></pre></div>
+<p>You can combine vector search with a filter:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">(</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">table</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="s2">"category = 'outerwear'"</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="o">.</span><span class="n">select</span><span class="p">([</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="s2">"_distance"</span><span class="p">])</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="p">)</span>
+</span></code></pre></div>
+<div class="language-output highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="go">   id              name  _distance</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="go">0   5  wool winter coat     1.2344</span>
+</span></code></pre></div>
+<p>On a small table like this one, LanceDB compares the query against every vector. For larger tables, create a <a href="https://docs.lancedb.com/indexing">vector index</a> to keep searches fast.</p>
+<h2 id="search-by-keyword">Search by Keyword<a class="headerlink" href="#search-by-keyword" title="Permanent link">&para;</a></h2>
+<p>Create a full-text search index on a text column, then search it with keywords. The <code>_score</code> column holds each row's relevance score:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lancedb.index</span><span class="w"> </span><span class="kn">import</span> <span class="n">FTS</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">table</span><span class="o">.</span><span class="n">create_index</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">FTS</span><span class="p">())</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">table</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"running"</span><span class="p">,</span> <span class="n">query_type</span><span class="o">=</span><span class="s2">"fts"</span><span class="p">)</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
+</span></code></pre></div>
+<div class="language-output highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="go">   id                      name category  price                      vector  _score</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="go">0   1         red running shoes    shoes   89.0       [1.0, 0.0, 0.0, 0.25]  0.8984</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="go">1   2  blue trail running shoes    shoes  120.0  [0.875, 0.125, 0.0, 0.375]  0.7942</span>
+</span></code></pre></div>
+<h2 id="add-update-and-delete-rows">Add, Update, and Delete Rows<a class="headerlink" href="#add-update-and-delete-rows" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">table</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="p">[{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"trail socks"</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">:</span> <span class="s2">"accessories"</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">:</span> <span class="mf">15.0</span><span class="p">,</span> <span class="s2">"vector"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">]}]</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">table</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">where</span><span class="o">=</span><span class="s2">"id = 1"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mf">79.0</span><span class="p">})</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">table</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="s2">"category = 'outerwear'"</span><span class="p">)</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="n">table</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
+</span></code></pre></div>
+<div class="language-output highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="go">   id                      name     category  price                      vector</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="go">0   2  blue trail running shoes        shoes  120.0  [0.875, 0.125, 0.0, 0.375]</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="go">1   3      leather hiking boots        shoes  150.0     [0.625, 0.0, 0.5, 0.25]</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="go">2   6               trail socks  accessories   15.0    [0.75, 0.25, 0.25, 0.25]</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="go">3   1         red running shoes        shoes   79.0       [1.0, 0.0, 0.0, 0.25]</span>
+</span></code></pre></div>
+<h2 id="time-travel">Time Travel<a class="headerlink" href="#time-travel" title="Permanent link">&para;</a></h2>
+<p>Every change creates a new version of the table:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">table</span><span class="o">.</span><span class="n">version</span>
+</span></code></pre></div>
+<div class="language-output highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="go">5</span>
+</span></code></pre></div>
+<p>Earlier versions stay readable. Check out version 1 to see the table as it was when you created it:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">table</span><span class="o">.</span><span class="n">checkout</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">table</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
+</span></code></pre></div>
+<div class="language-output highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="go">   id                      name   category  price                      vector</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="go">0   1         red running shoes      shoes   89.0       [1.0, 0.0, 0.0, 0.25]</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="go">1   2  blue trail running shoes      shoes  120.0  [0.875, 0.125, 0.0, 0.375]</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="go">2   3      leather hiking boots      shoes  150.0     [0.625, 0.0, 0.5, 0.25]</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="go">3   4    waterproof rain jacket  outerwear   99.0       [0.0, 1.0, 0.25, 0.0]</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="go">4   5          wool winter coat  outerwear  210.0    [0.25, 0.75, 0.625, 0.0]</span>
+</span></code></pre></div>
+<p>Return to the latest version to continue making changes:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">table</span><span class="o">.</span><span class="n">checkout_latest</span><span class="p">()</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">table</span><span class="o">.</span><span class="n">count_rows</span><span class="p">()</span>
+</span></code></pre></div>
+<div class="language-output highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="go">4</span>
 </span></code></pre></div>
 <h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
-<p>Now that you've mastered the basics of creating Lance datasets, here's what you can explore next:</p>
 <ul>
-<li><strong><a href="versioning/">Versioning Your Datasets with Lance</a></strong> - Learn how to track changes over time with native versioning</li>
-<li><strong><a href="vector-search/">Vector Indexing and Vector Search With Lance</a></strong> - Build high-performance vector search capabilities with ANN indices</li>
+<li>Read the <a href="https://docs.lancedb.com/">LanceDB documentation</a> for embeddings, hybrid search, reranking, distributed deployments, and the TypeScript and Rust SDKs.</li>
+<li>See the <a href="spark/">Spark quickstart</a> to process Lance tables at scale with SQL.</li>
+<li>See the format SDK quickstarts for <a href="pylance/">PyLance</a>, <a href="rust/">Rust</a>, and <a href="java/">Java</a> to work directly with the Lance format.</li>
 </ul>
       </article>
 
@@ -168,20 +242,23 @@
           <div class="ld-pagenav__k">← Previous</div>
           <div class="ld-pagenav__t">Home</div>
         </a>
-        <a class="next" href="versioning/">
+        <a class="next" href="spark/">
           <div class="ld-pagenav__k">Next →</div>
-          <div class="ld-pagenav__t">Versioning</div>
+          <div class="ld-pagenav__t">Apache Spark</div>
         </a>
       </div>
     </div>
 
     <aside class="ld-toc" aria-label="On this page">
       <div class="ld-toc__label">On this page</div>
-      <a class="ld-toc__h2" href="#install-the-python-sdk">Install the Python SDK</a>
-      <a class="ld-toc__h2" href="#set-up-your-environment">Set Up Your Environment</a>
-      <a class="ld-toc__h2" href="#create-your-first-dataset">Create Your First Dataset</a>
-      <a class="ld-toc__h3" href="#create-a-simple-dataset">Create a Simple Dataset</a>
-      <a class="ld-toc__h3" href="#convert-your-existing-parquet-files">Convert Your Existing Parquet Files</a>
+      <a class="ld-toc__h2" href="#install-lancedb">Install LanceDB</a>
+      <a class="ld-toc__h2" href="#connect-to-a-database">Connect to a Database</a>
+      <a class="ld-toc__h2" href="#create-a-table">Create a Table</a>
+      <a class="ld-toc__h2" href="#filter-rows">Filter Rows</a>
+      <a class="ld-toc__h2" href="#search-by-vector-similarity">Search by Vector Similarity</a>
+      <a class="ld-toc__h2" href="#search-by-keyword">Search by Keyword</a>
+      <a class="ld-toc__h2" href="#add-update-and-delete-rows">Add, Update, and Delete Rows</a>
+      <a class="ld-toc__h2" href="#time-travel">Time Travel</a>
       <a class="ld-toc__h2" href="#next-steps">Next Steps</a>
     </aside>
   </main>

@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/community/project-specific/lance/release/">
+
 <link rel="icon" href="../../../../logo/logo.png">
 <link rel="stylesheet" href="../../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../../..">Home</a>
       <a class="ld-toptab" href="../../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../../guide/spark/">User Guide</a>
       <a class="ld-toptab" href="../../../../format/">Specification</a>
       <a class="ld-toptab" href="../../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../../../integrations/">Integrations</a>
@@ -70,30 +71,64 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+    <a class="ld-sidenav__feature" href="../../../contributors/">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="16" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/><circle cx="9.5" cy="11" r="2.2"/><path d="M6.5 17.5c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4"/></svg>
+    <span>Contributor Roster</span>
+    <span class="ld-sidenav__feature-arrow" aria-hidden="true">→</span>
+  </a>
+          <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Community</div>
+      
     <a href="../../../">Lance Community Governance</a>
+      
     <a href="../../../maintainers/">Maintainers</a>
+      
     <a href="../../../pmc/">PMC</a>
+      
     <a href="../../../communication/">Communication</a>
+      
     <a href="../../../voting/">Voting</a>
+      
     <a href="../../../contributing/">Contributing</a>
+      
     <a href="../../../release/">Release</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Project Specific Guidelines</div>
+      
     <a href="../../">Project Specific Guidelines</a>
-    <a href="../../namespace/">Lance Namespace</a>
-    <a href="../../namespace-impls/">Lance Namespace Impls</a>
-    <a href="../../ray/">Lance Ray</a>
-    <a href="../../spark/">Lance Spark</a>
-    <a href="../../trino/">Lance Trino</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Lance</div>
+      
+    <details class="ld-sidenav__sub" open="open">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Lance</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../general/">General</a>
+        
     <a class="active" href="./">Release</a>
+        
     <a href="../rust/">Rust</a>
+        
     <a href="../python/">Python</a>
+        
+    <a href="../java/">Java</a>
+        
     <a href="../docs/">Docs</a>
+      </div>
+    </details>
+      
+    <a href="../../namespace/">Lance Namespace</a>
+      
+    <a href="../../namespace-impls/">Lance Namespace Impls</a>
+      
+    <a href="../../ray/">Lance Ray</a>
+      
+    <a href="../../spark/">Lance Spark</a>
+      
+    <a href="../../trino/">Lance Trino</a>
   </div>
     </aside>
 
@@ -115,7 +150,7 @@
 <li>Stable releases (non-prereleases) are created only after a voting process and come from a release branch <code>release/vX.Y</code>. These are typically created once every two weeks.</li>
 <li>Release Candidates (RC) are created from release branches prior to voting.</li>
 <li>Minor releases can be cut from either main branch or an existing release branch (when main is targeting a major release).</li>
-<li>Patch releases are created by committing fixes directly to the release branch, voting on a new RC, and releasing.</li>
+<li>Patch releases backport fixes from main to an existing release branch, vote on a new RC, and release.</li>
 <li>All changes (features, fixes) must be committed to main first, then cherry-picked to release branches as needed.</li>
 </ul>
 <pre class="mermaid"><code>gitGraph
@@ -188,9 +223,9 @@
 </tr>
 <tr>
 <td><strong>Java</strong></td>
-<td>Maven Central</td>
-<td>Maven Central</td>
-<td>Maven Central</td>
+<td>Maven Central and <code>maven.lance.org</code></td>
+<td><code>maven.lance.org</code></td>
+<td><code>maven.lance.org</code></td>
 </tr>
 <tr>
 <td><strong>Protobuf</strong></td>
@@ -382,7 +417,9 @@ flowchart LR
 2. Set <strong>branch</strong>: <code>main</code> (or any release branch)
 3. Set <strong>dry_run</strong>: <code>true</code> (test first)
 4. Review results, then run with <strong>dry_run</strong>: <code>false</code></p>
-<p><strong>Result</strong>: Creates a beta tag (e.g., <code>v1.4.0-beta.1</code>) and publishes preview artifacts to fury.io, Maven Central, and Buf Schema Registry.</p>
+<p>A successful run creates a beta tag such as <code>v1.4.0-beta.1</code> and publishes the
+Python wheels to fury.io, the Java packages to <code>https://maven.lance.org</code>, and
+the Protobuf schemas to Buf Schema Registry.</p>
 <p><strong>Release Notes</strong>: For the first beta (beta.1), release notes include all changes since the release-root tag. For subsequent betas (beta.2+), release notes only include incremental changes since the previous beta.</p>
 <details>
 <summary>How beta versioning works</summary>
@@ -476,6 +513,54 @@ Starting from v1.3.0-rc.1 cut, main at 1.4.0-beta.0 with `release-root/1.4.0-bet
 **Key insight**: Multiple beta version series can share the same release-root commit, with major version bumped only once when first detected.
 </details>
 
+<h2 id="validate-an-rc-before-approval">Validate an RC Before Approval<a class="headerlink" href="#validate-an-rc-before-approval" title="Permanent link">&para;</a></h2>
+<p>Complete these checks before closing the vote and running <strong>Approve RC</strong> for any
+major, minor, or patch release.</p>
+<ol>
+<li>Wait for the RC publishing workflows to finish and test the exact RC artifacts
+   from the channels listed above. Record the RC tag and its peeled commit SHA.
+   A local build or a passing source-checkout CI run does not verify that the
+   published packages can be installed and consumed.</li>
+<li>For coordinated LanceDB releases, select the SDK product baseline and create
+   or reuse its release branch <strong>before</strong> opening the Lance RC upgrade draft PR.
+   Target that branch, especially when LanceDB main already uses a newer Lance
+   development version. Follow the <a href="https://github.com/lancedb/lancedb/blob/main/release_process.md#prepare-a-stable-release">LanceDB release process</a>.</li>
+<li>Bring the LanceDB RC pin PR to a <strong>ready-to-merge state before publishing
+   Lance stable</strong>. Complete the relevant CI and code/compatibility reviews against
+   the exact RC. If draft status skips Gatekeeper or another applicable review,
+   mark the PR ready for review or explicitly run that review. A skipped review
+   is missing validation evidence. Read review bodies and inline threads: a
+   request-changes recommendation or unresolved blocking finding still blocks
+   approval when GitHub records it as a comment and CI is green.</li>
+<li>Record the downstream base and PR head SHAs (and tested merge commit, when
+   applicable), dependency references, CI links, review outcomes and any expected
+   skips. Keep local source checks and tests of published artifacts identifiable
+   in the vote evidence. Refresh reviews and comments immediately before approval.</li>
+<li>If the RC, downstream candidate, or its release-branch base changes, rerun the
+   affected validation before using the result to approve the release. Bring
+   required fixes into the selected branch through reviewed backports instead of
+   silently switching the release to a later main snapshot.</li>
+<li>Confirm that the workflow will promote the voted RC. Changes that require a
+   new candidate must go through <strong>Create RC</strong> and renewed validation and voting.</li>
+</ol>
+<p>Ready to merge does not mean merging the RC dependency before Lance approval.
+All substantive code, compatibility and review work must be complete on the RC
+pin PR. After stable packages are published, only the mechanical RC-to-stable
+reference update and verification of those packages should remain; review of the
+dependency upgrade must not start after Lance stable has already been published.</p>
+<p>Coordinate any additional downstream checks with their owners. Projects should
+keep commands that require restricted access in their own runbooks and
+provide the release manager with the relevant validation result.</p>
+<h3 id="verify-stable-publication">Verify Stable Publication<a class="headerlink" href="#verify-stable-publication" title="Permanent link">&para;</a></h3>
+<p>The stable workflow creates a version commit and publishes packages asynchronously.
+Compare the stable tag with the voted RC: only the expected mechanical version and
+lockfile updates should differ. Investigate any code or dependency changes.</p>
+<p>Verify every publishing workflow and the exact versions in the intended package
+registries. A GitHub Release entry alone does not mean that all packages are
+available. Source workspace dependency overrides are not a substitute for testing
+the dependency graph used by published packages. Then validate downstream updates
+against the official stable artifacts before publishing coordinated downstream
+stable releases.</p>
 <h2 id="create-a-major-minor-release-from-main">Create a Major / Minor Release (from Main)<a class="headerlink" href="#create-a-major-minor-release-from-main" title="Permanent link">&para;</a></h2>
 <p><strong>Purpose</strong>: Create a new major or minor release from the main branch.</p>
 <p><strong>Steps</strong>:</p>
@@ -484,10 +569,10 @@ Starting from v1.3.0-rc.1 cut, main at 1.4.0-beta.0 with `release-root/1.4.0-bet
 <li>Trigger <strong>"Create Release Branch"</strong> workflow with <strong>dry_run</strong>: <code>true</code></li>
 <li>Review the RC version and changes</li>
 <li>Run with <strong>dry_run</strong>: <code>false</code> to create release branch and RC</li>
-<li>Test RC artifacts (published to fury.io, Maven Central)</li>
+<li>Test RC artifacts from fury.io for Python and <code>https://maven.lance.org</code> for Java</li>
 <li>Vote in the GitHub Discussion thread (created automatically)</li>
 <li><strong>If issues found</strong>: Fix on release branch, run <strong>"Create RC"</strong> workflow to create <code>rc.2</code>, <code>rc.3</code>, etc.</li>
-<li><strong>If approved</strong>: Trigger <strong>"Approve RC"</strong> workflow with <strong>rc_tag</strong> (e.g., <code>v1.3.0-rc.2</code>)</li>
+<li><strong>If approved</strong>: Complete the <a href="#validate-an-rc-before-approval">RC validation checks</a>, then trigger <strong>"Approve RC"</strong> with <strong>rc_tag</strong> (e.g., <code>v1.3.0-rc.2</code>)</li>
 </ol>
 <p><strong>Result</strong>:</p>
 <ul>
@@ -537,7 +622,7 @@ Starting from v1.3.0-rc.1 cut, main at 1.4.0-beta.0 with `release-root/1.4.0-bet
 <li>Run with <strong>dry_run</strong>: <code>false</code> to create new release branch and RC</li>
 <li>Test RC artifacts and vote in the GitHub Discussion</li>
 <li><strong>If issues found</strong>: Fix and run <strong>"Create RC"</strong> workflow</li>
-<li><strong>If approved</strong>: Trigger <strong>"Approve RC"</strong> workflow</li>
+<li><strong>If approved</strong>: Complete the <a href="#validate-an-rc-before-approval">RC validation checks</a>, then trigger <strong>"Approve RC"</strong></li>
 </ol>
 <p><strong>Result</strong>:</p>
 <ul>
@@ -580,7 +665,7 @@ Starting from v1.3.0-rc.1 cut, main at 1.4.0-beta.0 with `release-root/1.4.0-bet
 <li>Run with <strong>dry_run</strong>: <code>false</code> to create the patch RC</li>
 <li>Test RC artifacts and vote in the GitHub Discussion</li>
 <li><strong>If issues found</strong>: Fix and run <strong>"Create RC"</strong> again to create <code>rc.2</code>, <code>rc.3</code>, etc.</li>
-<li><strong>If approved</strong>: Trigger <strong>"Approve RC"</strong> workflow with <strong>rc_tag</strong> (e.g., <code>v1.3.1-rc.1</code>)</li>
+<li><strong>If approved</strong>: Complete the <a href="#validate-an-rc-before-approval">RC validation checks</a>, then trigger <strong>"Approve RC"</strong> with <strong>rc_tag</strong> (e.g., <code>v1.3.1-rc.1</code>)</li>
 </ol>
 <p><strong>Result</strong>:</p>
 <ul>
@@ -612,7 +697,7 @@ Starting from v1.3.0-rc.1 cut, main at 1.4.0-beta.0 with `release-root/1.4.0-bet
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span>-<span class="w"> </span>Bumped<span class="w"> </span>to<span class="w"> </span><span class="m">1</span>.4.0-beta.1
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span>-<span class="w"> </span>Tagged<span class="w"> </span>v1.4.0-beta.1
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span>-<span class="w"> </span>Created<span class="w"> </span>GitHub<span class="w"> </span>Pre-Release<span class="w"> </span>with<span class="w"> </span>release<span class="w"> </span>notes<span class="w"> </span>from<span class="w"> </span>release-root/1.4.0-beta.N<span class="w"> </span>to<span class="w"> </span>v1.4.0-beta.1
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span>-<span class="w"> </span>Published<span class="w"> </span>artifacts<span class="w"> </span>to<span class="w"> </span>fury.io
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span>-<span class="w"> </span>Published<span class="w"> </span>Python<span class="w"> </span>wheels<span class="w"> </span>to<span class="w"> </span>fury.io<span class="w"> </span>and<span class="w"> </span>Java<span class="w"> </span>packages<span class="w"> </span>to<span class="w"> </span>maven.lance.org
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># 3. More changes, publish again (with breaking changes)</span>
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>Workflow:<span class="w"> </span>Publish<span class="w"> </span>Beta
@@ -625,7 +710,7 @@ Starting from v1.3.0-rc.1 cut, main at 1.4.0-beta.0 with `release-root/1.4.0-bet
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span>-<span class="w"> </span>Created<span class="w"> </span>release-root/2.0.0-beta.N<span class="w"> </span>→<span class="w"> </span>same<span class="w"> </span>commit,<span class="w"> </span>message<span class="w"> </span><span class="s2">"Base: 1.3.0-rc.1"</span>
 </span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span>-<span class="w"> </span>Tagged<span class="w"> </span>v2.0.0-beta.1
 </span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span>-<span class="w"> </span>Created<span class="w"> </span>GitHub<span class="w"> </span>Pre-Release<span class="w"> </span>with<span class="w"> </span>release<span class="w"> </span>notes<span class="w"> </span>from<span class="w"> </span>release-root/2.0.0-beta.N<span class="w"> </span>to<span class="w"> </span>v2.0.0-beta.1
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">    </span>-<span class="w"> </span>Published<span class="w"> </span>artifacts<span class="w"> </span>to<span class="w"> </span>fury.io
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">    </span>-<span class="w"> </span>Published<span class="w"> </span>Python<span class="w"> </span>wheels<span class="w"> </span>to<span class="w"> </span>fury.io<span class="w"> </span>and<span class="w"> </span>Java<span class="w"> </span>packages<span class="w"> </span>to<span class="w"> </span>maven.lance.org
 </span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
 </span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="c1"># 4. More changes, publish again (still has breaking changes)</span>
 </span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>Workflow:<span class="w"> </span>Publish<span class="w"> </span>Beta
@@ -638,7 +723,7 @@ Starting from v1.3.0-rc.1 cut, main at 1.4.0-beta.0 with `release-root/1.4.0-bet
 </span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">    </span>-<span class="w"> </span>Bumped<span class="w"> </span>to<span class="w"> </span><span class="m">2</span>.0.0-beta.2
 </span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="w">    </span>-<span class="w"> </span>Tagged<span class="w"> </span>v2.0.0-beta.2
 </span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">    </span>-<span class="w"> </span>Created<span class="w"> </span>GitHub<span class="w"> </span>Pre-Release<span class="w"> </span>with<span class="w"> </span>release<span class="w"> </span>notes<span class="w"> </span>from<span class="w"> </span>release-root/2.0.0-beta.N<span class="w"> </span>to<span class="w"> </span>v2.0.0-beta.2
-</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">    </span>-<span class="w"> </span>Published<span class="w"> </span>artifacts<span class="w"> </span>to<span class="w"> </span>fury.io
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">    </span>-<span class="w"> </span>Published<span class="w"> </span>Python<span class="w"> </span>wheels<span class="w"> </span>to<span class="w"> </span>fury.io<span class="w"> </span>and<span class="w"> </span>Java<span class="w"> </span>packages<span class="w"> </span>to<span class="w"> </span>maven.lance.org
 </span></code></pre></div>
 <h3 id="standard-majorminor-release">Standard Major/Minor Release<a class="headerlink" href="#standard-majorminor-release" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 1. Main is at 1.3.0-beta.2</span>
@@ -681,7 +766,7 @@ Starting from v1.3.0-rc.1 cut, main at 1.4.0-beta.0 with `release-root/1.4.0-bet
 </span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="w">    </span>-<span class="w"> </span>Bumped<span class="w"> </span>from<span class="w"> </span><span class="m">1</span>.4.0-beta.0<span class="w"> </span>to<span class="w"> </span><span class="m">1</span>.4.0-beta.1
 </span><span id="__span-1-39"><a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="w">    </span>-<span class="w"> </span>Tagged<span class="w"> </span>v1.4.0-beta.1
 </span><span id="__span-1-40"><a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a><span class="w">    </span>-<span class="w"> </span>Created<span class="w"> </span>GitHub<span class="w"> </span>Pre-Release<span class="w"> </span>with<span class="w"> </span>release<span class="w"> </span>notes<span class="w"> </span>from<span class="w"> </span>release-root/1.4.0-beta.N<span class="w"> </span>to<span class="w"> </span>v1.4.0-beta.1
-</span><span id="__span-1-41"><a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="w">    </span>-<span class="w"> </span>Published<span class="w"> </span>artifacts<span class="w"> </span>to<span class="w"> </span>fury.io
+</span><span id="__span-1-41"><a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="w">    </span>-<span class="w"> </span>Published<span class="w"> </span>Python<span class="w"> </span>wheels<span class="w"> </span>to<span class="w"> </span>fury.io<span class="w"> </span>and<span class="w"> </span>Java<span class="w"> </span>packages<span class="w"> </span>to<span class="w"> </span>maven.lance.org
 </span><span id="__span-1-42"><a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a>
 </span><span id="__span-1-43"><a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a><span class="c1"># 6. More changes, publish second beta (breaking changes introduced!)</span>
 </span><span id="__span-1-44"><a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a>Workflow:<span class="w"> </span>Publish<span class="w"> </span>Beta
@@ -694,7 +779,7 @@ Starting from v1.3.0-rc.1 cut, main at 1.4.0-beta.0 with `release-root/1.4.0-bet
 </span><span id="__span-1-51"><a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a><span class="w">    </span>-<span class="w"> </span>Created<span class="w"> </span>release-root/2.0.0-beta.N<span class="w"> </span>→<span class="w"> </span>same<span class="w"> </span>commit,<span class="w"> </span>message<span class="w"> </span><span class="s2">"Base: 1.3.0-rc.1"</span>
 </span><span id="__span-1-52"><a id="__codelineno-1-52" name="__codelineno-1-52" href="#__codelineno-1-52"></a><span class="w">    </span>-<span class="w"> </span>Tagged<span class="w"> </span>v2.0.0-beta.1
 </span><span id="__span-1-53"><a id="__codelineno-1-53" name="__codelineno-1-53" href="#__codelineno-1-53"></a><span class="w">    </span>-<span class="w"> </span>Created<span class="w"> </span>GitHub<span class="w"> </span>Pre-Release<span class="w"> </span>with<span class="w"> </span>release<span class="w"> </span>notes<span class="w"> </span>from<span class="w"> </span>release-root/2.0.0-beta.N<span class="w"> </span>to<span class="w"> </span>v2.0.0-beta.1
-</span><span id="__span-1-54"><a id="__codelineno-1-54" name="__codelineno-1-54" href="#__codelineno-1-54"></a><span class="w">    </span>-<span class="w"> </span>Published<span class="w"> </span>artifacts<span class="w"> </span>to<span class="w"> </span>fury.io
+</span><span id="__span-1-54"><a id="__codelineno-1-54" name="__codelineno-1-54" href="#__codelineno-1-54"></a><span class="w">    </span>-<span class="w"> </span>Published<span class="w"> </span>Python<span class="w"> </span>wheels<span class="w"> </span>to<span class="w"> </span>fury.io<span class="w"> </span>and<span class="w"> </span>Java<span class="w"> </span>packages<span class="w"> </span>to<span class="w"> </span>maven.lance.org
 </span><span id="__span-1-55"><a id="__codelineno-1-55" name="__codelineno-1-55" href="#__codelineno-1-55"></a>
 </span><span id="__span-1-56"><a id="__codelineno-1-56" name="__codelineno-1-56" href="#__codelineno-1-56"></a><span class="c1"># 7. More changes, publish third beta (still has breaking changes)</span>
 </span><span id="__span-1-57"><a id="__codelineno-1-57" name="__codelineno-1-57" href="#__codelineno-1-57"></a>Workflow:<span class="w"> </span>Publish<span class="w"> </span>Beta
@@ -846,6 +931,8 @@ Starting from v1.3.0-rc.1 cut, main at 1.4.0-beta.0 with `release-root/1.4.0-bet
       <a class="ld-toc__h3" href="#user-facing-workflows">User-Facing Workflows</a>
       <a class="ld-toc__h2" href="#create-a-beta-preview-release">Create a Beta / Preview Release</a>
       <a class="ld-toc__h2" href="#breaking-change-detection">Breaking Change Detection</a>
+      <a class="ld-toc__h2" href="#validate-an-rc-before-approval">Validate an RC Before Approval</a>
+      <a class="ld-toc__h3" href="#verify-stable-publication">Verify Stable Publication</a>
       <a class="ld-toc__h2" href="#create-a-major-minor-release-from-main">Create a Major / Minor Release (from Main)</a>
       <a class="ld-toc__h2" href="#create-a-minor-release-from-release-branch">Create a Minor Release (from Release Branch)</a>
       <a class="ld-toc__h2" href="#create-a-patch-bugfix-release">Create a Patch / Bugfix Release</a>

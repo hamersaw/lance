@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/community/release/">
+
 <link rel="icon" href="../../logo/logo.png">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../..">Home</a>
       <a class="ld-toptab" href="../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../guide/spark/">User Guide</a>
       <a class="ld-toptab" href="../../format/">Specification</a>
       <a class="ld-toptab" href="../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../integrations/">Integrations</a>
@@ -70,30 +71,64 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+    <a class="ld-sidenav__feature" href="../contributors/">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="16" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/><circle cx="9.5" cy="11" r="2.2"/><path d="M6.5 17.5c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4"/></svg>
+    <span>Contributor Roster</span>
+    <span class="ld-sidenav__feature-arrow" aria-hidden="true">→</span>
+  </a>
+          <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Community</div>
+      
     <a href="../">Lance Community Governance</a>
+      
     <a href="../maintainers/">Maintainers</a>
+      
     <a href="../pmc/">PMC</a>
+      
     <a href="../communication/">Communication</a>
+      
     <a href="../voting/">Voting</a>
+      
     <a href="../contributing/">Contributing</a>
+      
     <a class="active" href="./">Release</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Project Specific Guidelines</div>
+      
     <a href="../project-specific/">Project Specific Guidelines</a>
-    <a href="../project-specific/namespace/">Lance Namespace</a>
-    <a href="../project-specific/namespace-impls/">Lance Namespace Impls</a>
-    <a href="../project-specific/ray/">Lance Ray</a>
-    <a href="../project-specific/spark/">Lance Spark</a>
-    <a href="../project-specific/trino/">Lance Trino</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Lance</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Lance</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../project-specific/lance/general/">General</a>
+        
     <a href="../project-specific/lance/release/">Release</a>
+        
     <a href="../project-specific/lance/rust/">Rust</a>
+        
     <a href="../project-specific/lance/python/">Python</a>
+        
+    <a href="../project-specific/lance/java/">Java</a>
+        
     <a href="../project-specific/lance/docs/">Docs</a>
+      </div>
+    </details>
+      
+    <a href="../project-specific/namespace/">Lance Namespace</a>
+      
+    <a href="../project-specific/namespace-impls/">Lance Namespace Impls</a>
+      
+    <a href="../project-specific/ray/">Lance Ray</a>
+      
+    <a href="../project-specific/spark/">Lance Spark</a>
+      
+    <a href="../project-specific/trino/">Lance Trino</a>
   </div>
     </aside>
 
@@ -125,6 +160,10 @@ and voting on the release in GitHub Discussions.</p>
   a maintainer can continue and finish the stable release.</p>
 </li>
 </ul>
+<p>Before publishing Lance stable, its LanceDB RC pin PR must be ready to merge:
+  relevant CI and reviews must be complete, with no unresolved blocking findings.
+  Passing CI alone is insufficient. The actual downstream merge can follow the
+  mechanical dependency update and verification of the published stable packages.</p>
 <h2 id="release-versioning">Release Versioning<a class="headerlink" href="#release-versioning" title="Permanent link">&para;</a></h2>
 <p>All Lance projects follow <a href="https://semver.org/">semantic versioning</a> spec for release versioning:</p>
 <ul>
@@ -139,11 +178,17 @@ Patch releases should only contain critical fixes for cases such as security vul
 major performance regressions, or reverts of unintended breaking changes.
 Any fixes applied in a patch release should have corresponding fixes applied to the main branch.
 It is strongly discouraged to continue adding patch releases to old versions.</p>
-<p>For major version releases, it is recommended to include a migration guide for users to understand how to
-handle any breaking changes introduced in the major version.</p>
+<p>In Lance, PRs labeled <code>breaking-change</code> must update the <a href="../../guide/migration/">migration guide</a>
+unless they also carry <code>no-migration-needed</code>. The exemption only applies to the guide.
+The breaking change still counts toward the version bump.</p>
 <h2 id="project-specific-release-process">Project Specific Release Process<a class="headerlink" href="#project-specific-release-process" title="Permanent link">&para;</a></h2>
 <p>Each project maintains its own detailed release process in a file named <code>release_process.md</code>.
 Changes to any project-specific release process are treated as normal code modifications and can be approved by a maintainer with write access.</p>
+<p>Project-specific instructions:</p>
+<ul>
+<li><a href="https://github.com/lance-format/lance/blob/main/release_process.md">Lance release process</a></li>
+<li><a href="https://github.com/lancedb/lancedb/blob/main/release_process.md">LanceDB release process</a></li>
+</ul>
       </article>
 
       <div class="ld-pagenav">

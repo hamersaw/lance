@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/format/file/">
+
 <link rel="icon" href="../../logo/logo.png">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../..">Home</a>
       <a class="ld-toptab" href="../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../guide/spark/">User Guide</a>
       <a class="ld-toptab active" href="../">Specification</a>
       <a class="ld-toptab" href="../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../integrations/">Integrations</a>
@@ -70,213 +71,464 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+          <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Specification</div>
+      
     <a href="../">Overview</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">File Format</div>
+      
     <a class="active" href="./">Specification</a>
+      
     <a href="encoding/">Encoding Strategy</a>
+      
     <a href="versioning/">Versioning</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Table Format</div>
+      
     <a href="../table/">Lance Table Format</a>
+      
     <a href="../table/schema/">Schema</a>
+      
+    <a href="../table/blob/">Blob v2</a>
+      
+    <a href="../table/table_config/">Table Config</a>
+      
     <a href="../table/versioning/">Versioning</a>
+      
     <a href="../table/transaction/">Transactions</a>
+      
     <a href="../table/layout/">Layout</a>
-    <a href="../table/branch_tag/">Branch & Tag</a>
-    <a href="../table/row_id_lineage/">Row ID & Lineage</a>
+      
+    <a href="../table/branch_tag/">Branch &amp; Tag</a>
+      
+    <a href="../table/row_id_lineage/">Row ID &amp; Lineage</a>
+      
     <a href="../table/data_overlay_file/">Data Overlay Files</a>
+      
+    <a href="../table/clustering/">Clustering Metadata</a>
+      
     <a href="../table/fragment_metadata/">Fragment Metadata Tree</a>
-    <a href="../table/mem_wal/">MemTable & WAL</a>
-  </div><div class="ld-sidenav__group">
+      
+    <a href="../table/mem_wal/">MemTable &amp; WAL</a>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Index Formats</div>
+      
     <a href="../index/">Overview</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Scalar Indices</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Scalar Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../index/scalar/btree/">BTree</a>
+        
     <a href="../index/scalar/bitmap/">Bitmap</a>
+        
     <a href="../index/scalar/label_list/">Label List</a>
+        
     <a href="../index/scalar/zonemap/">Zone Map</a>
+        
+    <a href="../index/scalar/zone_write_seeds/">Zone Write Seeds</a>
+        
     <a href="../index/scalar/bloom_filter/">Bloom Filter</a>
+        
     <a href="../index/scalar/fts/">Full Text Search</a>
+        
     <a href="../index/scalar/ngram/">N-gram</a>
+        
     <a href="../index/scalar/minhash_lsh/">MinHash LSH (experimental)</a>
+        
     <a href="../index/scalar/fmindex/">FM-Index</a>
+        
     <a href="../index/scalar/rtree/">RTree</a>
+        
     <a href="../index/scalar/json/">JSON</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Vector Indices</div>
+        
+    <a href="../index/scalar/list_element/">List Element (experimental)</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Vector Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../index/vector/">Vector Indices</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">System Indices</div>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>System Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../index/system/frag_reuse/">Fragment Reuse</a>
+        
     <a href="../index/system/mem_wal/">MemWAL</a>
-  </div><div class="ld-sidenav__group">
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Catalog Specs</div>
+      
     <a href="../catalog/">Overview</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Directory Catalog</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Directory Catalog</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../catalog/dir/">Lance Directory Catalog</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">REST Catalog</div>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>REST Catalog</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../catalog/rest/">Lance REST Catalog</a>
-  </div><div class="ld-sidenav__group">
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Namespace Client Spec</div>
+      
     <a href="../namespace/">Overview</a>
-    <a href="../namespace/object-relationship/">Objects & Relationships</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Operations</div>
+      
+    <a href="../namespace/object-relationship/">Objects &amp; Relationships</a>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../namespace/operations/">Overview</a>
+        
     <a href="../namespace/operations/errors/">Errors</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Models</div>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Models</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../namespace/operations/models/">Operation Models</a>
+        
     <a href="../namespace/operations/models/AddColumnsEntry/">AddColumnsEntry</a>
+        
     <a href="../namespace/operations/models/AddVirtualColumnEntry/">AddVirtualColumnEntry</a>
+        
     <a href="../namespace/operations/models/AlterColumnsEntry/">AlterColumnsEntry</a>
+        
     <a href="../namespace/operations/models/AlterTableAddColumnsRequest/">AlterTableAddColumnsRequest</a>
+        
     <a href="../namespace/operations/models/AlterTableAddColumnsResponse/">AlterTableAddColumnsResponse</a>
+        
     <a href="../namespace/operations/models/AlterTableAlterColumnsRequest/">AlterTableAlterColumnsRequest</a>
+        
     <a href="../namespace/operations/models/AlterTableAlterColumnsResponse/">AlterTableAlterColumnsResponse</a>
+        
     <a href="../namespace/operations/models/AlterTableBackfillColumnsRequest/">AlterTableBackfillColumnsRequest</a>
+        
     <a href="../namespace/operations/models/AlterTableBackfillColumnsResponse/">AlterTableBackfillColumnsResponse</a>
+        
     <a href="../namespace/operations/models/AlterTableDropColumnsRequest/">AlterTableDropColumnsRequest</a>
+        
     <a href="../namespace/operations/models/AlterTableDropColumnsResponse/">AlterTableDropColumnsResponse</a>
+        
     <a href="../namespace/operations/models/AlterTransactionAction/">AlterTransactionAction</a>
+        
     <a href="../namespace/operations/models/AlterTransactionRequest/">AlterTransactionRequest</a>
+        
     <a href="../namespace/operations/models/AlterTransactionResponse/">AlterTransactionResponse</a>
+        
     <a href="../namespace/operations/models/AlterTransactionSetProperty/">AlterTransactionSetProperty</a>
+        
     <a href="../namespace/operations/models/AlterTransactionSetStatus/">AlterTransactionSetStatus</a>
+        
     <a href="../namespace/operations/models/AlterTransactionUnsetProperty/">AlterTransactionUnsetProperty</a>
+        
     <a href="../namespace/operations/models/AlterVirtualColumnEntry/">AlterVirtualColumnEntry</a>
+        
     <a href="../namespace/operations/models/AnalyzeTableQueryPlanRequest/">AnalyzeTableQueryPlanRequest</a>
+        
     <a href="../namespace/operations/models/AnalyzeTableQueryPlanResponse/">AnalyzeTableQueryPlanResponse</a>
+        
     <a href="../namespace/operations/models/BatchCommitTablesRequest/">BatchCommitTablesRequest</a>
+        
     <a href="../namespace/operations/models/BatchCommitTablesResponse/">BatchCommitTablesResponse</a>
+        
     <a href="../namespace/operations/models/BatchCreateTableVersionsRequest/">BatchCreateTableVersionsRequest</a>
+        
     <a href="../namespace/operations/models/BatchCreateTableVersionsResponse/">BatchCreateTableVersionsResponse</a>
+        
     <a href="../namespace/operations/models/BatchDeleteTableVersionsRequest/">BatchDeleteTableVersionsRequest</a>
+        
     <a href="../namespace/operations/models/BatchDeleteTableVersionsResponse/">BatchDeleteTableVersionsResponse</a>
+        
     <a href="../namespace/operations/models/BooleanQuery/">BooleanQuery</a>
+        
     <a href="../namespace/operations/models/BoostQuery/">BoostQuery</a>
+        
     <a href="../namespace/operations/models/CommitTableOperation/">CommitTableOperation</a>
+        
     <a href="../namespace/operations/models/CommitTableResult/">CommitTableResult</a>
+        
     <a href="../namespace/operations/models/CountTableRowsRequest/">CountTableRowsRequest</a>
+        
     <a href="../namespace/operations/models/CreateNamespaceRequest/">CreateNamespaceRequest</a>
+        
     <a href="../namespace/operations/models/CreateNamespaceResponse/">CreateNamespaceResponse</a>
+        
     <a href="../namespace/operations/models/CreateTableIndexRequest/">CreateTableIndexRequest</a>
+        
     <a href="../namespace/operations/models/CreateTableIndexResponse/">CreateTableIndexResponse</a>
+        
     <a href="../namespace/operations/models/CreateTableRequest/">CreateTableRequest</a>
+        
     <a href="../namespace/operations/models/CreateTableResponse/">CreateTableResponse</a>
+        
     <a href="../namespace/operations/models/CreateTableScalarIndexResponse/">CreateTableScalarIndexResponse</a>
+        
     <a href="../namespace/operations/models/CreateTableTagRequest/">CreateTableTagRequest</a>
+        
     <a href="../namespace/operations/models/CreateTableTagResponse/">CreateTableTagResponse</a>
+        
     <a href="../namespace/operations/models/CreateTableVersionEntry/">CreateTableVersionEntry</a>
+        
     <a href="../namespace/operations/models/CreateTableVersionRequest/">CreateTableVersionRequest</a>
+        
     <a href="../namespace/operations/models/CreateTableVersionResponse/">CreateTableVersionResponse</a>
+        
     <a href="../namespace/operations/models/DeclareTableRequest/">DeclareTableRequest</a>
+        
     <a href="../namespace/operations/models/DeclareTableResponse/">DeclareTableResponse</a>
+        
     <a href="../namespace/operations/models/DeleteFromTableRequest/">DeleteFromTableRequest</a>
+        
     <a href="../namespace/operations/models/DeleteFromTableResponse/">DeleteFromTableResponse</a>
+        
     <a href="../namespace/operations/models/DeleteTableTagRequest/">DeleteTableTagRequest</a>
+        
     <a href="../namespace/operations/models/DeleteTableTagResponse/">DeleteTableTagResponse</a>
+        
     <a href="../namespace/operations/models/DeregisterTableRequest/">DeregisterTableRequest</a>
+        
     <a href="../namespace/operations/models/DeregisterTableResponse/">DeregisterTableResponse</a>
+        
     <a href="../namespace/operations/models/DescribeNamespaceRequest/">DescribeNamespaceRequest</a>
+        
     <a href="../namespace/operations/models/DescribeNamespaceResponse/">DescribeNamespaceResponse</a>
+        
     <a href="../namespace/operations/models/DescribeTableIndexStatsRequest/">DescribeTableIndexStatsRequest</a>
+        
     <a href="../namespace/operations/models/DescribeTableIndexStatsResponse/">DescribeTableIndexStatsResponse</a>
+        
     <a href="../namespace/operations/models/DescribeTableRequest/">DescribeTableRequest</a>
+        
     <a href="../namespace/operations/models/DescribeTableResponse/">DescribeTableResponse</a>
+        
     <a href="../namespace/operations/models/DescribeTableVersionRequest/">DescribeTableVersionRequest</a>
+        
     <a href="../namespace/operations/models/DescribeTableVersionResponse/">DescribeTableVersionResponse</a>
+        
     <a href="../namespace/operations/models/DescribeTransactionRequest/">DescribeTransactionRequest</a>
+        
     <a href="../namespace/operations/models/DescribeTransactionResponse/">DescribeTransactionResponse</a>
+        
     <a href="../namespace/operations/models/DropNamespaceRequest/">DropNamespaceRequest</a>
+        
     <a href="../namespace/operations/models/DropNamespaceResponse/">DropNamespaceResponse</a>
+        
     <a href="../namespace/operations/models/DropTableIndexRequest/">DropTableIndexRequest</a>
+        
     <a href="../namespace/operations/models/DropTableIndexResponse/">DropTableIndexResponse</a>
+        
     <a href="../namespace/operations/models/DropTableRequest/">DropTableRequest</a>
+        
     <a href="../namespace/operations/models/DropTableResponse/">DropTableResponse</a>
+        
     <a href="../namespace/operations/models/ErrorResponse/">ErrorResponse</a>
+        
     <a href="../namespace/operations/models/ExplainTableQueryPlanRequest/">ExplainTableQueryPlanRequest</a>
+        
     <a href="../namespace/operations/models/ExplainTableQueryPlanResponse/">ExplainTableQueryPlanResponse</a>
+        
     <a href="../namespace/operations/models/FragmentStats/">FragmentStats</a>
+        
     <a href="../namespace/operations/models/FragmentSummary/">FragmentSummary</a>
+        
     <a href="../namespace/operations/models/FtsQuery/">FtsQuery</a>
+        
     <a href="../namespace/operations/models/GetTableStatsRequest/">GetTableStatsRequest</a>
+        
     <a href="../namespace/operations/models/GetTableStatsResponse/">GetTableStatsResponse</a>
+        
     <a href="../namespace/operations/models/GetTableTagVersionRequest/">GetTableTagVersionRequest</a>
+        
     <a href="../namespace/operations/models/GetTableTagVersionResponse/">GetTableTagVersionResponse</a>
+        
     <a href="../namespace/operations/models/Identity/">Identity</a>
+        
     <a href="../namespace/operations/models/IndexContent/">IndexContent</a>
+        
     <a href="../namespace/operations/models/InsertIntoTableRequest/">InsertIntoTableRequest</a>
+        
     <a href="../namespace/operations/models/InsertIntoTableResponse/">InsertIntoTableResponse</a>
+        
     <a href="../namespace/operations/models/JsonArrowDataType/">JsonArrowDataType</a>
+        
     <a href="../namespace/operations/models/JsonArrowField/">JsonArrowField</a>
+        
     <a href="../namespace/operations/models/JsonArrowSchema/">JsonArrowSchema</a>
+        
     <a href="../namespace/operations/models/ListNamespacesRequest/">ListNamespacesRequest</a>
+        
     <a href="../namespace/operations/models/ListNamespacesResponse/">ListNamespacesResponse</a>
+        
     <a href="../namespace/operations/models/ListTableIndicesRequest/">ListTableIndicesRequest</a>
+        
     <a href="../namespace/operations/models/ListTableIndicesResponse/">ListTableIndicesResponse</a>
+        
     <a href="../namespace/operations/models/ListTableTagsRequest/">ListTableTagsRequest</a>
+        
     <a href="../namespace/operations/models/ListTableTagsResponse/">ListTableTagsResponse</a>
+        
     <a href="../namespace/operations/models/ListTableVersionsRequest/">ListTableVersionsRequest</a>
+        
     <a href="../namespace/operations/models/ListTableVersionsResponse/">ListTableVersionsResponse</a>
+        
     <a href="../namespace/operations/models/ListTablesRequest/">ListTablesRequest</a>
+        
     <a href="../namespace/operations/models/ListTablesResponse/">ListTablesResponse</a>
+        
     <a href="../namespace/operations/models/MatchQuery/">MatchQuery</a>
+        
     <a href="../namespace/operations/models/MergeInsertIntoTableRequest/">MergeInsertIntoTableRequest</a>
+        
     <a href="../namespace/operations/models/MergeInsertIntoTableResponse/">MergeInsertIntoTableResponse</a>
+        
     <a href="../namespace/operations/models/MultiMatchQuery/">MultiMatchQuery</a>
+        
     <a href="../namespace/operations/models/NamespaceExistsRequest/">NamespaceExistsRequest</a>
+        
     <a href="../namespace/operations/models/PartitionField/">PartitionField</a>
+        
     <a href="../namespace/operations/models/PartitionSpec/">PartitionSpec</a>
+        
     <a href="../namespace/operations/models/PartitionTransform/">PartitionTransform</a>
+        
     <a href="../namespace/operations/models/PhraseQuery/">PhraseQuery</a>
+        
     <a href="../namespace/operations/models/QueryTableRequest/">QueryTableRequest</a>
+        
     <a href="../namespace/operations/models/QueryTableRequestColumns/">QueryTableRequestColumns</a>
+        
     <a href="../namespace/operations/models/QueryTableRequestFullTextQuery/">QueryTableRequestFullTextQuery</a>
+        
     <a href="../namespace/operations/models/QueryTableRequestVector/">QueryTableRequestVector</a>
+        
     <a href="../namespace/operations/models/RefreshMaterializedViewRequest/">RefreshMaterializedViewRequest</a>
+        
     <a href="../namespace/operations/models/RefreshMaterializedViewResponse/">RefreshMaterializedViewResponse</a>
+        
     <a href="../namespace/operations/models/RegisterTableRequest/">RegisterTableRequest</a>
+        
     <a href="../namespace/operations/models/RegisterTableResponse/">RegisterTableResponse</a>
+        
     <a href="../namespace/operations/models/RenameTableRequest/">RenameTableRequest</a>
+        
     <a href="../namespace/operations/models/RenameTableResponse/">RenameTableResponse</a>
+        
     <a href="../namespace/operations/models/RestoreTableRequest/">RestoreTableRequest</a>
+        
     <a href="../namespace/operations/models/RestoreTableResponse/">RestoreTableResponse</a>
+        
     <a href="../namespace/operations/models/StringFtsQuery/">StringFtsQuery</a>
+        
     <a href="../namespace/operations/models/StructuredFtsQuery/">StructuredFtsQuery</a>
+        
     <a href="../namespace/operations/models/TableBasicStats/">TableBasicStats</a>
+        
     <a href="../namespace/operations/models/TableExistsRequest/">TableExistsRequest</a>
+        
     <a href="../namespace/operations/models/TableVersion/">TableVersion</a>
+        
     <a href="../namespace/operations/models/TagContents/">TagContents</a>
+        
     <a href="../namespace/operations/models/UpdateTableRequest/">UpdateTableRequest</a>
+        
     <a href="../namespace/operations/models/UpdateTableResponse/">UpdateTableResponse</a>
+        
     <a href="../namespace/operations/models/UpdateTableSchemaMetadataRequest/">UpdateTableSchemaMetadataRequest</a>
+        
     <a href="../namespace/operations/models/UpdateTableSchemaMetadataResponse/">UpdateTableSchemaMetadataResponse</a>
+        
     <a href="../namespace/operations/models/UpdateTableTagRequest/">UpdateTableTagRequest</a>
+        
     <a href="../namespace/operations/models/UpdateTableTagResponse/">UpdateTableTagResponse</a>
+        
     <a href="../namespace/operations/models/VersionRange/">VersionRange</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Supported Catalogs</div>
+      </div>
+    </details>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Supported Catalogs</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../namespace/supported-catalogs/">Overview</a>
+        
     <a href="../namespace/supported-catalogs/lance-dir/">Lance Directory Catalog</a>
+        
     <a href="../namespace/supported-catalogs/lance-rest/">Lance REST Catalog</a>
+        
     <a href="../namespace/supported-catalogs/gravitino/">Apache Gravitino</a>
+        
     <a href="../namespace/supported-catalogs/hive2/">Apache Hive MetaStore V2</a>
+        
     <a href="../namespace/supported-catalogs/hive3/">Apache Hive MetaStore V3</a>
+        
     <a href="../namespace/supported-catalogs/iceberg/">Apache Iceberg REST Catalog</a>
+        
     <a href="../namespace/supported-catalogs/polaris/">Apache Polaris</a>
+        
     <a href="../namespace/supported-catalogs/glue/">AWS Glue</a>
+        
     <a href="../namespace/supported-catalogs/biglake/">Google BigLake</a>
+        
     <a href="../namespace/supported-catalogs/dataproc/">Google Dataproc</a>
+        
     <a href="../namespace/supported-catalogs/onelake/">Microsoft OneLake</a>
+        
     <a href="../namespace/supported-catalogs/unity/">Unity Catalog</a>
+        
     <a href="../namespace/supported-catalogs/template/">Template</a>
+      </div>
+    </details>
   </div>
     </aside>
 
@@ -298,6 +550,16 @@
 <p>Pages are designed so readers can fetch contiguous row ranges with a small and predictable number of I/O operations. This is important for selective filters, point lookups, vector-search follow-up reads, and ML training workloads that sample rows non-sequentially.</p>
 <h3 id="functional-decomposition">Functional Decomposition<a class="headerlink" href="#functional-decomposition" title="Permanent link">&para;</a></h3>
 <p>The file layer does not bundle table-level statistics or query-side indices into the base file structure. Those capabilities are defined as separate index formats so they can evolve independently of the core file container.</p>
+<h3 id="encodings-as-extensions-not-built-ins">Encodings as Extensions, Not Built-Ins<a class="headerlink" href="#encodings-as-extensions-not-built-ins" title="Permanent link">&para;</a></h3>
+<p>Most columnar file formats bundle a fixed catalog of encodings directly into the format specification. Adding a new one means changing the spec and updating every reader implementation, which is slow and tends to fragment the ecosystem as readers fall in and out of sync with which encodings they support.</p>
+<p>Lance takes the opposite approach. The file container itself has no built-in concept of encoding, and no built-in type system. A Lance file is only aware of columns, pages, and buffers; how the bytes in those buffers should be interpreted is entirely up to the encoding that produced them. Encodings are described using self-describing protobuf messages attached to the column metadata, so a reader can identify which encoding a page uses even if it does not know how to decode it, and can surface a clear "unsupported encoding" error rather than silently misreading the data.</p>
+<p>This is why the file structure below is described as a <em>container specification</em> rather than a file format in the traditional sense — comparable to how a video container (e.g. MP4) separates the container from the codecs used to fill it. It means:</p>
+<ul>
+<li>New encodings, including experimental or workload-specific ones, can be introduced without changing the container format, the file writer, or unrelated file readers.</li>
+<li>Different columns in the same file, or even different pages in the same column, can use different encodings.</li>
+<li>The container format can stay stable and simple while the <a href="encoding/">encoding strategy</a> evolves quickly underneath it.</li>
+</ul>
+<p>See the <a href="encoding/">Encoding Strategy</a> page for how Lance's default encodings are built on top of this container.</p>
 <h2 id="file-structure">File Structure<a class="headerlink" href="#file-structure" title="Permanent link">&para;</a></h2>
 <p>A Lance file is a container for tabular data. The data is stored in "disk pages". Each disk page contains some rows
 for a single column. There may be one or more disk pages per column. Different columns may have different numbers of
@@ -346,7 +608,7 @@ The schema is typically stored in the global buffers, but the file format is una
 <p>The file metadata will need to be known before reading the data. A simple approach for loading the footer is to
 read one sector from the end (sector depends on the filesystem, 4KiB for local disk, larger for cloud storage). Then
 parse the footer and read the rest of the metadata (at this point the size will be known). This requires 1-2 IOPS. By
-storing the metadata size in some other location (e.g. table manifest) it is possible to always read the footer in
+storing the metadata size in some other location (e.g. table manifest) it is possible to always read the metadata section in
 a single IOP. If there are <em>many</em> columns in the file and only some are desired then it may be better to read
 individual columns instead of reading all column metadata, increasing the number of IOPS but decreasing the amount
 of data read.</p>
@@ -485,6 +747,7 @@ read all columns in the file.</p>
       <a class="ld-toc__h3" href="#no-row-groups">No Row Groups</a>
       <a class="ld-toc__h3" href="#random-access-friendly-encoding">Random-Access-Friendly Encoding</a>
       <a class="ld-toc__h3" href="#functional-decomposition">Functional Decomposition</a>
+      <a class="ld-toc__h3" href="#encodings-as-extensions-not-built-ins">Encodings as Extensions, Not Built-Ins</a>
       <a class="ld-toc__h2" href="#file-structure">File Structure</a>
       <a class="ld-toc__h3" href="#disk-pages">Disk Pages</a>
       <a class="ld-toc__h3" href="#no-row-groups_1">No Row Groups</a>

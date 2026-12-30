@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>MemTable & WAL — Lance</title>
+<title>MemTable &amp; WAL — Lance</title>
 
 
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/format/table/mem_wal/">
+
 <link rel="icon" href="../../../logo/logo.png">
 <link rel="stylesheet" href="../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../..">Home</a>
       <a class="ld-toptab" href="../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../guide/spark/">User Guide</a>
       <a class="ld-toptab active" href="../../">Specification</a>
       <a class="ld-toptab" href="../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../../integrations/">Integrations</a>
@@ -70,213 +71,464 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+          <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Specification</div>
+      
     <a href="../../">Overview</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">File Format</div>
+      
     <a href="../../file/">Specification</a>
+      
     <a href="../../file/encoding/">Encoding Strategy</a>
+      
     <a href="../../file/versioning/">Versioning</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Table Format</div>
+      
     <a href="../">Lance Table Format</a>
+      
     <a href="../schema/">Schema</a>
+      
+    <a href="../blob/">Blob v2</a>
+      
+    <a href="../table_config/">Table Config</a>
+      
     <a href="../versioning/">Versioning</a>
+      
     <a href="../transaction/">Transactions</a>
+      
     <a href="../layout/">Layout</a>
-    <a href="../branch_tag/">Branch & Tag</a>
-    <a href="../row_id_lineage/">Row ID & Lineage</a>
+      
+    <a href="../branch_tag/">Branch &amp; Tag</a>
+      
+    <a href="../row_id_lineage/">Row ID &amp; Lineage</a>
+      
     <a href="../data_overlay_file/">Data Overlay Files</a>
+      
+    <a href="../clustering/">Clustering Metadata</a>
+      
     <a href="../fragment_metadata/">Fragment Metadata Tree</a>
-    <a class="active" href="./">MemTable & WAL</a>
-  </div><div class="ld-sidenav__group">
+      
+    <a class="active" href="./">MemTable &amp; WAL</a>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Index Formats</div>
+      
     <a href="../../index/">Overview</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Scalar Indices</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Scalar Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../index/scalar/btree/">BTree</a>
+        
     <a href="../../index/scalar/bitmap/">Bitmap</a>
+        
     <a href="../../index/scalar/label_list/">Label List</a>
+        
     <a href="../../index/scalar/zonemap/">Zone Map</a>
+        
+    <a href="../../index/scalar/zone_write_seeds/">Zone Write Seeds</a>
+        
     <a href="../../index/scalar/bloom_filter/">Bloom Filter</a>
+        
     <a href="../../index/scalar/fts/">Full Text Search</a>
+        
     <a href="../../index/scalar/ngram/">N-gram</a>
+        
     <a href="../../index/scalar/minhash_lsh/">MinHash LSH (experimental)</a>
+        
     <a href="../../index/scalar/fmindex/">FM-Index</a>
+        
     <a href="../../index/scalar/rtree/">RTree</a>
+        
     <a href="../../index/scalar/json/">JSON</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Vector Indices</div>
+        
+    <a href="../../index/scalar/list_element/">List Element (experimental)</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Vector Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../index/vector/">Vector Indices</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">System Indices</div>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>System Indices</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../index/system/frag_reuse/">Fragment Reuse</a>
+        
     <a href="../../index/system/mem_wal/">MemWAL</a>
-  </div><div class="ld-sidenav__group">
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Catalog Specs</div>
+      
     <a href="../../catalog/">Overview</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Directory Catalog</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Directory Catalog</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../catalog/dir/">Lance Directory Catalog</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">REST Catalog</div>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>REST Catalog</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../catalog/rest/">Lance REST Catalog</a>
-  </div><div class="ld-sidenav__group">
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Namespace Client Spec</div>
+      
     <a href="../../namespace/">Overview</a>
-    <a href="../../namespace/object-relationship/">Objects & Relationships</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Operations</div>
+      
+    <a href="../../namespace/object-relationship/">Objects &amp; Relationships</a>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../namespace/operations/">Overview</a>
+        
     <a href="../../namespace/operations/errors/">Errors</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Models</div>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Models</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../namespace/operations/models/">Operation Models</a>
+        
     <a href="../../namespace/operations/models/AddColumnsEntry/">AddColumnsEntry</a>
+        
     <a href="../../namespace/operations/models/AddVirtualColumnEntry/">AddVirtualColumnEntry</a>
+        
     <a href="../../namespace/operations/models/AlterColumnsEntry/">AlterColumnsEntry</a>
+        
     <a href="../../namespace/operations/models/AlterTableAddColumnsRequest/">AlterTableAddColumnsRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTableAddColumnsResponse/">AlterTableAddColumnsResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTableAlterColumnsRequest/">AlterTableAlterColumnsRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTableAlterColumnsResponse/">AlterTableAlterColumnsResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTableBackfillColumnsRequest/">AlterTableBackfillColumnsRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTableBackfillColumnsResponse/">AlterTableBackfillColumnsResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTableDropColumnsRequest/">AlterTableDropColumnsRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTableDropColumnsResponse/">AlterTableDropColumnsResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionAction/">AlterTransactionAction</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionRequest/">AlterTransactionRequest</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionResponse/">AlterTransactionResponse</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionSetProperty/">AlterTransactionSetProperty</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionSetStatus/">AlterTransactionSetStatus</a>
+        
     <a href="../../namespace/operations/models/AlterTransactionUnsetProperty/">AlterTransactionUnsetProperty</a>
+        
     <a href="../../namespace/operations/models/AlterVirtualColumnEntry/">AlterVirtualColumnEntry</a>
+        
     <a href="../../namespace/operations/models/AnalyzeTableQueryPlanRequest/">AnalyzeTableQueryPlanRequest</a>
+        
     <a href="../../namespace/operations/models/AnalyzeTableQueryPlanResponse/">AnalyzeTableQueryPlanResponse</a>
+        
     <a href="../../namespace/operations/models/BatchCommitTablesRequest/">BatchCommitTablesRequest</a>
+        
     <a href="../../namespace/operations/models/BatchCommitTablesResponse/">BatchCommitTablesResponse</a>
+        
     <a href="../../namespace/operations/models/BatchCreateTableVersionsRequest/">BatchCreateTableVersionsRequest</a>
+        
     <a href="../../namespace/operations/models/BatchCreateTableVersionsResponse/">BatchCreateTableVersionsResponse</a>
+        
     <a href="../../namespace/operations/models/BatchDeleteTableVersionsRequest/">BatchDeleteTableVersionsRequest</a>
+        
     <a href="../../namespace/operations/models/BatchDeleteTableVersionsResponse/">BatchDeleteTableVersionsResponse</a>
+        
     <a href="../../namespace/operations/models/BooleanQuery/">BooleanQuery</a>
+        
     <a href="../../namespace/operations/models/BoostQuery/">BoostQuery</a>
+        
     <a href="../../namespace/operations/models/CommitTableOperation/">CommitTableOperation</a>
+        
     <a href="../../namespace/operations/models/CommitTableResult/">CommitTableResult</a>
+        
     <a href="../../namespace/operations/models/CountTableRowsRequest/">CountTableRowsRequest</a>
+        
     <a href="../../namespace/operations/models/CreateNamespaceRequest/">CreateNamespaceRequest</a>
+        
     <a href="../../namespace/operations/models/CreateNamespaceResponse/">CreateNamespaceResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableIndexRequest/">CreateTableIndexRequest</a>
+        
     <a href="../../namespace/operations/models/CreateTableIndexResponse/">CreateTableIndexResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableRequest/">CreateTableRequest</a>
+        
     <a href="../../namespace/operations/models/CreateTableResponse/">CreateTableResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableScalarIndexResponse/">CreateTableScalarIndexResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableTagRequest/">CreateTableTagRequest</a>
+        
     <a href="../../namespace/operations/models/CreateTableTagResponse/">CreateTableTagResponse</a>
+        
     <a href="../../namespace/operations/models/CreateTableVersionEntry/">CreateTableVersionEntry</a>
+        
     <a href="../../namespace/operations/models/CreateTableVersionRequest/">CreateTableVersionRequest</a>
+        
     <a href="../../namespace/operations/models/CreateTableVersionResponse/">CreateTableVersionResponse</a>
+        
     <a href="../../namespace/operations/models/DeclareTableRequest/">DeclareTableRequest</a>
+        
     <a href="../../namespace/operations/models/DeclareTableResponse/">DeclareTableResponse</a>
+        
     <a href="../../namespace/operations/models/DeleteFromTableRequest/">DeleteFromTableRequest</a>
+        
     <a href="../../namespace/operations/models/DeleteFromTableResponse/">DeleteFromTableResponse</a>
+        
     <a href="../../namespace/operations/models/DeleteTableTagRequest/">DeleteTableTagRequest</a>
+        
     <a href="../../namespace/operations/models/DeleteTableTagResponse/">DeleteTableTagResponse</a>
+        
     <a href="../../namespace/operations/models/DeregisterTableRequest/">DeregisterTableRequest</a>
+        
     <a href="../../namespace/operations/models/DeregisterTableResponse/">DeregisterTableResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeNamespaceRequest/">DescribeNamespaceRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeNamespaceResponse/">DescribeNamespaceResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeTableIndexStatsRequest/">DescribeTableIndexStatsRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeTableIndexStatsResponse/">DescribeTableIndexStatsResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeTableRequest/">DescribeTableRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeTableResponse/">DescribeTableResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeTableVersionRequest/">DescribeTableVersionRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeTableVersionResponse/">DescribeTableVersionResponse</a>
+        
     <a href="../../namespace/operations/models/DescribeTransactionRequest/">DescribeTransactionRequest</a>
+        
     <a href="../../namespace/operations/models/DescribeTransactionResponse/">DescribeTransactionResponse</a>
+        
     <a href="../../namespace/operations/models/DropNamespaceRequest/">DropNamespaceRequest</a>
+        
     <a href="../../namespace/operations/models/DropNamespaceResponse/">DropNamespaceResponse</a>
+        
     <a href="../../namespace/operations/models/DropTableIndexRequest/">DropTableIndexRequest</a>
+        
     <a href="../../namespace/operations/models/DropTableIndexResponse/">DropTableIndexResponse</a>
+        
     <a href="../../namespace/operations/models/DropTableRequest/">DropTableRequest</a>
+        
     <a href="../../namespace/operations/models/DropTableResponse/">DropTableResponse</a>
+        
     <a href="../../namespace/operations/models/ErrorResponse/">ErrorResponse</a>
+        
     <a href="../../namespace/operations/models/ExplainTableQueryPlanRequest/">ExplainTableQueryPlanRequest</a>
+        
     <a href="../../namespace/operations/models/ExplainTableQueryPlanResponse/">ExplainTableQueryPlanResponse</a>
+        
     <a href="../../namespace/operations/models/FragmentStats/">FragmentStats</a>
+        
     <a href="../../namespace/operations/models/FragmentSummary/">FragmentSummary</a>
+        
     <a href="../../namespace/operations/models/FtsQuery/">FtsQuery</a>
+        
     <a href="../../namespace/operations/models/GetTableStatsRequest/">GetTableStatsRequest</a>
+        
     <a href="../../namespace/operations/models/GetTableStatsResponse/">GetTableStatsResponse</a>
+        
     <a href="../../namespace/operations/models/GetTableTagVersionRequest/">GetTableTagVersionRequest</a>
+        
     <a href="../../namespace/operations/models/GetTableTagVersionResponse/">GetTableTagVersionResponse</a>
+        
     <a href="../../namespace/operations/models/Identity/">Identity</a>
+        
     <a href="../../namespace/operations/models/IndexContent/">IndexContent</a>
+        
     <a href="../../namespace/operations/models/InsertIntoTableRequest/">InsertIntoTableRequest</a>
+        
     <a href="../../namespace/operations/models/InsertIntoTableResponse/">InsertIntoTableResponse</a>
+        
     <a href="../../namespace/operations/models/JsonArrowDataType/">JsonArrowDataType</a>
+        
     <a href="../../namespace/operations/models/JsonArrowField/">JsonArrowField</a>
+        
     <a href="../../namespace/operations/models/JsonArrowSchema/">JsonArrowSchema</a>
+        
     <a href="../../namespace/operations/models/ListNamespacesRequest/">ListNamespacesRequest</a>
+        
     <a href="../../namespace/operations/models/ListNamespacesResponse/">ListNamespacesResponse</a>
+        
     <a href="../../namespace/operations/models/ListTableIndicesRequest/">ListTableIndicesRequest</a>
+        
     <a href="../../namespace/operations/models/ListTableIndicesResponse/">ListTableIndicesResponse</a>
+        
     <a href="../../namespace/operations/models/ListTableTagsRequest/">ListTableTagsRequest</a>
+        
     <a href="../../namespace/operations/models/ListTableTagsResponse/">ListTableTagsResponse</a>
+        
     <a href="../../namespace/operations/models/ListTableVersionsRequest/">ListTableVersionsRequest</a>
+        
     <a href="../../namespace/operations/models/ListTableVersionsResponse/">ListTableVersionsResponse</a>
+        
     <a href="../../namespace/operations/models/ListTablesRequest/">ListTablesRequest</a>
+        
     <a href="../../namespace/operations/models/ListTablesResponse/">ListTablesResponse</a>
+        
     <a href="../../namespace/operations/models/MatchQuery/">MatchQuery</a>
+        
     <a href="../../namespace/operations/models/MergeInsertIntoTableRequest/">MergeInsertIntoTableRequest</a>
+        
     <a href="../../namespace/operations/models/MergeInsertIntoTableResponse/">MergeInsertIntoTableResponse</a>
+        
     <a href="../../namespace/operations/models/MultiMatchQuery/">MultiMatchQuery</a>
+        
     <a href="../../namespace/operations/models/NamespaceExistsRequest/">NamespaceExistsRequest</a>
+        
     <a href="../../namespace/operations/models/PartitionField/">PartitionField</a>
+        
     <a href="../../namespace/operations/models/PartitionSpec/">PartitionSpec</a>
+        
     <a href="../../namespace/operations/models/PartitionTransform/">PartitionTransform</a>
+        
     <a href="../../namespace/operations/models/PhraseQuery/">PhraseQuery</a>
+        
     <a href="../../namespace/operations/models/QueryTableRequest/">QueryTableRequest</a>
+        
     <a href="../../namespace/operations/models/QueryTableRequestColumns/">QueryTableRequestColumns</a>
+        
     <a href="../../namespace/operations/models/QueryTableRequestFullTextQuery/">QueryTableRequestFullTextQuery</a>
+        
     <a href="../../namespace/operations/models/QueryTableRequestVector/">QueryTableRequestVector</a>
+        
     <a href="../../namespace/operations/models/RefreshMaterializedViewRequest/">RefreshMaterializedViewRequest</a>
+        
     <a href="../../namespace/operations/models/RefreshMaterializedViewResponse/">RefreshMaterializedViewResponse</a>
+        
     <a href="../../namespace/operations/models/RegisterTableRequest/">RegisterTableRequest</a>
+        
     <a href="../../namespace/operations/models/RegisterTableResponse/">RegisterTableResponse</a>
+        
     <a href="../../namespace/operations/models/RenameTableRequest/">RenameTableRequest</a>
+        
     <a href="../../namespace/operations/models/RenameTableResponse/">RenameTableResponse</a>
+        
     <a href="../../namespace/operations/models/RestoreTableRequest/">RestoreTableRequest</a>
+        
     <a href="../../namespace/operations/models/RestoreTableResponse/">RestoreTableResponse</a>
+        
     <a href="../../namespace/operations/models/StringFtsQuery/">StringFtsQuery</a>
+        
     <a href="../../namespace/operations/models/StructuredFtsQuery/">StructuredFtsQuery</a>
+        
     <a href="../../namespace/operations/models/TableBasicStats/">TableBasicStats</a>
+        
     <a href="../../namespace/operations/models/TableExistsRequest/">TableExistsRequest</a>
+        
     <a href="../../namespace/operations/models/TableVersion/">TableVersion</a>
+        
     <a href="../../namespace/operations/models/TagContents/">TagContents</a>
+        
     <a href="../../namespace/operations/models/UpdateTableRequest/">UpdateTableRequest</a>
+        
     <a href="../../namespace/operations/models/UpdateTableResponse/">UpdateTableResponse</a>
+        
     <a href="../../namespace/operations/models/UpdateTableSchemaMetadataRequest/">UpdateTableSchemaMetadataRequest</a>
+        
     <a href="../../namespace/operations/models/UpdateTableSchemaMetadataResponse/">UpdateTableSchemaMetadataResponse</a>
+        
     <a href="../../namespace/operations/models/UpdateTableTagRequest/">UpdateTableTagRequest</a>
+        
     <a href="../../namespace/operations/models/UpdateTableTagResponse/">UpdateTableTagResponse</a>
+        
     <a href="../../namespace/operations/models/VersionRange/">VersionRange</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Supported Catalogs</div>
+      </div>
+    </details>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Supported Catalogs</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../namespace/supported-catalogs/">Overview</a>
+        
     <a href="../../namespace/supported-catalogs/lance-dir/">Lance Directory Catalog</a>
+        
     <a href="../../namespace/supported-catalogs/lance-rest/">Lance REST Catalog</a>
+        
     <a href="../../namespace/supported-catalogs/gravitino/">Apache Gravitino</a>
+        
     <a href="../../namespace/supported-catalogs/hive2/">Apache Hive MetaStore V2</a>
+        
     <a href="../../namespace/supported-catalogs/hive3/">Apache Hive MetaStore V3</a>
+        
     <a href="../../namespace/supported-catalogs/iceberg/">Apache Iceberg REST Catalog</a>
+        
     <a href="../../namespace/supported-catalogs/polaris/">Apache Polaris</a>
+        
     <a href="../../namespace/supported-catalogs/glue/">AWS Glue</a>
+        
     <a href="../../namespace/supported-catalogs/biglake/">Google BigLake</a>
+        
     <a href="../../namespace/supported-catalogs/dataproc/">Google Dataproc</a>
+        
     <a href="../../namespace/supported-catalogs/onelake/">Microsoft OneLake</a>
+        
     <a href="../../namespace/supported-catalogs/unity/">Unity Catalog</a>
+        
     <a href="../../namespace/supported-catalogs/template/">Template</a>
+      </div>
+    </details>
   </div>
     </aside>
 
@@ -285,7 +537,7 @@
         <span>Docs</span>
         <span>/</span><span>Specification</span>
         <span>/</span><span>Table Format</span>
-        <span>/</span><b>MemTable & WAL</b>
+        <span>/</span><b>MemTable &amp; WAL</b>
       </div>
 
       <article class="ld-article">
@@ -370,6 +622,7 @@ The Arrow schema metadata includes:</p>
 <li><code>writer_epoch</code>: decimal string containing the writer epoch that created the entry.</li>
 <li><code>generation</code>: decimal string containing the memtable generation the entry's batches belong to. A flush drains one memtable, so an entry never spans two generations. A reader rebuilds generation boundaries from this value. Absent in WAL-only mode, which holds no memtable.</li>
 <li><code>fence_sentinel</code>: optional marker for a data-less fence sentinel entry.</li>
+<li><code>oldest_write_millis</code>: decimal string containing a writer wall-clock time, in UTC milliseconds since the Unix epoch, no later than the start of any write in the entry, including uploads of the Managed blob payloads the entry references. Writers stamp entries in WAL order. Absent on entries written before this key existed.</li>
 </ul>
 <p>A normal WAL entry contains one or more record batches.
 A fence sentinel entry contains no batches and is skipped during replay.
@@ -403,21 +656,37 @@ The shard manifest records the successful directory name in the SSTable's <code>
 SSTable holds, as the writer's MemTable accounted for it at flush:</p>
 <ul>
 <li><code>in_memory_bytes</code>: payload size of the rows, summed over the MemTable's
-  buffers as the window each one holds.</li>
+  buffers as the window each one holds, plus the payload of the blob values
+  the generation keeps in packed and dedicated sidecar files.</li>
 <li><code>physical_rows</code>: rows held, counting the older duplicates of a primary key
   that the generation's deletion vector masks. A scan applying the deletion
   vector yields fewer.</li>
 <li><code>primary_key_bytes</code>: total payload size of the primary-key columns over every
   row in <code>physical_rows</code>. Not a per-row size, which varies for a
   variable-length key.</li>
+<li><code>oldest_write_millis</code>: earliest write wall-clock time covered by the SSTable,
+  in UTC milliseconds since the Unix epoch. Writers record it from the clock
+  before the MemTable's first write uploads any payload. After a crash they
+  recover it from the oldest replayed WAL entry's <code>oldest_write_millis</code>, or
+  record 0 if a replayed entry lacks the key. Base-table cleanup uses it to
+  protect MemWAL managed blobs under <code>_blobs/</code> (see
+  <a href="../blob/#garbage-collection">Blob v2 Garbage Collection</a>).</li>
+<li><code>blob_bytes</code>: total payload size of out-of-line blob values (managed blobs or
+  legacy sidecars) referenced by the SSTable, summed over every row in
+  <code>physical_rows</code>. Absent when the SSTable has no out-of-line blobs or predates
+  this field.</li>
 </ul>
-<p>All three are estimates of payload, not bounds on what reading the SSTable
+<p>The size fields are estimates of payload, not bounds on what reading the SSTable
 costs: they exclude the per-array structure a reader materializes, and
 <code>primary_key_bytes</code> is not the size of any encoded form of the key. A consumer
 budgeting memory from them adds its own headroom.</p>
-<p>All three are optional. An entry written before they existed records none of
-them, and a reader must not treat an absent value as zero; <code>primary_key_bytes</code>
-is also absent on a table with no primary key.</p>
+<p>All five fields are optional. An entry written before they existed records none
+of them, and a reader must not treat an absent value as zero;
+<code>primary_key_bytes</code> is also absent on a table with no primary key, and
+<code>blob_bytes</code> is absent when the SSTable has no out-of-line blobs. When
+<code>oldest_write_millis</code> is absent on an SSTable in the shard manifest, base-table
+cleanup must treat the SSTable's write age as unbounded and keep every
+<code>_blobs/</code> object for that run.</p>
 <p>The SSTable directory is a standard Lance dataset written with the base table's data storage version.
 Each SSTable is written as one fragment.
 Additional MemWAL sidecars may be present:</p>
@@ -636,7 +905,12 @@ Sealed shards refuse new writer claims.</p>
 </span><span id="__span-5-54"><a id="__codelineno-5-54" name="__codelineno-5-54" href="#__codelineno-5-54"></a><span class="cm">   */</span>
 </span><span id="__span-5-55"><a id="__codelineno-5-55" name="__codelineno-5-55" href="#__codelineno-5-55"></a><span class="w">  </span><span class="n">ShardStatus</span><span class="w"> </span><span class="na">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span><span class="p">;</span>
 </span><span id="__span-5-56"><a id="__codelineno-5-56" name="__codelineno-5-56" href="#__codelineno-5-56"></a>
-</span><span id="__span-5-57"><a id="__codelineno-5-57" name="__codelineno-5-57" href="#__codelineno-5-57"></a><span class="p">}</span>
+</span><span id="__span-5-57"><a id="__codelineno-5-57" name="__codelineno-5-57" href="#__codelineno-5-57"></a><span class="w">  </span><span class="cm">/* The operation holding the seal; set with status SEALED, cleared on</span>
+</span><span id="__span-5-58"><a id="__codelineno-5-58" name="__codelineno-5-58" href="#__codelineno-5-58"></a><span class="cm">   * unseal. Identifies the holder and when it sealed.</span>
+</span><span id="__span-5-59"><a id="__codelineno-5-59" name="__codelineno-5-59" href="#__codelineno-5-59"></a><span class="cm">   */</span>
+</span><span id="__span-5-60"><a id="__codelineno-5-60" name="__codelineno-5-60" href="#__codelineno-5-60"></a><span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="n">SealedBy</span><span class="w"> </span><span class="na">sealed_by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span>
+</span><span id="__span-5-61"><a id="__codelineno-5-61" name="__codelineno-5-61" href="#__codelineno-5-61"></a>
+</span><span id="__span-5-62"><a id="__codelineno-5-62" name="__codelineno-5-62" href="#__codelineno-5-62"></a><span class="p">}</span>
 </span></code></pre></div>
 
 </details>
@@ -676,7 +950,8 @@ records that it has.</p>
 <p>Catch-up is derived at commit time, not reported by the writer. An index whose segments together span every fragment live at the transaction's read version holds every row compaction had copied into the base table by then, so the commit records it as caught up to that version's <code>compacted_sstables</code>. That is the only proof available — nothing maps a compaction generation to the fragments its rows landed in — so covering the table as the transaction read it is how an index shows it covered those rows. Fragments appended since that read are a later catch-up gap and are not required.</p>
 <p>Two rules bound what a commit may record. It never credits more than its own <code>compacted_sstables</code>, and it clamps to that value, so a position can only describe generations the base table has actually taken in. Otherwise it never lowers a position an index already held, provided that index is unchanged by this commit. "Unchanged" compares each segment's UUID together with its fragment bitmap, not the UUID alone, because an operation can prune the bitmap in place while keeping the UUID; the remaining metadata does not affect which rows the index answers for. An index this commit changes keeps no position it cannot re-earn.</p>
 <p>Because the position is derived rather than transmitted, it cannot go stale between inspection and commit, and it survives rebase — <code>read_version</code> is fixed for a transaction's life, so what a commit can prove does not move, though a rebased attempt may record a different result because the head it commits against has changed. Any commit can earn a position, so an ordinary index build that happens to cover the table records catch-up as a side effect. A dedicated repair is still needed where no such commit occurs, or where an index does not yet span the table.</p>
-<p>A read version with no fragments proves nothing, even though an index trivially covers an empty table. An empty fragment list is also what a manifest written before the <code>UpdateMemWalState</code> fragment fix looks like, where the SSTables are the last copy of those rows; crediting coverage there would retire them. The cost is that a table whose rows have all been deleted keeps its SSTables.</p>
+<p>An index trivially covers a read version with no fragments, so a table whose rows have all been deleted is credited and its SSTables can be retired.</p>
+<p>The read version's <code>compacted_sstables</code> count only when its MemWAL index has the same <code>dir_id</code> as the one this commit publishes. A MemWAL disabled and set up again may reuse shard ids and generations, and the old WAL's progress says nothing about the new one's rows.</p>
 <p>Shard snapshots, when present, use the following Lance file schema:</p>
 <table>
 <thead>
@@ -792,7 +1067,17 @@ Readers discover the latest shard set by listing <code>_mem_wal/</code> shard di
 </span><span id="__span-9-77"><a id="__codelineno-9-77" name="__codelineno-9-77" href="#__codelineno-9-77"></a><span class="cm">   */</span>
 </span><span id="__span-9-78"><a id="__codelineno-9-78" name="__codelineno-9-78" href="#__codelineno-9-78"></a><span class="w">  </span><span class="n">map</span><span class="p">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="p">&gt;</span><span class="w"> </span><span class="na">writer_config_defaults</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span><span class="p">;</span>
 </span><span id="__span-9-79"><a id="__codelineno-9-79" name="__codelineno-9-79" href="#__codelineno-9-79"></a>
-</span><span id="__span-9-80"><a id="__codelineno-9-80" name="__codelineno-9-80" href="#__codelineno-9-80"></a><span class="p">}</span>
+</span><span id="__span-9-80"><a id="__codelineno-9-80" name="__codelineno-9-80" href="#__codelineno-9-80"></a><span class="w">  </span><span class="cm">/* Names this MemWAL's storage directory, `_{dir_id}_mem_wal/` under the</span>
+</span><span id="__span-9-81"><a id="__codelineno-9-81" name="__codelineno-9-81" href="#__codelineno-9-81"></a><span class="cm">   * table's base path; empty means the legacy `_mem_wal/`. Minted at</span>
+</span><span id="__span-9-82"><a id="__codelineno-9-82" name="__codelineno-9-82" href="#__codelineno-9-82"></a><span class="cm">   * initialization and kept across rewrites of this index, so a</span>
+</span><span id="__span-9-83"><a id="__codelineno-9-83" name="__codelineno-9-83" href="#__codelineno-9-83"></a><span class="cm">   * re-initialized MemWAL shares no storage with an earlier one.</span>
+</span><span id="__span-9-84"><a id="__codelineno-9-84" name="__codelineno-9-84" href="#__codelineno-9-84"></a><span class="cm">   *</span>
+</span><span id="__span-9-85"><a id="__codelineno-9-85" name="__codelineno-9-85" href="#__codelineno-9-85"></a><span class="cm">   * Commits that change MemWAL state name their dir_id and are rejected when</span>
+</span><span id="__span-9-86"><a id="__codelineno-9-86" name="__codelineno-9-86" href="#__codelineno-9-86"></a><span class="cm">   * the index they build on carries another one, or none.</span>
+</span><span id="__span-9-87"><a id="__codelineno-9-87" name="__codelineno-9-87" href="#__codelineno-9-87"></a><span class="cm">   */</span>
+</span><span id="__span-9-88"><a id="__codelineno-9-88" name="__codelineno-9-88" href="#__codelineno-9-88"></a><span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">dir_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span><span class="p">;</span>
+</span><span id="__span-9-89"><a id="__codelineno-9-89" name="__codelineno-9-89" href="#__codelineno-9-89"></a>
+</span><span id="__span-9-90"><a id="__codelineno-9-90" name="__codelineno-9-90" href="#__codelineno-9-90"></a><span class="p">}</span>
 </span></code></pre></div>
 
 </details>
@@ -914,6 +1199,8 @@ The compaction uses Lance merge-insert semantics and updates <code>compacted_sst
 If garbage collection has removed that WAL file, the stalled writer may write into empty space with an old <code>writer_epoch</code>.
 Implementations that garbage collect WAL files must compensate by re-checking fence state after WAL writes, partitioning WAL positions by epoch, or otherwise preventing stale writers from landing at positions that have been garbage collected.</p>
 </div>
+<h2 id="restore">Restore<a class="headerlink" href="#restore" title="Permanent link">&para;</a></h2>
+<p>Restoring a table with a MemWAL to an earlier version is not supported: a restore is rejected when the current or the target version has a MemWAL. A restore rolls back the base table and the MemWAL index (<code>compacted_sstables</code>, <code>index_catchup</code>) but not shard state: SSTables, WAL entries and MemTables written since remain visible, and SSTables garbage-collected since may leave compacted rows unreadable. Catch-up credit likewise assumes rows a transaction read as deleted stay deleted.</p>
 <h2 id="reader-expectations">Reader Expectations<a class="headerlink" href="#reader-expectations" title="Permanent link">&para;</a></h2>
 <h3 id="lsm-tree-merging-read">LSM Tree Merging Read<a class="headerlink" href="#lsm-tree-merging-read" title="Permanent link">&para;</a></h3>
 <p>For primary-key tables, readers merge rows from the base table, SSTables, and optionally in-memory MemTables by primary key.
@@ -1103,6 +1390,7 @@ Values are normalized and hashed as follows:</p>
       <a class="ld-toc__h2" href="#background-job-expectations">Background Job Expectations</a>
       <a class="ld-toc__h3" href="#sstable-compactor">SSTable Compactor</a>
       <a class="ld-toc__h3" href="#garbage-collector">Garbage Collector</a>
+      <a class="ld-toc__h2" href="#restore">Restore</a>
       <a class="ld-toc__h2" href="#reader-expectations">Reader Expectations</a>
       <a class="ld-toc__h3" href="#lsm-tree-merging-read">LSM Tree Merging Read</a>
       <a class="ld-toc__h3" href="#tombstones">Tombstones</a>

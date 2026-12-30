@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Tokenizer — Lance</title>
+<title>Tokenizers — Lance</title>
 
 
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/guide/tokenizer/">
+
 <link rel="icon" href="../../logo/logo.png">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../..">Home</a>
       <a class="ld-toptab" href="../../quickstart/">Getting Started</a>
-      <a class="ld-toptab active" href="../read_and_write/">User Guide</a>
+      <a class="ld-toptab active" href="../spark/">User Guide</a>
       <a class="ld-toptab" href="../../format/">Specification</a>
       <a class="ld-toptab" href="../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../integrations/">Integrations</a>
@@ -70,22 +71,220 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+          <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">User Guide</div>
+      
+    <a href="https://docs.lancedb.com/" target="_blank" rel="noopener">LanceDB <span class="ext">↗</span></a>
+  </div>
+        <div class="ld-sidenav__group">
+    <div class="ld-sidenav__label">Apache Spark</div>
+      
+    <a href="../spark/">Welcome</a>
+      
+    <a href="../spark/install/">Install</a>
+      
+    <a href="../spark/config/">Config</a>
+      
+    <a href="../spark/performance/">Performance</a>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DDL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/ddl/create-namespace/">CREATE NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/drop-namespace/">DROP NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/show-namespaces/">SHOW NAMESPACES</a>
+        
+    <a href="../spark/operations/ddl/describe-namespace/">DESCRIBE NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/create-table/">CREATE TABLE</a>
+        
+    <a href="../spark/operations/ddl/show-tables/">SHOW TABLES</a>
+        
+    <a href="../spark/operations/ddl/describe-table/">DESCRIBE TABLE</a>
+        
+    <a href="../spark/operations/ddl/alter-table/">ALTER TABLE</a>
+        
+    <a href="../spark/operations/ddl/set-unenforced-primary-key/">SET UNENFORCED PRIMARY KEY</a>
+        
+    <a href="../spark/operations/ddl/show-tblproperties/">SHOW TBLPROPERTIES</a>
+        
+    <a href="../spark/operations/ddl/drop-table/">DROP TABLE</a>
+        
+    <a href="../spark/operations/ddl/create-index/">CREATE INDEX</a>
+        
+    <a href="../spark/operations/ddl/drop-index/">DROP INDEX</a>
+        
+    <a href="../spark/operations/ddl/refresh-index/">REFRESH INDEX</a>
+        
+    <a href="../spark/operations/ddl/show-indexes/">SHOW INDEXES</a>
+        
+    <a href="../spark/operations/ddl/optimize-index/">OPTIMIZE INDEX</a>
+        
+    <a href="../spark/operations/ddl/create-branch/">CREATE BRANCH</a>
+        
+    <a href="../spark/operations/ddl/drop-branch/">DROP BRANCH</a>
+        
+    <a href="../spark/operations/ddl/show-branches/">SHOW BRANCHES</a>
+        
+    <a href="../spark/operations/ddl/create-tag/">CREATE TAG</a>
+        
+    <a href="../spark/operations/ddl/drop-tag/">DROP TAG</a>
+        
+    <a href="../spark/operations/ddl/show-tags/">SHOW TAGS</a>
+        
+    <a href="../spark/operations/ddl/optimize/">OPTIMIZE</a>
+        
+    <a href="../spark/operations/ddl/vacuum/">VACUUM</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DQL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/dql/select/">SELECT</a>
+        
+    <a href="../spark/operations/dql/fts/">Full-Text Search</a>
+        
+    <a href="../spark/operations/dql/vector-search/">VECTOR_SEARCH</a>
+        
+    <a href="../spark/operations/dql/search/">SEARCH</a>
+        
+    <a href="../spark/operations/dql/hybrid-search/">HYBRID_SEARCH</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DML</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/dml/insert-into/">INSERT INTO</a>
+        
+    <a href="../spark/operations/dml/insert-overwrite/">INSERT OVERWRITE</a>
+        
+    <a href="../spark/operations/dml/update/">UPDATE SET</a>
+        
+    <a href="../spark/operations/dml/delete/">DELETE FROM</a>
+        
+    <a href="../spark/operations/dml/add-columns/">ADD COLUMNS FROM</a>
+        
+    <a href="../spark/operations/dml/update-columns/">UPDATE COLUMNS FROM</a>
+      </div>
+    </details>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Vendors</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/vendors/databricks/">Databricks</a>
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
+    <div class="ld-sidenav__label">PyLance</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Core Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../read_and_write/">Read and Write</a>
+        
     <a href="../data_types/">Data Types</a>
-    <a href="../data_evolution/">Data Evolution</a>
+        
+    <a href="../row_ids/">Stable Row IDs and Lineage</a>
+        
     <a href="../blob/">Blob API</a>
+        
     <a href="../json/">JSON Support</a>
+        
+    <a href="../data_evolution/">Data Evolution</a>
+        
     <a href="../tags_and_branches/">Tags and Branches</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub" open="open">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Indexing and Search</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../indexing/">Overview</a>
+        
+    <a href="../scalar_indexing/">Scalar Indexes</a>
+        
+    <a href="../full_text_search/">Full-Text Search</a>
+        
+    <a href="../vector_search/">Vector Search</a>
+        
+    <a class="active" href="./">Tokenizers</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Production and Maintenance</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../object_store/">Object Store Configuration</a>
-    <a href="../observability/">Observability</a>
-    <a href="../distributed_write/">Distributed Write</a>
-    <a href="../distributed_indexing/">Distributed Indexing</a>
-    <a href="../migration/">Migration Guide</a>
+        
     <a href="../performance/">Performance Guide</a>
-    <a class="active" href="./">Tokenizer</a>
+        
+    <a href="../observability/">Observability</a>
+        
+    <a href="../update_join/">Update Join Strategies</a>
+        
+    <a href="../compaction/">Compaction Algorithm</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Advanced and Distributed</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../distributed_write/">Distributed Write</a>
+        
+    <a href="../distributed_indexing/">Distributed Indexing</a>
+        
     <a href="../arrays/">Extension Arrays</a>
+        
+    <a href="../migration/">Migration Guide</a>
+      </div>
+    </details>
   </div>
     </aside>
 
@@ -93,7 +292,9 @@
       <div class="ld-crumbs">
         <span>Docs</span>
         <span>/</span><span>User Guide</span>
-        <span>/</span><b>Tokenizer</b>
+        <span>/</span><span>PyLance</span>
+        <span>/</span><span>Indexing and Search</span>
+        <span>/</span><b>Tokenizers</b>
       </div>
 
       <article class="ld-article">
@@ -130,7 +331,19 @@ code analyzer:</p>
 <p>Options set to <code>None</code> use the selected analyzer profile's default. For example,
 the code analyzer disables stemming and stop-word removal unless explicitly
 overridden. The exception is <code>max_token_length</code>: omitting it keeps the default
-length limit of 40, while <code>max_token_length=None</code> disables the limit.</p>
+length limit of 40 UTF-8 bytes, while <code>max_token_length=None</code> disables the limit.</p>
+<p>The <code>simple</code>, <code>code</code>, and <code>icu/split</code> tokenizers keep combining marks attached to the
+preceding word. For example, each treats <code>नमस्ते</code> as one word. With ASCII folding enabled,
+both <code>"naïve"</code> and <code>"nai\u0308ve"</code> (an <code>i</code> followed by a combining diaeresis) produce
+the search term <code>naive</code>. The length limit applies to the original UTF-8 spelling.</p>
+<h3 id="token-length-limit">Token length limit<a class="headerlink" href="#token-length-limit" title="Permanent link">&para;</a></h3>
+<p><code>max_token_length</code> is an exclusive limit in UTF-8 bytes, not characters. Tokens
+whose encoded length is at least the limit are removed. With the default of 40,
+<code>"x" * 39</code> is retained, but <code>"x" * 40</code> is removed. Multibyte characters reach the
+limit sooner: <code>"é" * 20</code> contains 20 characters but 40 UTF-8 bytes, so it is also
+removed. To retain a 40-byte token, set <code>max_token_length</code> to at least 41 or use
+<code>None</code> to disable the limit. This boundary applies to both the text and code
+analyzers.</p>
 <h2 id="icu-tokenizer">ICU Tokenizer<a class="headerlink" href="#icu-tokenizer" title="Permanent link">&para;</a></h2>
 <p>ICU uses Unicode word boundary rules and bundled dictionary data for complex scripts. It is useful for mixed-language text and does not require downloading a language model.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">ds</span><span class="o">.</span><span class="n">create_scalar_index</span><span class="p">(</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"INVERTED"</span><span class="p">,</span> <span class="n">base_tokenizer</span><span class="o">=</span><span class="s2">"icu"</span><span class="p">)</span>
@@ -138,20 +351,106 @@ length limit of 40, while <code>max_token_length=None</code> disables the limit.
 <p>Use <code>icu/split</code> when mixed-language text also contains punctuation-delimited identifiers that should be searchable by part.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">ds</span><span class="o">.</span><span class="n">create_scalar_index</span><span class="p">(</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"INVERTED"</span><span class="p">,</span> <span class="n">base_tokenizer</span><span class="o">=</span><span class="s2">"icu/split"</span><span class="p">)</span>
 </span></code></pre></div>
+<h2 id="code-analyzer">Code Analyzer<a class="headerlink" href="#code-analyzer" title="Permanent link">&para;</a></h2>
+<p>The code analyzer tokenizes code-like text so identifiers and operators can be
+searched. Enable it with <code>analyzer="code"</code>; <code>base_tokenizer="code"</code> is
+equivalent and infers the same profile:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">ds</span><span class="o">.</span><span class="n">create_scalar_index</span><span class="p">(</span><span class="s2">"source"</span><span class="p">,</span> <span class="s2">"INVERTED"</span><span class="p">,</span> <span class="n">analyzer</span><span class="o">=</span><span class="s2">"code"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Indexes built with the code analyzer require FTS format v3. Older writers can
+remove them, so <a href="../migration/#upgrade-writers-before-using-newer-indices">upgrade every writer</a>
+first.</p>
+<p>Identifiers start with a Unicode letter, number or <code>_</code> and may also contain
+combining marks. Other characters delimit identifiers. Punctuation such as
+<code>@</code>, <code>#</code>, <code>$</code>, and the single period in <code>object.field</code> is dropped.</p>
+<p>The code profile changes the defaults and adds four flags:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>split_identifiers</code></td>
+<td><code>False</code></td>
+<td>Split identifiers at underscores, case transitions, and boundaries between cased and uncased letters (for example <code>日本語Variable</code> into <code>日本語</code> and <code>Variable</code>).</td>
+</tr>
+<tr>
+<td><code>split_on_numerics</code></td>
+<td><code>True</code></td>
+<td>Split subwords at Unicode letter/number boundaries (for example <code>value42</code> into <code>value</code> and <code>42</code>, or <code>x²</code> into <code>x</code> and <code>²</code> before ASCII folding).</td>
+</tr>
+<tr>
+<td><code>preserve_original</code></td>
+<td><code>True</code></td>
+<td>Index the complete identifier in addition to its subwords.</td>
+</tr>
+<tr>
+<td><code>index_operators</code></td>
+<td><code>False</code></td>
+<td>Index operators such as <code>::</code>, <code>-&gt;</code>, and <code>!=</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>index_operators=True</code>, a leading <code>&lt;</code> or <code>&gt;</code> forms its own token.
+In <code>Vec&lt;Vec&lt;i32&gt;&gt;</code>, the closing brackets occupy consecutive positions, so a
+phrase query for <code>Vec&lt;i32&gt;</code> finds the inner type. The same rule applies to
+shifts and comparisons. Both <code>a&lt;-1</code> and <code>a &lt; -1</code> produce the tokens <code>a</code>,
+<code>&lt;</code>, <code>-</code>, and <code>1</code>, even in languages that use <code>&lt;-</code> for assignment. The
+tokenizer also recognizes <code>?.</code>, <code>..</code>, <code>..=</code>, and <code>...</code> as distinct operators.</p>
+<p>To search for an operator sequence, use a phrase query with <code>with_position=True</code>
+on the index. A phrase query for <code>&gt;&gt;</code> matches two consecutive <code>&gt;</code> tokens,
+including <code>&gt; &gt;</code>. A match query for <code>&gt;&gt;</code> can also find a single <code>&gt;</code>.</p>
+<p><code>split_on_numerics</code> and <code>preserve_original</code> only take effect when
+<code>split_identifiers=True</code>. The code profile also disables stemming and stop-word
+removal, and keeps the default <code>max_token_length</code> of 40.</p>
+<p>Because <code>split_identifiers</code> defaults to <code>False</code>, <code>getUserName</code> is not found by
+<code>user</code>; enable splitting to match subwords:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">tokens</span> <span class="o">=</span> <span class="n">lance</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="s2">"getUserName::value42"</span><span class="p">,</span> <span class="n">analyzer</span><span class="o">=</span><span class="s2">"code"</span><span class="p">)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="p">[(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="n">token</span><span class="o">.</span><span class="n">position</span><span class="p">)</span> <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">tokens</span><span class="p">]</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># [("getusername", 0), ("value42", 1)]</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">tokens</span> <span class="o">=</span> <span class="n">lance</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="s2">"getUserName::value42"</span><span class="p">,</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">analyzer</span><span class="o">=</span><span class="s2">"code"</span><span class="p">,</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">split_identifiers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">index_operators</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="p">)</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="p">[(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="n">token</span><span class="o">.</span><span class="n">position</span><span class="p">)</span> <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">tokens</span><span class="p">]</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="c1"># [("getusername", 0), ("get", 0), ("user", 1), ("name", 2),</span>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="c1">#  ("::", 3), ("value42", 4), ("value", 4), ("42", 5)]</span>
+</span></code></pre></div>
+<p>When identifiers are split, subwords are assigned consecutive positions starting
+at the identifier's position, and the preserved original identifier is stored at
+the first position with a length covering all subwords. With
+<code>with_position=True</code>, phrase queries can match subword sequences inside a single
+identifier, such as <code>'user name'</code> within <code>getUserName</code>.</p>
+<p>For BM25 scoring, tokens at the same position in split code identifiers count
+once toward document length, whether or not positions are stored. The preserved
+original remains searchable and contributes to term frequency. For example,
+<code>getUserName</code>, <code>get_user_name</code>, and <code>get user name</code> each have length 3. The
+average document length uses the sum of these discounted lengths divided by
+the document count.</p>
+<p>Rebuild existing code indices to apply this normalization to all documents.
+Appending data or optimizing an index retains the lengths stored in existing
+partitions.</p>
 <h2 id="language-models-of-jieba">Language Models of Jieba<a class="headerlink" href="#language-models-of-jieba" title="Permanent link">&para;</a></h2>
 <h3 id="downloading-the-model">Downloading the Model<a class="headerlink" href="#downloading-the-model" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-m<span class="w"> </span>lance.download<span class="w"> </span>jieba
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>-m<span class="w"> </span>lance.download<span class="w"> </span>jieba
 </span></code></pre></div>
 <p>The language model is stored by default in <code>${LANCE_LANGUAGE_MODEL_HOME}/jieba/default</code>.</p>
 <h3 id="using-the-model">Using the Model<a class="headerlink" href="#using-the-model" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">ds</span><span class="o">.</span><span class="n">create_scalar_index</span><span class="p">(</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"INVERTED"</span><span class="p">,</span> <span class="n">base_tokenizer</span><span class="o">=</span><span class="s2">"jieba/default"</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">ds</span><span class="o">.</span><span class="n">create_scalar_index</span><span class="p">(</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"INVERTED"</span><span class="p">,</span> <span class="n">base_tokenizer</span><span class="o">=</span><span class="s2">"jieba/default"</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="user-dictionaries">User Dictionaries<a class="headerlink" href="#user-dictionaries" title="Permanent link">&para;</a></h3>
 <p>Create a file named config.json in the root directory of the current model.</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="nt">"main"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dict.txt"</span><span class="p">,</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="nt">"users"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"path/to/user/dict.txt"</span><span class="p">]</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">{</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="nt">"main"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dict.txt"</span><span class="p">,</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="nt">"users"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"path/to/user/dict.txt"</span><span class="p">]</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">}</span>
 </span></code></pre></div>
 <ul>
 <li>The "main" field is optional. If not filled, the default is "dict.txt".</li>
@@ -159,33 +458,36 @@ length limit of 40, while <code>max_token_length=None</code> disables the limit.
 </ul>
 <h2 id="language-models-of-lindera">Language Models of Lindera<a class="headerlink" href="#language-models-of-lindera" title="Permanent link">&para;</a></h2>
 <h3 id="downloading-the-model_1">Downloading the Model<a class="headerlink" href="#downloading-the-model_1" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python<span class="w"> </span>-m<span class="w"> </span>lance.download<span class="w"> </span>lindera<span class="w"> </span>-l<span class="w"> </span><span class="o">[</span>ipadic<span class="p">|</span>ko-dic<span class="p">|</span>unidic<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>python<span class="w"> </span>-m<span class="w"> </span>lance.download<span class="w"> </span>lindera<span class="w"> </span>-l<span class="w"> </span><span class="o">[</span>ipadic<span class="p">|</span>ko-dic<span class="p">|</span>unidic<span class="o">]</span>
 </span></code></pre></div>
-<p>Note that the language models of Lindera need to be compiled. Please install lindera-cli first. For detailed steps, please refer to <a href="https://github.com/lindera/lindera/tree/main/lindera-cli">https://github.com/lindera/lindera/tree/main/lindera-cli</a>.</p>
+<p>Note that the language models of Lindera need to be compiled. Please install lindera-cli first, at the version of the lindera crate that Lance uses, because other major versions write a dictionary format Lance cannot read:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>cargo<span class="w"> </span>install<span class="w"> </span>lindera-cli<span class="w"> </span>--version<span class="w"> </span><span class="m">3</span>.0.7<span class="w"> </span>--locked
+</span></code></pre></div>
+<p>The command also writes a <code>config.yml</code> next to the compiled dictionary, so <code>base_tokenizer="lindera/&lt;model&gt;"</code> works without further setup.</p>
 <p>The language model is stored by default in ${LANCE_LANGUAGE_MODEL_HOME}/lindera/[ipadic|ko-dic|unidic]</p>
 <h3 id="using-the-model_1">Using the Model<a class="headerlink" href="#using-the-model_1" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">ds</span><span class="o">.</span><span class="n">create_scalar_index</span><span class="p">(</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"INVERTED"</span><span class="p">,</span> <span class="n">base_tokenizer</span><span class="o">=</span><span class="s2">"lindera/ipadic"</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">ds</span><span class="o">.</span><span class="n">create_scalar_index</span><span class="p">(</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"INVERTED"</span><span class="p">,</span> <span class="n">base_tokenizer</span><span class="o">=</span><span class="s2">"lindera/ipadic"</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="user-dictionaries_1">User Dictionaries<a class="headerlink" href="#user-dictionaries_1" title="Permanent link">&para;</a></h3>
 <p>Create a file named config.yml in the root directory of your model, or specify a custom YAML file using the <code>LINDERA_CONFIG_PATH</code> environment variable.
 If both are provided, the config.yml in the root directory will be used.
 For more detailed configuration methods, see the lindera documentation at <a href="https://github.com/lindera/lindera/">https://github.com/lindera/lindera/</a>.</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">segmenter</span><span class="p">:</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="s">"normal"</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="nt">dictionary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/lindera/ipadic/main</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">segmenter</span><span class="p">:</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="s">"normal"</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="nt">dictionary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/lindera/ipadic/main</span>
 </span></code></pre></div>
 <h2 id="create-your-own-language-model">Create your own language model<a class="headerlink" href="#create-your-own-language-model" title="Permanent link">&para;</a></h2>
 <p>Put your language model into <code>LANCE_LANGUAGE_MODEL_HOME</code>.</p>
       </article>
 
       <div class="ld-pagenav">
-        <a href="../performance/">
+        <a href="../vector_search/">
           <div class="ld-pagenav__k">← Previous</div>
-          <div class="ld-pagenav__t">Performance Guide</div>
+          <div class="ld-pagenav__t">Vector Search</div>
         </a>
-        <a class="next" href="../arrays/">
+        <a class="next" href="../object_store/">
           <div class="ld-pagenav__k">Next →</div>
-          <div class="ld-pagenav__t">Extension Arrays</div>
+          <div class="ld-pagenav__t">Object Store Configuration</div>
         </a>
       </div>
     </div>
@@ -193,7 +495,9 @@ For more detailed configuration methods, see the lindera documentation at <a hre
     <aside class="ld-toc" aria-label="On this page">
       <div class="ld-toc__label">On this page</div>
       <a class="ld-toc__h2" href="#inspect-query-tokenization">Inspect Query Tokenization</a>
+      <a class="ld-toc__h3" href="#token-length-limit">Token length limit</a>
       <a class="ld-toc__h2" href="#icu-tokenizer">ICU Tokenizer</a>
+      <a class="ld-toc__h2" href="#code-analyzer">Code Analyzer</a>
       <a class="ld-toc__h2" href="#language-models-of-jieba">Language Models of Jieba</a>
       <a class="ld-toc__h3" href="#downloading-the-model">Downloading the Model</a>
       <a class="ld-toc__h3" href="#using-the-model">Using the Model</a>

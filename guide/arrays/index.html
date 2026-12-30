@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/guide/arrays/">
+
 <link rel="icon" href="../../logo/logo.png">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../..">Home</a>
       <a class="ld-toptab" href="../../quickstart/">Getting Started</a>
-      <a class="ld-toptab active" href="../read_and_write/">User Guide</a>
+      <a class="ld-toptab active" href="../spark/">User Guide</a>
       <a class="ld-toptab" href="../../format/">Specification</a>
       <a class="ld-toptab" href="../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../integrations/">Integrations</a>
@@ -70,22 +71,220 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+          <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">User Guide</div>
+      
+    <a href="https://docs.lancedb.com/" target="_blank" rel="noopener">LanceDB <span class="ext">↗</span></a>
+  </div>
+        <div class="ld-sidenav__group">
+    <div class="ld-sidenav__label">Apache Spark</div>
+      
+    <a href="../spark/">Welcome</a>
+      
+    <a href="../spark/install/">Install</a>
+      
+    <a href="../spark/config/">Config</a>
+      
+    <a href="../spark/performance/">Performance</a>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DDL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/ddl/create-namespace/">CREATE NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/drop-namespace/">DROP NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/show-namespaces/">SHOW NAMESPACES</a>
+        
+    <a href="../spark/operations/ddl/describe-namespace/">DESCRIBE NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/create-table/">CREATE TABLE</a>
+        
+    <a href="../spark/operations/ddl/show-tables/">SHOW TABLES</a>
+        
+    <a href="../spark/operations/ddl/describe-table/">DESCRIBE TABLE</a>
+        
+    <a href="../spark/operations/ddl/alter-table/">ALTER TABLE</a>
+        
+    <a href="../spark/operations/ddl/set-unenforced-primary-key/">SET UNENFORCED PRIMARY KEY</a>
+        
+    <a href="../spark/operations/ddl/show-tblproperties/">SHOW TBLPROPERTIES</a>
+        
+    <a href="../spark/operations/ddl/drop-table/">DROP TABLE</a>
+        
+    <a href="../spark/operations/ddl/create-index/">CREATE INDEX</a>
+        
+    <a href="../spark/operations/ddl/drop-index/">DROP INDEX</a>
+        
+    <a href="../spark/operations/ddl/refresh-index/">REFRESH INDEX</a>
+        
+    <a href="../spark/operations/ddl/show-indexes/">SHOW INDEXES</a>
+        
+    <a href="../spark/operations/ddl/optimize-index/">OPTIMIZE INDEX</a>
+        
+    <a href="../spark/operations/ddl/create-branch/">CREATE BRANCH</a>
+        
+    <a href="../spark/operations/ddl/drop-branch/">DROP BRANCH</a>
+        
+    <a href="../spark/operations/ddl/show-branches/">SHOW BRANCHES</a>
+        
+    <a href="../spark/operations/ddl/create-tag/">CREATE TAG</a>
+        
+    <a href="../spark/operations/ddl/drop-tag/">DROP TAG</a>
+        
+    <a href="../spark/operations/ddl/show-tags/">SHOW TAGS</a>
+        
+    <a href="../spark/operations/ddl/optimize/">OPTIMIZE</a>
+        
+    <a href="../spark/operations/ddl/vacuum/">VACUUM</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DQL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/dql/select/">SELECT</a>
+        
+    <a href="../spark/operations/dql/fts/">Full-Text Search</a>
+        
+    <a href="../spark/operations/dql/vector-search/">VECTOR_SEARCH</a>
+        
+    <a href="../spark/operations/dql/search/">SEARCH</a>
+        
+    <a href="../spark/operations/dql/hybrid-search/">HYBRID_SEARCH</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DML</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/dml/insert-into/">INSERT INTO</a>
+        
+    <a href="../spark/operations/dml/insert-overwrite/">INSERT OVERWRITE</a>
+        
+    <a href="../spark/operations/dml/update/">UPDATE SET</a>
+        
+    <a href="../spark/operations/dml/delete/">DELETE FROM</a>
+        
+    <a href="../spark/operations/dml/add-columns/">ADD COLUMNS FROM</a>
+        
+    <a href="../spark/operations/dml/update-columns/">UPDATE COLUMNS FROM</a>
+      </div>
+    </details>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Vendors</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/vendors/databricks/">Databricks</a>
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
+    <div class="ld-sidenav__label">PyLance</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Core Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../read_and_write/">Read and Write</a>
+        
     <a href="../data_types/">Data Types</a>
-    <a href="../data_evolution/">Data Evolution</a>
+        
+    <a href="../row_ids/">Stable Row IDs and Lineage</a>
+        
     <a href="../blob/">Blob API</a>
+        
     <a href="../json/">JSON Support</a>
+        
+    <a href="../data_evolution/">Data Evolution</a>
+        
     <a href="../tags_and_branches/">Tags and Branches</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Indexing and Search</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../indexing/">Overview</a>
+        
+    <a href="../scalar_indexing/">Scalar Indexes</a>
+        
+    <a href="../full_text_search/">Full-Text Search</a>
+        
+    <a href="../vector_search/">Vector Search</a>
+        
+    <a href="../tokenizer/">Tokenizers</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Production and Maintenance</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../object_store/">Object Store Configuration</a>
-    <a href="../observability/">Observability</a>
-    <a href="../distributed_write/">Distributed Write</a>
-    <a href="../distributed_indexing/">Distributed Indexing</a>
-    <a href="../migration/">Migration Guide</a>
+        
     <a href="../performance/">Performance Guide</a>
-    <a href="../tokenizer/">Tokenizer</a>
+        
+    <a href="../observability/">Observability</a>
+        
+    <a href="../update_join/">Update Join Strategies</a>
+        
+    <a href="../compaction/">Compaction Algorithm</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub" open="open">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Advanced and Distributed</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../distributed_write/">Distributed Write</a>
+        
+    <a href="../distributed_indexing/">Distributed Indexing</a>
+        
     <a class="active" href="./">Extension Arrays</a>
+        
+    <a href="../migration/">Migration Guide</a>
+      </div>
+    </details>
   </div>
     </aside>
 
@@ -93,6 +292,8 @@
       <div class="ld-crumbs">
         <span>Docs</span>
         <span>/</span><span>User Guide</span>
+        <span>/</span><span>PyLance</span>
+        <span>/</span><span>Advanced and Distributed</span>
         <span>/</span><b>Extension Arrays</b>
       </div>
 
@@ -106,10 +307,11 @@ is a 16-bit floating point number that is designed for machine learning use case
 Intuitively, it only has 2-3 digits of precision, but it has the same range as
 a 32-bit float: ~1e-38 to ~1e38. By comparison, a 16-bit float has a range of
 ~5.96e-8 to 65504.</p>
-<p>Lance provides an Arrow extension array (<code>lance.arrow.BFloat16Array</code>)
-and a Pandas extension array (<code>lance._arrow.PandasBFloat16Type</code>) for BFloat16.
-These are compatible with the <a href="https://github.com/jax-ml/ml_dtypes">ml_dtypes</a>
-bfloat16 NumPy extension array.</p>
+<p>Lance provides an Arrow extension array (<code>lance.arrow.BFloat16Array</code>) and a
+Pandas extension array (<code>lance.arrow.PandasBFloat16Array</code>) for BFloat16. These
+are compatible with the <a href="https://github.com/jax-ml/ml_dtypes">ml_dtypes</a>
+bfloat16 NumPy extension array. The Pandas extension array is only available
+when Pandas is installed.</p>
 <p>If you are using Pandas, you can use the <code>lance.bfloat16</code> dtype string to create
 the array:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">lance.arrow</span>
@@ -189,7 +391,7 @@ when you're reading them from disk or embedding them into HTML.</p>
 <code>lance.arrow.ImageURIArray</code>. This will read the referenced images into memory.
 It can also be created by calling <code>lance.arrow.ImageArray.from_array</code> and passing
 it an array of encoded images already read into <code>pyarrow.BinaryArray</code> or by
-calling <code>lance.arrow.ImageTensorArray.to_encoded</code>.</p>
+calling <code>lance.arrow.FixedShapeImageTensorArray.to_encoded</code>.</p>
 <p>A <code>lance.arrow.EncodedImageArray.to_tensor</code> method is provided to decode
 encoded images and return them as <code>lance.arrow.FixedShapeImageTensorArray</code>, from
 which they can be converted to numpy arrays.
@@ -209,7 +411,7 @@ decoder is available an exception will be raised.</p>
 </span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
 </span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
 </span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span>
-</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>        <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">as_py</span><span class="p">())))</span> <span class="k">for</span> <span class="n">img</span> <span class="ow">in</span> <span class="n">images</span><span class="o">.</span><span class="n">storage</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>        <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">as_py</span><span class="p">())))</span> <span class="k">for</span> <span class="n">img</span> <span class="ow">in</span> <span class="n">images</span><span class="p">]</span>
 </span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    <span class="p">)</span>
 </span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>
 </span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">encoded_images</span><span class="o">.</span><span class="n">to_tensor</span><span class="p">(</span><span class="n">pillow_decoder</span><span class="p">))</span>
@@ -232,10 +434,12 @@ images and return them as a <code>lance.arrow.FixedShapeImageTensorArray</code>.
 created by calling <code>lance.arrow.ImageArray.from_array</code> and passing in a
 <code>pyarrow.FixedShapeTensorArray</code>.</p>
 <p>It can be encoded into to <code>lance.arrow.EncodedImageArray</code> by calling
-<code>lance.arrow.FixedShapeImageTensorArray.to_encoded</code> and passing custom encoder
+<code>lance.arrow.FixedShapeImageTensorArray.to_encoded</code> and passing custom encoder.
 If encoder is not provided it will attempt to use
 <a href="https://pillow.readthedocs.io/en/stable/">Pillow</a>. The default encoder will encode
-to PNG. If neither Pillow nor a custom encoder is available it will raise an exception.</p>
+to PNG. If neither Pillow nor a custom encoder is available it will raise an exception.
+The default encoder only accepts uint8 images that are 2-D or have 2, 3 or 4
+channels and 2-D uint16 images; pass a custom encoder for other images.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lance.arrow</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageURIArray</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">uris</span> <span class="o">=</span> <span class="p">[</span><span class="n">image_uri</span><span class="p">]</span>
@@ -245,16 +449,50 @@ to PNG. If neither Pillow nor a custom encoder is available it will raise an exc
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># [...</span>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># b'\x89PNG\r\n\x1a...'</span>
 </span></code></pre></div>
+<h2 id="compressing-integer-tensors-lance-23">Compressing integer tensors (Lance 2.3)<a class="headerlink" href="#compressing-integer-tensors-lance-23" title="Permanent link">&para;</a></h2>
+<p>Integer tensors with similar neighboring values, such as images or sensor arrays,
+can benefit from lossless compression. With the unstable 2.3 writer, set the field
+metadata <code>lance-encoding:compression</code> to <code>lz4</code> or <code>zstd</code>. Lance automatically samples
+supported integer tensors and chooses raw storage, direct compression, or AxisDelta
+followed by compression. AxisDelta stores differences along a tensor axis; when
+sampling finds no worthwhile compression, Lance keeps raw storage.</p>
+<p>Compression can save space at the cost of additional write and decode work.
+Random reads still fetch individual tensors, but must decode each selected tensor
+in full. Smaller files do not guarantee faster reads. Leave general compression
+unset to avoid both compression and sampling.</p>
+<p>The default requires no AxisDelta configuration. To override it, set field metadata
+<code>lance-encoding:axis-delta</code> to:</p>
+<ul>
+<li><code>auto:&lt;axis&gt;</code> to sample a specific axis instead of choosing one automatically.</li>
+<li><code>on:&lt;axis&gt;</code> to force differential coding on that axis.</li>
+<li><code>off</code> to disable differential coding and sampling, <strong>keeping the configured codec</strong>.</li>
+</ul>
+<p>Axes are zero-based and exclude the dataset row dimension. For HWC images,
+<code>auto:1</code> tests horizontal differences within each channel. Floating-point vectors
+and stable 2.1/2.2 writers keep their existing behavior.</p>
+<h2 id="compressing-floating-point-arrays-with-pcodec-lance-23">Compressing floating-point arrays with Pcodec (Lance 2.3)<a class="headerlink" href="#compressing-floating-point-arrays-with-pcodec-lance-23" title="Permanent link">&para;</a></h2>
+<p>With the unstable Lance 2.3 writer, set <code>lance-encoding:compression=pcodec</code> in
+the field metadata to request <a href="../../format/file/encoding/#pcodec">Pcodec compression</a>
+for floating-point values or fixed-size lists of them.</p>
+<p><code>lance-encoding</code> enables its optional <code>pcodec</code> Cargo feature by default. A
+consumer that depends directly on <code>lance-encoding</code> can omit Pcodec by setting
+<code>default-features = false</code> and leaving <code>pcodec</code> disabled throughout the dependency
+graph. Cargo combines features across dependencies. <code>lance-file</code>, the Lance Rust
+SDK, and the Lance bindings enable the encoding crate's default features.</p>
+<p>With <code>pcodec</code> disabled, the encoding library returns <code>NotSupported</code> when asked
+to create a Pcodec decoder or when it selects Pcodec for an eligible page. Use a
+build with <code>lance-encoding/pcodec</code> enabled to read or write Pcodec data. For new
+writes, you can also choose another compression scheme.</p>
       </article>
 
       <div class="ld-pagenav">
-        <a href="../tokenizer/">
+        <a href="../distributed_indexing/">
           <div class="ld-pagenav__k">← Previous</div>
-          <div class="ld-pagenav__t">Tokenizer</div>
+          <div class="ld-pagenav__t">Distributed Indexing</div>
         </a>
-        <a class="next" href="../../format/">
+        <a class="next" href="../migration/">
           <div class="ld-pagenav__k">Next →</div>
-          <div class="ld-pagenav__t">Overview</div>
+          <div class="ld-pagenav__t">Migration Guide</div>
         </a>
       </div>
     </div>
@@ -265,6 +503,8 @@ to PNG. If neither Pillow nor a custom encoder is available it will raise an exc
       <a class="ld-toc__h2" href="#imageuri">ImageURI</a>
       <a class="ld-toc__h2" href="#encodedimage">EncodedImage</a>
       <a class="ld-toc__h2" href="#fixedshapeimagetensor">FixedShapeImageTensor</a>
+      <a class="ld-toc__h2" href="#compressing-integer-tensors-lance-23">Compressing integer tensors (Lance 2.3)</a>
+      <a class="ld-toc__h2" href="#compressing-floating-point-arrays-with-pcodec-lance-23">Compressing floating-point arrays with Pcodec (Lance 2.3)</a>
     </aside>
   </main>
 

@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/guide/performance/">
+
 <link rel="icon" href="../../logo/logo.png">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../..">Home</a>
       <a class="ld-toptab" href="../../quickstart/">Getting Started</a>
-      <a class="ld-toptab active" href="../read_and_write/">User Guide</a>
+      <a class="ld-toptab active" href="../spark/">User Guide</a>
       <a class="ld-toptab" href="../../format/">Specification</a>
       <a class="ld-toptab" href="../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../integrations/">Integrations</a>
@@ -70,22 +71,220 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+          <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">User Guide</div>
+      
+    <a href="https://docs.lancedb.com/" target="_blank" rel="noopener">LanceDB <span class="ext">↗</span></a>
+  </div>
+        <div class="ld-sidenav__group">
+    <div class="ld-sidenav__label">Apache Spark</div>
+      
+    <a href="../spark/">Welcome</a>
+      
+    <a href="../spark/install/">Install</a>
+      
+    <a href="../spark/config/">Config</a>
+      
+    <a href="../spark/performance/">Performance</a>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DDL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/ddl/create-namespace/">CREATE NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/drop-namespace/">DROP NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/show-namespaces/">SHOW NAMESPACES</a>
+        
+    <a href="../spark/operations/ddl/describe-namespace/">DESCRIBE NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/create-table/">CREATE TABLE</a>
+        
+    <a href="../spark/operations/ddl/show-tables/">SHOW TABLES</a>
+        
+    <a href="../spark/operations/ddl/describe-table/">DESCRIBE TABLE</a>
+        
+    <a href="../spark/operations/ddl/alter-table/">ALTER TABLE</a>
+        
+    <a href="../spark/operations/ddl/set-unenforced-primary-key/">SET UNENFORCED PRIMARY KEY</a>
+        
+    <a href="../spark/operations/ddl/show-tblproperties/">SHOW TBLPROPERTIES</a>
+        
+    <a href="../spark/operations/ddl/drop-table/">DROP TABLE</a>
+        
+    <a href="../spark/operations/ddl/create-index/">CREATE INDEX</a>
+        
+    <a href="../spark/operations/ddl/drop-index/">DROP INDEX</a>
+        
+    <a href="../spark/operations/ddl/refresh-index/">REFRESH INDEX</a>
+        
+    <a href="../spark/operations/ddl/show-indexes/">SHOW INDEXES</a>
+        
+    <a href="../spark/operations/ddl/optimize-index/">OPTIMIZE INDEX</a>
+        
+    <a href="../spark/operations/ddl/create-branch/">CREATE BRANCH</a>
+        
+    <a href="../spark/operations/ddl/drop-branch/">DROP BRANCH</a>
+        
+    <a href="../spark/operations/ddl/show-branches/">SHOW BRANCHES</a>
+        
+    <a href="../spark/operations/ddl/create-tag/">CREATE TAG</a>
+        
+    <a href="../spark/operations/ddl/drop-tag/">DROP TAG</a>
+        
+    <a href="../spark/operations/ddl/show-tags/">SHOW TAGS</a>
+        
+    <a href="../spark/operations/ddl/optimize/">OPTIMIZE</a>
+        
+    <a href="../spark/operations/ddl/vacuum/">VACUUM</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DQL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/dql/select/">SELECT</a>
+        
+    <a href="../spark/operations/dql/fts/">Full-Text Search</a>
+        
+    <a href="../spark/operations/dql/vector-search/">VECTOR_SEARCH</a>
+        
+    <a href="../spark/operations/dql/search/">SEARCH</a>
+        
+    <a href="../spark/operations/dql/hybrid-search/">HYBRID_SEARCH</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DML</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/dml/insert-into/">INSERT INTO</a>
+        
+    <a href="../spark/operations/dml/insert-overwrite/">INSERT OVERWRITE</a>
+        
+    <a href="../spark/operations/dml/update/">UPDATE SET</a>
+        
+    <a href="../spark/operations/dml/delete/">DELETE FROM</a>
+        
+    <a href="../spark/operations/dml/add-columns/">ADD COLUMNS FROM</a>
+        
+    <a href="../spark/operations/dml/update-columns/">UPDATE COLUMNS FROM</a>
+      </div>
+    </details>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Vendors</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/vendors/databricks/">Databricks</a>
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
+    <div class="ld-sidenav__label">PyLance</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Core Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../read_and_write/">Read and Write</a>
+        
     <a href="../data_types/">Data Types</a>
-    <a href="../data_evolution/">Data Evolution</a>
+        
+    <a href="../row_ids/">Stable Row IDs and Lineage</a>
+        
     <a href="../blob/">Blob API</a>
+        
     <a href="../json/">JSON Support</a>
+        
+    <a href="../data_evolution/">Data Evolution</a>
+        
     <a href="../tags_and_branches/">Tags and Branches</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Indexing and Search</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../indexing/">Overview</a>
+        
+    <a href="../scalar_indexing/">Scalar Indexes</a>
+        
+    <a href="../full_text_search/">Full-Text Search</a>
+        
+    <a href="../vector_search/">Vector Search</a>
+        
+    <a href="../tokenizer/">Tokenizers</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub" open="open">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Production and Maintenance</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../object_store/">Object Store Configuration</a>
-    <a href="../observability/">Observability</a>
-    <a href="../distributed_write/">Distributed Write</a>
-    <a href="../distributed_indexing/">Distributed Indexing</a>
-    <a href="../migration/">Migration Guide</a>
+        
     <a class="active" href="./">Performance Guide</a>
-    <a href="../tokenizer/">Tokenizer</a>
+        
+    <a href="../observability/">Observability</a>
+        
+    <a href="../update_join/">Update Join Strategies</a>
+        
+    <a href="../compaction/">Compaction Algorithm</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Advanced and Distributed</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../distributed_write/">Distributed Write</a>
+        
+    <a href="../distributed_indexing/">Distributed Indexing</a>
+        
     <a href="../arrays/">Extension Arrays</a>
+        
+    <a href="../migration/">Migration Guide</a>
+      </div>
+    </details>
   </div>
     </aside>
 
@@ -93,6 +292,8 @@
       <div class="ld-crumbs">
         <span>Docs</span>
         <span>/</span><span>User Guide</span>
+        <span>/</span><span>PyLance</span>
+        <span>/</span><span>Production and Maintenance</span>
         <span>/</span><b>Performance Guide</b>
       </div>
 
@@ -227,6 +428,9 @@ reduces or retries request rates.</p>
 those related to indices. These events are NOT emitted when the index is loaded from
 the in-memory cache. Correct cache utilization is important for performance and these
 events are intended to help you debug cache usage.</p>
+<p>BTree indices emit a <code>load_scalar_part</code> event for every page they load, so those events are at
+the <code>debug</code> level. To see them in <code>pylance</code>, set <code>LANCE_TRACING=debug</code> and
+<code>LANCE_LOG="warn,lance::events::io_events=debug"</code>.</p>
 <table>
 <thead>
 <tr>
@@ -290,6 +494,74 @@ debugging query performance.</p>
 <td><code>index_comparisons</code></td>
 <td>The number of comparisons performed inside the various indices</td>
 </tr>
+<tr>
+<td><code>lance::execution</code></td>
+<td><code>peak_reserved_bytes</code></td>
+<td>The most bytes the plan's operators held reserved at once in DataFusion's memory pool: sort, aggregation and join buffers, batches queued for repartitioning, and the merge headroom of a sort that may spill. Lance's own read buffers are not included</td>
+</tr>
+</tbody>
+</table>
+<h3 id="memory-events">Memory Events<a class="headerlink" href="#memory-events" title="Permanent link">&para;</a></h3>
+<p>Memory events are emitted while memory observation is on, which works on Linux only; <a href="../observability/#memory-metrics">Observability</a> describes how <code>LANCE_MEMORY_OBSERVE</code> or a call switches it on, and the index builds, maintenance operations and writes it observes. Every stage of an observed operation emits an event when it starts and another when it completes, and so does the whole operation; an operation that commits, such as <code>create_index</code> or compaction, completes only after its commit. All events of one operation carry its <code>operation_id</code>, unique within the process, and the <code>pid</code> of the process, which together tell apart operations that run at the same time. Ids start from a random value in every process, so a process that restarts with the same pid, as in a container, does not repeat them. A start without a completion marks work that failed, was cancelled, or was still running when the process died, for example because it exceeded its memory limit. For most scalar indices the <code>load_data</code> stage completes before the index is sorted or trained, so a build that dies in that work leaves only the start of the build itself open. A MemWAL flush is one operation per attempt, so a retried flush starts again with a new <code>operation_id</code>, while a <code>merge_insert</code>, update or delete is one operation over all its attempts, so its retry reports the <code>execute</code> and <code>commit</code> stages again under the same <code>operation_id</code>. A field without a value, such as the cgroup fields of a process outside a memory cgroup, is left out. In <code>pylance</code>, <code>LANCE_MEMORY_OBSERVE=1 LANCE_LOG="warn,lance::events::memory=info"</code> logs these events and no other Lance events. Peaks are lower bounds and cover the whole process, like the memory metrics.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lance::memory</code></td>
+<td><code>event</code></td>
+<td>The event type (operation_start, operation_complete, stage_start, stage_complete)</td>
+</tr>
+<tr>
+<td><code>lance::memory</code></td>
+<td><code>pid</code></td>
+<td>The id of the process that emitted the event</td>
+</tr>
+<tr>
+<td><code>lance::memory</code></td>
+<td><code>operation_id</code></td>
+<td>An id unique within the process, shared by every event of one operation</td>
+</tr>
+<tr>
+<td><code>lance::memory</code></td>
+<td><code>operation</code></td>
+<td>The observed operation (create_index, compaction, optimize_indices, mem_wal_flush, write, merge_insert, update, delete)</td>
+</tr>
+<tr>
+<td><code>lance::memory</code></td>
+<td><code>index_type</code></td>
+<td>The lowercase type of the index being built (btree, inverted, ivf_pq, ...), on index builds only</td>
+</tr>
+<tr>
+<td><code>lance::memory</code></td>
+<td><code>stage</code></td>
+<td>The stage of the operation, on stage events</td>
+</tr>
+<tr>
+<td><code>lance::memory</code></td>
+<td><code>peak_bytes</code></td>
+<td>The peak resident set size of the process while the stage or operation ran, on completion events</td>
+</tr>
+<tr>
+<td><code>lance::memory</code></td>
+<td><code>rss_bytes</code></td>
+<td>The resident set size of the process when the event was emitted</td>
+</tr>
+<tr>
+<td><code>lance::memory</code></td>
+<td><code>cgroup_bytes</code></td>
+<td>The memory charged to the cgroup that sets the tightest limit on the process, or to its own cgroup</td>
+</tr>
+<tr>
+<td><code>lance::memory</code></td>
+<td><code>cgroup_limit_bytes</code></td>
+<td>The tightest memory limit over the process's cgroup and its ancestors, when one is set</td>
+</tr>
 </tbody>
 </table>
 <h2 id="threading-model">Threading Model<a class="headerlink" href="#threading-model" title="Permanent link">&para;</a></h2>
@@ -297,19 +569,22 @@ debugging query performance.</p>
 explicitly stated otherwise. Users may create multiple tables and share tables between threads.
 Operations may run in parallel on the same table, but some operations may lead to conflicts. For
 details see <a href="../../format/table/transaction/#conflict-resolution">conflict resolution</a>.</p>
-<p>Most Lance operations will use multiple threads to perform work in parallel. There are two thread
-pools in lance: the IO thread pool and the compute thread pool. The IO thread pool is used for
-reading and writing data from disk. The compute thread pool is used for performing computations
-on data. The number of threads in each pool can be configured by the user.</p>
-<p>The IO thread pool is used for reading and writing data from disk. The number of threads in the IO
-thread pool is determined by the object store that the operation is working with. Local object stores
-will use 8 threads by default. Cloud object stores will use 64 threads by default. This is a fairly
-conservative default and you may need 128 or 256 threads to saturate network bandwidth on some cloud
-providers. The <code>LANCE_IO_THREADS</code> environment variable can be used to override the number of IO
-threads. If you increase this variable you may also want to increase the <code>io_buffer_size</code>.</p>
+<p>Tune storage request concurrency separately from the compute thread pool. An object store's default
+I/O parallelism is 8 for local storage and 64 for cloud storage. To change it, set
+<code>LANCE_IO_THREADS</code> to a positive integer before opening the dataset. Each store reads the
+environment at construction; an explicit Rust <code>StorageParams::io_parallelism</code> takes precedence.
+This setting controls how many I/O requests operations can issue in parallel, not how many OS
+threads Lance creates. When increasing concurrency, you may also need to increase <code>io_buffer_size</code>.</p>
 <p>The compute thread pool is used for performing computations on data. The number of threads in the
-compute thread pool is determined by the number of cores on the machine. The number of threads in
-the compute thread pool can be overridden by setting the <code>LANCE_CPU_THREADS</code> environment variable.
+compute thread pool is determined by the number of cores on the machine: it is the number of logical
+CPUs minus a reservation for I/O and control tasks, with a minimum of 1. The reservation defaults to
+a quarter of the logical CPUs, rounded down and capped at 2, so a 4-CPU machine gets 3 compute threads
+and a machine with 8 or more CPUs gets <code>num_cpus - 2</code>. The reservation can be set with the
+<code>LANCE_IO_CORE_RESERVATION</code> environment variable (<code>0</code> reserves nothing). Machines with 3 or fewer
+CPUs reserve nothing by default; small deployments that want dedicated I/O headroom can set
+<code>LANCE_IO_CORE_RESERVATION=1</code>, which holds one core back from the compute pool (a 3-CPU machine then
+gets 2 compute threads). The number of threads in the compute thread pool can be overridden by
+setting the <code>LANCE_CPU_THREADS</code> environment variable.
 This is commonly done when running multiple Lance processes on the same machine (e.g when working with
 tools like Ray). Keep in mind that decoding data is a compute intensive operation, even if a workload
 seems I/O bound (like scanning a table) it may still need quite a few compute threads to achieve peak
@@ -395,25 +670,137 @@ and specify it when you open tables.</p>
 <p>Lance uses an index cache to speed up queries. This caches vector and scalar indices in memory. The
 max size of this cache can be configured when creating a <code>LanceDataset</code> using the <code>index_cache_size_bytes</code>
 parameter. This cache is an LRU cached that is sized by bytes. The default size is 6 GiB.
-You can view the size of this cache by inspecting the result of <code>dataset.session().size_bytes()</code>.</p>
+Use <code>dataset.session().cache_diagnostics()</code> to inspect the index and metadata caches separately.
+<code>dataset.session().size_bytes()</code> remains available for the session's deep-size estimate.</p>
 <p>The index cache is not shared between tables. For best performance you should create a single table and
 share it across your application.</p>
+<p>A session's cache capacities can be changed after construction with
+<code>session.set_index_cache_capacity(...)</code> and <code>session.set_metadata_cache_capacity(...)</code>. Shrinking a
+capacity evicts entries as needed, so an application that manages several sessions can bound their
+combined memory usage without dropping or recreating them.</p>
 <p><strong>Note</strong>: <code>index_cache_size</code> (specified in entries) was deprecated since version 0.30.0. Use
 <code>index_cache_size_bytes</code> (specified in bytes) for new code.</p>
+<h3 id="diagnosing-cache-behavior">Diagnosing Cache Behavior<a class="headerlink" href="#diagnosing-cache-behavior" title="Permanent link">&para;</a></h3>
+<p>Session cache diagnostics are available without configuring OpenTelemetry. Python returns a nested
+dictionary for both cache tiers:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">diagnostics</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">session</span><span class="p">()</span><span class="o">.</span><span class="n">cache_diagnostics</span><span class="p">()</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">index</span> <span class="o">=</span> <span class="n">diagnostics</span><span class="p">[</span><span class="s2">"index"</span><span class="p">]</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">metadata</span> <span class="o">=</span> <span class="n">diagnostics</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">]</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">index</span><span class="p">[</span><span class="s2">"activity"</span><span class="p">][</span><span class="s2">"hits"</span><span class="p">],</span> <span class="n">index</span><span class="p">[</span><span class="s2">"activity"</span><span class="p">][</span><span class="s2">"misses"</span><span class="p">])</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">index</span><span class="p">[</span><span class="s2">"backend"</span><span class="p">][</span><span class="s2">"size_bytes"</span><span class="p">],</span> <span class="n">index</span><span class="p">[</span><span class="s2">"backend"</span><span class="p">][</span><span class="s2">"capacity_bytes"</span><span class="p">])</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"utilization"</span><span class="p">])</span>
+</span></code></pre></div>
+<p>Java provides the same complete snapshot through <code>Session.getCacheDiagnostics()</code>, and Rust through
+<code>Session::cache_diagnostics()</code>. Request a refreshed snapshot only when current Moka occupancy matters:
+<code>cache_diagnostics(refresh=True)</code> in Python, <code>getCacheDiagnostics(true)</code> in Java, or
+<code>cache_diagnostics_with_mode(CacheSnapshotMode::Refreshed)</code> in Rust. Refresh asks the backend to run
+maintenance and still samples fields independently while concurrent work continues.</p>
+<p>Request per-type detail only when you need to identify which cache contents cause the activity or
+occupancy. This scans resident records in the built-in backends, so its cost grows with the number of
+entries:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">detailed</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">session</span><span class="p">()</span><span class="o">.</span><span class="n">cache_diagnostics</span><span class="p">(</span><span class="n">by_type</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">for</span> <span class="n">type_name</span><span class="p">,</span> <span class="n">activity</span> <span class="ow">in</span> <span class="n">detailed</span><span class="p">[</span><span class="s2">"index"</span><span class="p">][</span><span class="s2">"by_type"</span><span class="p">][</span><span class="s2">"activity"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">type_name</span><span class="p">,</span> <span class="n">activity</span><span class="p">[</span><span class="s2">"hits"</span><span class="p">],</span> <span class="n">activity</span><span class="p">[</span><span class="s2">"misses"</span><span class="p">])</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">occupancy</span> <span class="o">=</span> <span class="n">detailed</span><span class="p">[</span><span class="s2">"index"</span><span class="p">][</span><span class="s2">"by_type"</span><span class="p">][</span><span class="s2">"occupancy"</span><span class="p">]</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">if</span> <span class="n">occupancy</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="k">for</span> <span class="n">type_name</span><span class="p">,</span> <span class="n">resident</span> <span class="ow">in</span> <span class="n">occupancy</span><span class="p">[</span><span class="s2">"types"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">type_name</span><span class="p">,</span> <span class="n">resident</span><span class="p">[</span><span class="s2">"num_entries"</span><span class="p">],</span> <span class="n">resident</span><span class="p">[</span><span class="s2">"size_bytes"</span><span class="p">])</span>
+</span></code></pre></div>
+<p>Java passes <code>CacheDiagnosticsOptions.builder().byType(true).build()</code> to
+<code>getCacheDiagnostics</code>, and Rust uses
+<code>cache_diagnostics_by_type(CacheSnapshotMode::Approximate)</code>. Adding refresh requests backend
+maintenance before the scan. Ordinary diagnostics do not scan entries and omit <code>by_type</code>.</p>
+<p>Activity is grouped by stable cache-key identity, so two logical key types remain distinct even when
+they store the same Rust value type. Each logical cache retains at most 64 activity names and combines
+later names into <code>other</code>. OpenTelemetry also bounds exported type names process-wide and reports
+overflow through <code>lance_cache_type_overflow_total</code>. After operations finish, per-type activity rows sum
+to the aggregate activity. During concurrent work, the independently sampled fields may temporarily
+differ.</p>
+<p>Per-type occupancy uses the backend's recorded entry weight. Entries written directly through the old
+backend interface appear in the explicit untagged totals. A custom backend reports occupancy as
+unavailable unless it implements tagged enumeration. The scan remains approximate while entries are
+inserted, replaced, or removed.</p>
+<p>Compare snapshots around the same operation when diagnosing a workload:</p>
+<ul>
+<li>A cold run normally increases <code>misses</code>, <code>loads_started</code>, and <code>loads_succeeded</code>. A warm repeat should
+  increase <code>hits</code> while executed-load counters stay stable.</li>
+<li>For explicit prewarming, compare <code>activity.warm.attempts</code> with <code>activity.warm.hits</code> and
+  <code>activity.warm.loads_started</code>. The warm load counters include direct cache insertions as well as
+  loader executions; <code>load_bytes</code> uses cache-accounted value size. <code>loads_succeeded</code> means a value
+  was submitted, not that the backend admitted or retained it. Warm counters cover operations made
+  through prewarm-origin handles, including MemWAL and index prewarm paths.</li>
+<li>A high <code>load_success_duration_ns</code> delta identifies time spent in expensive loaders. Divide the delta
+  by the <code>loads_succeeded</code> delta for an average across that interval, or use the exported loader-duration
+  histogram for a distribution.</li>
+<li>Growth in <code>size_removals</code> and <code>size_removed_bytes</code> together with repeated loads indicates capacity or
+  admission pressure. Built-in policy callbacks can combine a resident victim with a candidate that was
+  never admitted, so <code>resident_evictions</code> and <code>admissions</code> remain absent when the backend cannot prove
+  those outcomes. Quick reports size removals by default. Standard Moka reports these fields as
+  unsupported unless size-removal collection is enabled with
+  <code>moka://?capacity=&lt;bytes&gt;&amp;size_removal_metrics=true</code> or
+  <code>MokaCacheBackend::builder(capacity).with_size_removal_metrics().build()</code>. The opt-in listener
+  adds work to cache removals and replacements.</li>
+<li>A zero-capacity cache reports <code>enabled=False</code> and no utilization. Depending on the backend path,
+  <code>disabled_write_rejections</code> or <code>disabled_bypasses</code> explains why loaded values were not retained.
+  Low utilization can also accompany an entry that is too large for policy admission.</li>
+<li>Compare the index and metadata snapshots before changing either budget. Index-heavy queries and
+  repeated dataset opens stress different tiers, and one healthy tier does not compensate for churn in
+  the other.</li>
+</ul>
+<p>Activity belongs to a logical wrapper and is shared by its clones and child namespaces. Backend fields
+belong to a physical pool. Equal non-null <code>pool_id</code> values identify the same process-local pool, so its
+occupancy should be counted once. The counters are lifetime values and do not reset when a cache is
+cleared. Snapshot fields are approximate and can change concurrently.</p>
+<p>A hit means the caller's loader was skipped. With concurrent requests, this includes callers that shared
+another request's successful load as well as callers that found an already-resident entry. Neither
+standard Moka nor Quick can always distinguish those cases, so <code>coalesced_loads</code> is absent for both
+built-in backends and neither emits <code>lance_cache_coalesced_loads_total</code>. Query execution statistics
+cover cache observations made by that query; session diagnostics also cover metadata access, backend
+writes, loaders, and activity from other operations sharing the session.</p>
+<p>Metrics exporters also publish <code>lance_cache_warm_attempts_total</code>, <code>lance_cache_warm_hits_total</code>,
+<code>lance_cache_warm_loads_total</code> (labelled by outcome), <code>lance_cache_warm_load_bytes_total</code>, and
+<code>lance_cache_warm_errors_total</code>. Each carries a bounded <code>type</code> label; sum over it for aggregate
+activity. The warm counters do not reset when a cache is cleared.</p>
+<p><code>size_bytes</code>, <code>capacity_bytes</code>, write bytes, and removal bytes are cache-policy weights. They include key
+accounting and can count a shared allocation for each entry that references it. They are different from
+the deep-size estimate returned by <code>Session.size_bytes()</code> and from process RSS. Cache fullness by itself
+is therefore weak evidence: a full cache serving warm hits can be healthy, while a partly empty cache can
+repeatedly reject an oversized entry. Use hit/miss deltas, loader time, and removal churn with occupancy.</p>
 <h3 id="scanning-data">Scanning Data<a class="headerlink" href="#scanning-data" title="Permanent link">&para;</a></h3>
 <p>Searches (e.g. vector search, full text search) do not use a lot of memory to hold data because they don't
 typically return a lot of data. However, scanning data can use a lot of memory. Scanning is a streaming
 operation but we need enough memory to hold the data that we are scanning. The amount of memory needed is
 largely determined by the <code>io_buffer_size</code> and the <code>batch_size</code> variables.</p>
-<p>Each I/O thread should have enough memory to buffer an entire page of data. Pages today are typically between
-8 and 32 MB. This means, as a rule of thumb, you should generally have about 32MB of memory per I/O thread.
-The default <code>io_buffer_size</code> is 2GB which is enough to buffer 64 pages of data. If you increase the number
-of I/O threads you should also increase the <code>io_buffer_size</code>.</p>
+<p>A scheduler sizes its default read-ahead budget independently of the I/O thread count. On Linux, the default
+is 1/32 of the process's finite cgroup memory limit, between 32 MiB and 2 GiB. When the limit is unavailable,
+the default is 256 MiB. New schedulers reuse the last limit observation for up to one second. An existing
+scheduler keeps the budget it received at construction. Concurrent schedulers each receive a budget. Use <code>io_buffer_size</code> or
+<code>LANCE_DEFAULT_IO_BUFFER_SIZE</code> to set a scan's read-ahead budget explicitly.</p>
 <p>Scans will also decode data (and run any filtering or compute) in parallel on CPU threads. The amount of data
 decoded at any one time is determined by the <code>batch_size</code> and the size of your rows. Each CPU thread will
 need enough memory to hold one batch. Once batches are delivered to your application, they are no longer tracked
 by Lance and so if memory is a concern then you should also be careful not to accumulate memory in your own
 application (e.g. by running <code>to_table</code> or otherwise collecting all batches in memory.)</p>
+<h4 id="large-allocations-and-transparent-huge-pages">Large allocations and transparent huge pages<a class="headerlink" href="#large-allocations-and-transparent-huge-pages" title="Permanent link">&para;</a></h4>
+<p>Decoding allocates a fresh output buffer for every batch, and large columns (long strings, JSON documents,
+vectors) fill gigabytes of such buffers per scan. With the default glibc allocator every 4 KiB page of those
+buffers is faulted in on first touch, and on a scan that produces several gigabytes of Arrow data the page
+faults can cost as much CPU as the decoding itself (one profile of an 11 GB string scan showed 5.4 million
+page faults and about half of the CPU time in the kernel memory manager).</p>
+<p>On Linux with transparent huge pages in <code>madvise</code> mode (the default on most distributions, see
+<code>/sys/kernel/mm/transparent_hugepage/enabled</code>) you can let glibc back large allocations with 2 MiB pages:</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nv">GLIBC_TUNABLES</span><span class="o">=</span>glibc.malloc.hugetlb<span class="o">=</span><span class="m">1</span><span class="w"> </span>python<span class="w"> </span>scan.py
+</span></code></pre></div>
+<p>On the same 11 GB scan this cut page faults by 9x and the scan time by 2-3.5x, both for 2.0 files and for
+compressed 2.2 files, and it made a full-table rewrite to 2.2 about 1.5x faster. Takes of a few rows are not
+affected.</p>
+<p>The setting is opt-in because its effect depends on the host. Huge pages are managed in 2 MiB units, so
+check the resident set against your memory limits. When free memory is fragmented and
+<code>/sys/kernel/mm/transparent_hugepage/defrag</code> is <code>madvise</code>, the kernel may compact memory synchronously on
+first touch: one 256 MiB allocation measured 0.09 s without the tunable and 1.2 s with it on a long-running
+host. Measure scan latency and memory on the deployment host before enabling it.</p>
 <p>The default <code>batch_size</code> is 8192 rows. When you are working with mostly scalar data you want to keep batches
 around 1MB and so the amount of memory needed by the compute threads is fairly small. However, when working with
 large data you may need to turn down the <code>batch_size</code> to keep memory usage under control. For example, when
@@ -427,23 +814,32 @@ more concurrent requests than scanning one fragment directly. The following cont
 the scan:</p>
 <ul>
 <li><code>fragment_readahead</code> limits how many fragments may have reads scheduled concurrently. Set it to <code>1</code> to match
-  the fragment-level I/O pattern, then increase it if the storage connection has spare bandwidth.</li>
-<li><code>LANCE_IO_THREADS</code> limits concurrent storage requests for the process. Cloud stores default to 64, which is
-  intended for high-bandwidth, in-region access and can be too aggressive across regions or over the public
-  internet.</li>
+  the fragment-level I/O pattern, then increase it if the storage connection has spare bandwidth.
+  By default, an indexed scan can read more fragments ahead when their projected columns fit within the
+  byte budget. The estimate uses physical row counts and includes columns needed to recheck the filter.
+  Scans with unknown row counts or variable-width fields use the budget-based fallback. An explicit
+  <code>fragment_readahead</code> takes precedence over <code>LANCE_DEFAULT_FRAGMENT_READAHEAD</code>; either overrides automatic
+  window selection.</li>
+<li><code>LANCE_IO_THREADS</code> sets the storage parallelism used by a scan. Separate scans do not share a
+  process-wide request budget through this setting. The cloud default of 64 can be too aggressive
+  across regions or over the public internet.</li>
 <li><code>io_buffer_size</code> limits buffered I/O bytes and applies backpressure when decoding falls behind.</li>
-<li><code>batch_readahead</code> limits concurrent batch decoding. It does not control the size of storage range requests.</li>
+<li><code>batch_readahead</code> limits concurrent batch decoding. It does not control the size of storage range requests.
+  An ordered scan also reads the columns it fetches after the filter this many batches at a time, and at least 4.
+  The default follows the number of CPU cores, so such reads hold more memory on larger machines, even if you
+  configure nothing. If they use too much, lower <code>batch_readahead</code> or <code>batch_size</code>, or set <code>read_memory_limit</code> on the
+  session. On a machine with few cores, raise <code>batch_readahead</code> if such reads from object storage are slow.</li>
 </ul>
 <p>For a bandwidth-constrained remote connection, start with conservative settings and tune upward:</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">LANCE_IO_THREADS</span><span class="o">=</span><span class="m">8</span><span class="w"> </span>python<span class="w"> </span>scan.py
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">LANCE_IO_THREADS</span><span class="o">=</span><span class="m">8</span><span class="w"> </span>python<span class="w"> </span>scan.py
 </span></code></pre></div>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">scanner</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">scanner</span><span class="p">(</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">fragment_readahead</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">batch_readahead</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">io_buffer_size</span><span class="o">=</span><span class="mi">64</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">scanner</span><span class="o">.</span><span class="n">to_batches</span><span class="p">():</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">process</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">scanner</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">scanner</span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">fragment_readahead</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">batch_readahead</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">io_buffer_size</span><span class="o">=</span><span class="mi">64</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">)</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">scanner</span><span class="o">.</span><span class="n">to_batches</span><span class="p">():</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">process</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Lance reads encoded pages from storage, so reducing <code>batch_size</code> changes the returned and decoded batch sizes
 but may not reduce the initial range request. The first batch can require loading one encoded page for each
@@ -457,14 +853,22 @@ Decrease) rate limiter. When the store returns throttle errors (HTTP 429/503), t
 multiplicatively. During sustained success, the rate increases additively. This applies to all operations
 (reads, writes, deletes, lists) and replaces the old <code>LANCE_PROCESS_IO_THREADS_LIMIT</code> process-wide cap.</p>
 <p>Local and in-memory stores are <strong>not</strong> throttled.</p>
-<p>The AIMD throttle can be tuned via storage options or environment variables. Storage options take precedence
-over environment variables:</p>
+<p>Tune each AIMD controller independently using <code>lance_aimd_&lt;category&gt;_&lt;setting&gt;</code> or its
+uppercase environment variable. The categories are <code>read</code> (GET and HEAD), <code>write</code>,
+<code>delete</code>, and <code>list</code>. Lance resolves each controller setting in this order.</p>
+<ol>
+<li>Category storage option, for example <code>lance_aimd_read_max_rate</code>.</li>
+<li>Category environment variable, for example <code>LANCE_AIMD_READ_MAX_RATE</code>.</li>
+<li>Generic storage option, for example <code>lance_aimd_max_rate</code>.</li>
+<li>Generic environment variable, for example <code>LANCE_AIMD_MAX_RATE</code>.</li>
+<li>Category default.</li>
+</ol>
 <table>
 <thead>
 <tr>
-<th>Setting</th>
-<th>Storage Option Key</th>
-<th>Env Var</th>
+<th>Controller setting</th>
+<th>Generic storage option</th>
+<th>Generic environment variable</th>
 <th>Default</th>
 </tr>
 </thead>
@@ -473,7 +877,7 @@ over environment variables:</p>
 <td>Initial rate</td>
 <td><code>lance_aimd_initial_rate</code></td>
 <td><code>LANCE_AIMD_INITIAL_RATE</code></td>
-<td>2000</td>
+<td>2000 (5000 for native S3 Express reads)</td>
 </tr>
 <tr>
 <td>Min rate</td>
@@ -485,7 +889,7 @@ over environment variables:</p>
 <td>Max rate</td>
 <td><code>lance_aimd_max_rate</code></td>
 <td><code>LANCE_AIMD_MAX_RATE</code></td>
-<td>5000</td>
+<td>10000 (20000 for native S3 and S3 Express reads)</td>
 </tr>
 <tr>
 <td>Decrease factor</td>
@@ -497,20 +901,100 @@ over environment variables:</p>
 <td>Additive increment</td>
 <td><code>lance_aimd_additive_increment</code></td>
 <td><code>LANCE_AIMD_ADDITIVE_INCREMENT</code></td>
-<td>300</td>
+<td>300 (600 for native S3 reads; 2000 for native S3 Express reads)</td>
 </tr>
+</tbody>
+</table>
+<p>Burst capacity and retry settings are shared across categories. Each takes its
+generic storage option first, then its uppercase environment variable, then its default.</p>
+<table>
+<thead>
+<tr>
+<th>Shared setting</th>
+<th>Storage option</th>
+<th>Environment variable</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Burst capacity</td>
 <td><code>lance_aimd_burst_capacity</code></td>
 <td><code>LANCE_AIMD_BURST_CAPACITY</code></td>
+<td>100 (250 for native S3 Express reads)</td>
+</tr>
+<tr>
+<td>Max retries</td>
+<td><code>lance_aimd_max_retries</code></td>
+<td><code>LANCE_AIMD_MAX_RETRIES</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Min backoff (ms)</td>
+<td><code>lance_aimd_min_backoff_ms</code></td>
+<td><code>LANCE_AIMD_MIN_BACKOFF_MS</code></td>
 <td>100</td>
+</tr>
+<tr>
+<td>Max backoff (ms)</td>
+<td><code>lance_aimd_max_backoff_ms</code></td>
+<td><code>LANCE_AIMD_MAX_BACKOFF_MS</code></td>
+<td>300</td>
+</tr>
+<tr>
+<td>Backoff multiplier</td>
+<td><code>lance_aimd_backoff_multiplier</code></td>
+<td><code>LANCE_AIMD_BACKOFF_MULTIPLIER</code></td>
+<td>1.0</td>
 </tr>
 </tbody>
 </table>
-<p>These initial settings are balanced and should work for most
-use cases. For example, S3 can typically get up to 5000
-req/s and with these settings we should get there in about
-10 seconds.</p>
+<p>The default multiplier of <code>1.0</code> samples each retry delay uniformly between the
+minimum and maximum. A multiplier greater than <code>1.0</code> grows the upper bound as
+<code>min(max_backoff_ms, min_backoff_ms * multiplier^attempt)</code>, where the first retry
+has attempt <code>0</code>. The delay is sampled between the minimum and that upper bound.
+For example, a minimum of 100 ms and multiplier of 2 give upper bounds of 100,
+200, 400 ms and so on, up to the configured maximum. A zero minimum keeps
+exponential backoff at zero. The multiplier must be finite and at least <code>1.0</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">dataset</span> <span class="o">=</span> <span class="n">lance</span><span class="o">.</span><span class="n">dataset</span><span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="s2">"az://my-container/my-dataset.lance"</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">storage_options</span><span class="o">=</span><span class="p">{</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        <span class="s2">"lance_aimd_min_backoff_ms"</span><span class="p">:</span> <span class="s2">"100"</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>        <span class="s2">"lance_aimd_max_backoff_ms"</span><span class="p">:</span> <span class="s2">"10000"</span><span class="p">,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        <span class="s2">"lance_aimd_backoff_multiplier"</span><span class="p">:</span> <span class="s2">"2.0"</span><span class="p">,</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="p">},</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Rates are in requests per second. The controller adds the increment after each
+one-second success window. Setting the max rate to <code>0</code> removes the client-side
+ceiling while leaving AIMD feedback active. Cloud stores with the same bucket
+and store parameters share each category's budget within a process.</p>
+<p>For GET and HEAD on general purpose buckets using the built-in S3 client and
+the default AWS endpoint, the read rate grows by 600 requests/s per successful
+window, up to 20,000 requests/s.</p>
+<p>For GET and HEAD on S3 Express One Zone directory buckets using the built-in S3
+client and the default AWS endpoint, the read burst capacity defaults to 250
+and the read rate starts at 5,000 requests/s, growing by 2,000 requests/s per
+successful one-second window up to 20,000 requests/s. Write, delete, and list
+operations keep the conservative defaults (burst capacity 100, initial rate
+2,000, increment 300, max rate 10,000). Setting <code>lance_aimd_burst_capacity</code> (or
+<code>LANCE_AIMD_BURST_CAPACITY</code>) overrides burst capacity for all four categories.
+To restore the previous S3 Express read settings, set
+<code>lance_aimd_burst_capacity=100</code>, <code>lance_aimd_read_initial_rate=2000</code>,
+<code>lance_aimd_read_additive_increment=300</code>, and <code>lance_aimd_read_max_rate=10000</code>.
+Custom endpoints, OpenDAL, GCS, and Azure use the general defaults of 100
+burst, 2,000 initial, 300 increment, and 10,000 requests/s max rate.</p>
+<p>AWS reports at least 11,000 GET/HEAD requests/s per partitioned prefix on
+general purpose buckets and up to 200,000 GET/HEAD requests/s per S3 Express
+One Zone directory bucket. Each process has its own controller for a given
+bucket and store configuration (and distinct store options create separate
+controllers), so multiple processes or store configurations sharing a bucket
+can exceed a single controller's ceiling. To use the previous general-purpose
+S3 read settings, set <code>lance_aimd_read_additive_increment=300</code> and
+<code>lance_aimd_read_max_rate=11000</code> in the storage options. Read AIMD observes
+outcomes after native SDK retries at one-second window boundaries, so SDK
+retries can issue additional HTTP attempts under the same READ permit.
+See <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-increases-read-request-rate/">the AWS S3 announcement</a>.</p>
 <h2 id="fragment-sizing">Fragment Sizing<a class="headerlink" href="#fragment-sizing" title="Permanent link">&para;</a></h2>
 <p>A Lance table is a collection of fragments tracked by a manifest. How you size those fragments
 trades off two classes of work:</p>
@@ -566,8 +1050,30 @@ not affect query performance once the index is cached.</p>
 <p>This decoupling means compaction and index building no longer conflict, which is especially
 valuable for tables that are continuously ingesting data while also maintaining indices.</p>
 <p>To enable the FRI, set <code>defer_index_remap=True</code> when compacting:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">dataset</span><span class="o">.</span><span class="n">optimize</span><span class="o">.</span><span class="n">compact_files</span><span class="p">(</span><span class="n">defer_index_remap</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">dataset</span><span class="o">.</span><span class="n">optimize</span><span class="o">.</span><span class="n">compact_files</span><span class="p">(</span><span class="n">defer_index_remap</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div>
+<h4 id="tables-with-stable-row-ids">Tables with stable row IDs<a class="headerlink" href="#tables-with-stable-row-ids" title="Permanent link">&para;</a></h4>
+<p>On a table with <a href="../row_ids/">stable row IDs</a>, every index must store row addresses <strong>and</strong> apply
+the FRI when loaded. The <a href="../indexing/#inspect-indexes-and-index-coverage"><code>results_are_row_addrs</code> flag</a> in each segment's statistics
+checks only the first requirement. If Lance cannot verify both, <code>compact_files</code> fails with
+<code>Cannot compact with defer_index_remap</code> and lists the blocking indices and reasons.</p>
+<ul>
+<li>Current BTree, Bitmap, LabelList, ListElement, NGram, RTree, ZoneMap, BloomFilter, FM,
+  MinHash LSH, JSON (over a compatible address-domain scalar target index), and inverted
+  (full-text) indices support deferred remapping when they store row addresses.</li>
+<li>Older segments may store stable row IDs or lack index details (including legacy JSON or
+  MinHash LSH segments, or JSON indices over an incompatible target). For a supported scalar
+  type, rebuild the index with its original options and <code>replace=True</code>. Lance also rejects
+  custom plugins without FRI support and index types or versions it cannot read.</li>
+<li>Vector indices on these tables store stable row IDs by default.</li>
+</ul>
+<p>If an index blocks deferred remapping, use <code>dataset.optimize.compact_files(defer_index_remap=False)</code>
+only when the FRI has no pending remaps from an earlier compaction.</p>
+<p>Deferred compaction on a table with stable row IDs also changes which readers can open it. The
+first such compaction sets a <a href="../../format/index/system/frag_reuse/#stable-row-ids">feature flag</a>,
+and Lance releases older than 17 cannot open that version or any later one. Rebuilding the indices
+and running <code>cleanup_frag_reuse_index()</code> does not lift this: the table keeps its FRI entry, so the
+flag stays set. Upgrade every reader and writer before the first deferred compaction.</p>
 <p>Rust callers can open the FRI for the dataset version they have loaded with
 <code>Dataset::frag_reuse_index()</code>, which returns <code>None</code> when that version has no FRI. The returned
 index exposes the raw remap: a physical row address is either unmapped, deleted by a recorded
@@ -629,17 +1135,26 @@ bitmaps were loaded from disk to satisfy a query.</p>
 <h4 id="ivf-training">IVF Training<a class="headerlink" href="#ivf-training" title="Permanent link">&para;</a></h4>
 <p>The IVF (Inverted File) phase clusters vectors into partitions using KMeans. To train the KMeans model, a sample of the
 dataset is loaded into memory. The size of this sample is determined by:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>training_data = num_partitions * sample_rate * dimension * sizeof(data_type)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>training_data = num_partitions * sample_rate * dimension * sizeof(data_type)
 </span></code></pre></div>
 <p>The default <code>sample_rate</code> is 256. For example, with 1024 partitions, 768-dimensional float32 vectors, and the default
 sample rate:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>1024 * 256 * 768 * 4 bytes = 768 MiB
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>1024 * 256 * 768 * 4 bytes = 768 MiB
 </span></code></pre></div>
 <p>In addition to the training data, each KMeans iteration allocates membership and distance vectors proportional to the
 number of training vectors (8 bytes per vector). The centroids themselves require <code>num_partitions * dimension *
 sizeof(data_type)</code> bytes. In practice, the training data dominates and these additional allocations are small in
 comparison.</p>
 <p>If the dataset has fewer rows than <code>num_partitions * sample_rate</code>, the entire dataset is used for training instead.</p>
+<p>The sample of a fixed-size-list vector column is drawn as independent random rows. On object storage this costs about
+one request per sampled row once the sample is sparse, which can dominate training time on large tables. Set
+<code>LANCE_IVF_TRAINING_SAMPLE_BLOCK_ROWS</code> to read the IVF sample as random contiguous runs of that many rows instead:</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LANCE_IVF_TRAINING_SAMPLE_BLOCK_ROWS</span><span class="o">=</span><span class="m">64</span>
+</span></code></pre></div>
+<p>Each run costs about one request, so the request count drops by roughly the run length. Rows inside a run are neighbors
+in the table, so when neighbors are similar (for example consecutive video frames) a longer run trains slightly worse
+centroids. The value must be a positive integer; unset or <code>1</code> keeps independent rows. Quantizer training samples are
+small and always use independent rows.</p>
 <h4 id="quantizer-training">Quantizer Training<a class="headerlink" href="#quantizer-training" title="Permanent link">&para;</a></h4>
 <p>After IVF training, a quantizer (e.g. PQ, SQ) is trained to compress vectors. This phase may sample some of the
 dataset, but the sample size is tied to properties of the quantizer and the vector dimension rather than the size of the
@@ -648,11 +1163,12 @@ dataset. As a result, quantizer training typically requires very little RAM comp
 <p>The final phase scans the entire vector column, transforms each vector (assigning it to an IVF partition and quantizing
 it), and writes the results into per-partition files on disk. This is a streaming operation — data is not accumulated in
 memory.</p>
-<p>The input scan uses a 2 GiB I/O readahead buffer by default (configurable via <code>LANCE_DEFAULT_IO_BUFFER_SIZE</code>) and reads
-batches of 8,192 rows. Incoming batches are transformed in parallel, with <code>num_cpus - 2</code> batches in flight at a time
-(configurable via <code>LANCE_CPU_THREADS</code>). Each batch is sorted by partition ID and the slices are written directly to the
+<p>The input scan uses the default I/O readahead budget (configurable via <code>LANCE_DEFAULT_IO_BUFFER_SIZE</code>) and reads
+batches of 8,192 rows. Incoming batches are transformed in parallel, with one batch in flight per compute thread (by
+default <code>num_cpus - min(2, num_cpus / 4)</code>; see <a href="#threading-model">Threading Model</a> for the <code>LANCE_IO_CORE_RESERVATION</code>
+and <code>LANCE_CPU_THREADS</code> overrides). Each batch is sorted by partition ID and the slices are written directly to the
 corresponding partition file. The in-flight memory during this phase is roughly:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>io_readahead_buffer + num_cpu_threads * batch_size * (raw_vector_size + transformed_vector_size)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>io_readahead_buffer + num_cpu_threads * batch_size * (raw_vector_size + transformed_vector_size)
 </span></code></pre></div>
 <p>Each partition has an open file writer with roughly 8 MiB of accumulation buffer. In practice there shouldn't be that
 much data accumulated in a single partition anyways. Instead, the max accumulation will be roughly the final size of
@@ -661,19 +1177,19 @@ vector will have 96 sub-vectors and so the max accumulation will be ~10GB. The a
 <h4 id="storage-requirements_2">Storage Requirements<a class="headerlink" href="#storage-requirements_2" title="Permanent link">&para;</a></h4>
 <p>The on-disk size of a vector index consists of the IVF centroids and the quantized vectors.</p>
 <p>The centroids require:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>num_partitions * dimension * sizeof(data_type)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>num_partitions * dimension * sizeof(data_type)
 </span></code></pre></div>
 <p>This is typically small. For example, 10K partitions with 768-dimensional float32 vectors is only 30 MiB.</p>
 <p>The quantized vectors make up the bulk of the index. Each row stores a quantized code plus an 8-byte row ID. The
 exact size depends on the quantizer:</p>
 <p><strong>PQ (Product Quantization):</strong> Each sub-vector is quantized to a single byte, so each row requires
 <code>num_sub_vectors + 8</code> bytes. For example, 100M rows with 96 sub-vectors:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>100M * (96 + 8) = ~9.7 GiB
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>100M * (96 + 8) = ~9.7 GiB
 </span></code></pre></div>
 <p><strong>SQ (Scalar Quantization):</strong> Each dimension is independently quantized to a single byte, so each row requires
 <code>dimension + 8</code> bytes. SQ preserves more information than PQ but requires more storage. For example, 100M rows with
 768-dimensional vectors:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>100M * (768 + 8) = ~72.3 GiB
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>100M * (768 + 8) = ~72.3 GiB
 </span></code></pre></div>
 <p><strong>RQ (RaBitQ):</strong> New indexes default to 5 bits per dimension. Every bit width stores a 1-bit sign
 code plus three 4-byte correction factors. Multi-bit indexes also store the remaining bits in
@@ -684,7 +1200,7 @@ ID, the approximate size per row is:</p>
 <li>Multi-bit: <code>dimension / 8 + round_up(dimension, 64) * (num_bits - 1) / 8 + 28</code> bytes</li>
 </ul>
 <p>For example, the default 5-bit index for 100M rows with 768 dimensions requires:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>100M * (768 / 8 + 768 * 4 / 8 + 28) = ~47.3 GiB
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>100M * (768 / 8 + 768 * 4 / 8 + 28) = ~47.3 GiB
 </span></code></pre></div>
 <p>The 5-bit default retains more information for the higher-fidelity distance estimates used by
 <code>Normal</code> and <code>Accurate</code> search modes, at the cost of more quantization work and index I/O during
@@ -734,13 +1250,13 @@ built without it; compare recall, not just build time.</p>
       </article>
 
       <div class="ld-pagenav">
-        <a href="../migration/">
+        <a href="../object_store/">
           <div class="ld-pagenav__k">← Previous</div>
-          <div class="ld-pagenav__t">Migration Guide</div>
+          <div class="ld-pagenav__t">Object Store Configuration</div>
         </a>
-        <a class="next" href="../tokenizer/">
+        <a class="next" href="../observability/">
           <div class="ld-pagenav__k">Next →</div>
-          <div class="ld-pagenav__t">Tokenizer</div>
+          <div class="ld-pagenav__t">Observability</div>
         </a>
       </div>
     </div>
@@ -754,10 +1270,12 @@ built without it; compare recall, not just build time.</p>
       <a class="ld-toc__h3" href="#object-store-throttle-events">Object Store Throttle Events</a>
       <a class="ld-toc__h3" href="#io-events">I/O Events</a>
       <a class="ld-toc__h3" href="#execution-events">Execution Events</a>
+      <a class="ld-toc__h3" href="#memory-events">Memory Events</a>
       <a class="ld-toc__h2" href="#threading-model">Threading Model</a>
       <a class="ld-toc__h2" href="#memory-requirements">Memory Requirements</a>
       <a class="ld-toc__h3" href="#metadata-cache">Metadata Cache</a>
       <a class="ld-toc__h3" href="#index-cache">Index Cache</a>
+      <a class="ld-toc__h3" href="#diagnosing-cache-behavior">Diagnosing Cache Behavior</a>
       <a class="ld-toc__h3" href="#scanning-data">Scanning Data</a>
       <a class="ld-toc__h3" href="#cloud-store-throttling">Cloud Store Throttling</a>
       <a class="ld-toc__h2" href="#fragment-sizing">Fragment Sizing</a>

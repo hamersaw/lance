@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/guide/distributed_indexing/">
+
 <link rel="icon" href="../../logo/logo.png">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../..">Home</a>
       <a class="ld-toptab" href="../../quickstart/">Getting Started</a>
-      <a class="ld-toptab active" href="../read_and_write/">User Guide</a>
+      <a class="ld-toptab active" href="../spark/">User Guide</a>
       <a class="ld-toptab" href="../../format/">Specification</a>
       <a class="ld-toptab" href="../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../integrations/">Integrations</a>
@@ -70,22 +71,220 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+          <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">User Guide</div>
+      
+    <a href="https://docs.lancedb.com/" target="_blank" rel="noopener">LanceDB <span class="ext">↗</span></a>
+  </div>
+        <div class="ld-sidenav__group">
+    <div class="ld-sidenav__label">Apache Spark</div>
+      
+    <a href="../spark/">Welcome</a>
+      
+    <a href="../spark/install/">Install</a>
+      
+    <a href="../spark/config/">Config</a>
+      
+    <a href="../spark/performance/">Performance</a>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DDL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/ddl/create-namespace/">CREATE NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/drop-namespace/">DROP NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/show-namespaces/">SHOW NAMESPACES</a>
+        
+    <a href="../spark/operations/ddl/describe-namespace/">DESCRIBE NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/create-table/">CREATE TABLE</a>
+        
+    <a href="../spark/operations/ddl/show-tables/">SHOW TABLES</a>
+        
+    <a href="../spark/operations/ddl/describe-table/">DESCRIBE TABLE</a>
+        
+    <a href="../spark/operations/ddl/alter-table/">ALTER TABLE</a>
+        
+    <a href="../spark/operations/ddl/set-unenforced-primary-key/">SET UNENFORCED PRIMARY KEY</a>
+        
+    <a href="../spark/operations/ddl/show-tblproperties/">SHOW TBLPROPERTIES</a>
+        
+    <a href="../spark/operations/ddl/drop-table/">DROP TABLE</a>
+        
+    <a href="../spark/operations/ddl/create-index/">CREATE INDEX</a>
+        
+    <a href="../spark/operations/ddl/drop-index/">DROP INDEX</a>
+        
+    <a href="../spark/operations/ddl/refresh-index/">REFRESH INDEX</a>
+        
+    <a href="../spark/operations/ddl/show-indexes/">SHOW INDEXES</a>
+        
+    <a href="../spark/operations/ddl/optimize-index/">OPTIMIZE INDEX</a>
+        
+    <a href="../spark/operations/ddl/create-branch/">CREATE BRANCH</a>
+        
+    <a href="../spark/operations/ddl/drop-branch/">DROP BRANCH</a>
+        
+    <a href="../spark/operations/ddl/show-branches/">SHOW BRANCHES</a>
+        
+    <a href="../spark/operations/ddl/create-tag/">CREATE TAG</a>
+        
+    <a href="../spark/operations/ddl/drop-tag/">DROP TAG</a>
+        
+    <a href="../spark/operations/ddl/show-tags/">SHOW TAGS</a>
+        
+    <a href="../spark/operations/ddl/optimize/">OPTIMIZE</a>
+        
+    <a href="../spark/operations/ddl/vacuum/">VACUUM</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DQL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/dql/select/">SELECT</a>
+        
+    <a href="../spark/operations/dql/fts/">Full-Text Search</a>
+        
+    <a href="../spark/operations/dql/vector-search/">VECTOR_SEARCH</a>
+        
+    <a href="../spark/operations/dql/search/">SEARCH</a>
+        
+    <a href="../spark/operations/dql/hybrid-search/">HYBRID_SEARCH</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DML</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/dml/insert-into/">INSERT INTO</a>
+        
+    <a href="../spark/operations/dml/insert-overwrite/">INSERT OVERWRITE</a>
+        
+    <a href="../spark/operations/dml/update/">UPDATE SET</a>
+        
+    <a href="../spark/operations/dml/delete/">DELETE FROM</a>
+        
+    <a href="../spark/operations/dml/add-columns/">ADD COLUMNS FROM</a>
+        
+    <a href="../spark/operations/dml/update-columns/">UPDATE COLUMNS FROM</a>
+      </div>
+    </details>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Vendors</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/vendors/databricks/">Databricks</a>
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
+    <div class="ld-sidenav__label">PyLance</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Core Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../read_and_write/">Read and Write</a>
+        
     <a href="../data_types/">Data Types</a>
-    <a href="../data_evolution/">Data Evolution</a>
+        
+    <a href="../row_ids/">Stable Row IDs and Lineage</a>
+        
     <a href="../blob/">Blob API</a>
+        
     <a href="../json/">JSON Support</a>
+        
+    <a href="../data_evolution/">Data Evolution</a>
+        
     <a href="../tags_and_branches/">Tags and Branches</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Indexing and Search</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../indexing/">Overview</a>
+        
+    <a href="../scalar_indexing/">Scalar Indexes</a>
+        
+    <a href="../full_text_search/">Full-Text Search</a>
+        
+    <a href="../vector_search/">Vector Search</a>
+        
+    <a href="../tokenizer/">Tokenizers</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Production and Maintenance</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../object_store/">Object Store Configuration</a>
-    <a href="../observability/">Observability</a>
-    <a href="../distributed_write/">Distributed Write</a>
-    <a class="active" href="./">Distributed Indexing</a>
-    <a href="../migration/">Migration Guide</a>
+        
     <a href="../performance/">Performance Guide</a>
-    <a href="../tokenizer/">Tokenizer</a>
+        
+    <a href="../observability/">Observability</a>
+        
+    <a href="../update_join/">Update Join Strategies</a>
+        
+    <a href="../compaction/">Compaction Algorithm</a>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub" open="open">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Advanced and Distributed</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../distributed_write/">Distributed Write</a>
+        
+    <a class="active" href="./">Distributed Indexing</a>
+        
     <a href="../arrays/">Extension Arrays</a>
+        
+    <a href="../migration/">Migration Guide</a>
+      </div>
+    </details>
   </div>
     </aside>
 
@@ -93,6 +292,8 @@
       <div class="ld-crumbs">
         <span>Docs</span>
         <span>/</span><span>User Guide</span>
+        <span>/</span><span>PyLance</span>
+        <span>/</span><span>Advanced and Distributed</span>
         <span>/</span><b>Distributed Indexing</b>
       </div>
 
@@ -206,11 +407,49 @@ bitmap, BTree, and zone map segments. Other scalar index families can still
 commit multiple compatible segments directly when their build path supports
 fragment-scoped segments, but cannot be merged into a larger physical segment
 until they add a merge implementation.</p>
+<h3 id="distributed-segment-merge">Distributed Segment Merge<a class="headerlink" href="#distributed-segment-merge" title="Permanent link">&para;</a></h3>
+<p>A coordinator can also drive the merge itself and hand independent work to
+workers. The plan pins the dataset version and the exact source segments, so a
+result built against that snapshot stays safe to publish later:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">plan</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">plan_index_segment_merge</span><span class="p">(</span><span class="s2">"vec_idx"</span><span class="p">,</span> <span class="n">segments_per_task</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>  <span class="c1"># driver</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">results</span> <span class="o">=</span> <span class="p">[</span><span class="n">dataset</span><span class="o">.</span><span class="n">execute_index_merge_task</span><span class="p">(</span><span class="n">plan</span><span class="p">,</span> <span class="n">task_id</span><span class="p">)</span>                <span class="c1"># executors</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>           <span class="k">for</span> <span class="n">task_id</span> <span class="ow">in</span> <span class="n">plan</span><span class="o">.</span><span class="n">task_ids</span><span class="p">]</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">dataset</span><span class="o">.</span><span class="n">commit_index_merge_results</span><span class="p">(</span><span class="n">plan</span><span class="p">,</span> <span class="n">results</span><span class="p">)</span>                         <span class="c1"># driver</span>
+</span></code></pre></div>
+<p>The plan carries the read version, the exact source UUID frontier, each
+source's base-aware location and fragment coverage, and a fingerprint of the
+index model. Workers reopen at the pinned version and revalidate every source
+before writing. The commit compare-and-swaps the exact source set, so an
+indexed-field <code>Update</code> or in-place <code>Merge</code> between plan and commit fails with a
+re-plan request instead of republishing stale entries. The same check runs
+again during commit conflict resolution.</p>
+<p>Worker reports are untrusted. Before replacing readable sources, the commit
+checks that every reported file matches the store listing, opens the segment
+through the production vector index reader on a fresh session, fences its
+durable metric/compression/graph model to the sources, and proves the output
+holds exactly the <code>(row id, payload)</code> pairs of its claimed sources. Payload
+digests are computed per IVF partition after restoring packed RaBitQ and
+transposed PQ codes to row-major, so a look-alike segment built from other
+vectors is rejected even when its rows and model match.</p>
+<p>The winning bytes are then copied into a directory named by a UUID the
+coordinator mints at commit time. Each copy is re-hashed against the bytes
+admission validated, and the manifest references only that coordinator-owned
+copy, so a worker cannot replace the checked files before publication. Attempts
+carry ids, so retries reconcile deterministically to the lowest attempt id;
+partial rounds can land in a later call. Losing outputs are not deleted and are
+reclaimed by <code>cleanup_old_versions</code>.</p>
+<p>Only vector indexes can be planned. Merged outputs are themselves mergeable, so
+a second round reduces K outputs to one; that final round reads and writes the
+whole index and is not itself distributed.</p>
 <h3 id="vector-model-scope">Vector Model Scope<a class="headerlink" href="#vector-model-scope" title="Permanent link">&para;</a></h3>
 <p>Distributed vector builds support two model scopes.</p>
 <p><strong>Shared model artifacts</strong>: the caller trains or provides IVF centroids once and
 passes the same artifacts to every worker. For IVF-PQ segments that should be
-physically mergeable, workers should also use the same PQ codebook. This makes
+physically mergeable, workers should also use the same PQ codebook. For IVF-RQ,
+they should use the same rotation model: pass one <code>rabitq_model</code> from
+<code>lance.lance.indices.build_rq_model</code> to every <code>create_index_uncommitted(...)</code>
+call (<code>RQBuildParams.Builder.setModel</code> in Java). Otherwise each IVF-RQ build
+draws its own random rotation, and merging the segments fails. This makes
 partition ids and quantizer state have the same meaning across segments.</p>
 <p><strong>Independent segment models</strong>: each worker trains the IVF/PQ model for its own
 <code>fragment_ids</code>. The resulting segments can be committed together as one logical
@@ -227,6 +466,11 @@ query path, independently trained committed segments can return valid results.
 For L2 and cosine IVF-PQ, each segment computes residuals against its own IVF
 centroid during both build and query, so distances remain estimates of the
 original query-to-vector metric.</p>
+<p>Each physical segment adds its own search work to every query, so many small
+segments are slower to query than one segment over the same rows. In a benchmark
+with 1M 128-dimensional vectors in 10 fragments (IVF-RQ, batched queries), 10
+unmerged segments took 2.2-2.7× as long to search as one index, and merging them
+brought search time back to within 2-11% of one index.</p>
 <p>Physical merge is a separate operation. It rewrites several segment artifacts
 into one artifact with one model metadata scope. Use shared compatible model
 artifacts for segments you plan to merge physically, or keep independently
@@ -282,9 +526,9 @@ letting Lance own the on-disk index format.</p>
           <div class="ld-pagenav__k">← Previous</div>
           <div class="ld-pagenav__t">Distributed Write</div>
         </a>
-        <a class="next" href="../migration/">
+        <a class="next" href="../arrays/">
           <div class="ld-pagenav__k">Next →</div>
-          <div class="ld-pagenav__t">Migration Guide</div>
+          <div class="ld-pagenav__t">Extension Arrays</div>
         </a>
       </div>
     </div>
@@ -298,6 +542,7 @@ letting Lance own the on-disk index format.</p>
       <a class="ld-toc__h3" href="#worker-build">Worker Build</a>
       <a class="ld-toc__h3" href="#worker-shuffle-memory">Worker Shuffle Memory</a>
       <a class="ld-toc__h3" href="#segment-merge">Segment Merge</a>
+      <a class="ld-toc__h3" href="#distributed-segment-merge">Distributed Segment Merge</a>
       <a class="ld-toc__h3" href="#vector-model-scope">Vector Model Scope</a>
       <a class="ld-toc__h2" href="#internal-finalize-model">Internal Finalize Model</a>
       <a class="ld-toc__h2" href="#segment-grouping">Segment Grouping</a>

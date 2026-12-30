@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/integrations/ray/distributed-indexing/">
+
 <link rel="icon" href="../../../logo/logo.png">
 <link rel="stylesheet" href="../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../..">Home</a>
       <a class="ld-toptab" href="../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../guide/spark/">User Guide</a>
       <a class="ld-toptab" href="../../../format/">Specification</a>
       <a class="ld-toptab" href="../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab active" href="../../">Integrations</a>
@@ -70,129 +71,265 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+          <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Integrations</div>
+      
     <a href="../../">Overview</a>
+      
     <a href="../../datafusion/">Apache DataFusion</a>
+      
     <a href="https://github.com/lance-format/pglance" target="_blank" rel="noopener">PostgreSQL <span class="ext">↗</span></a>
+      
     <a href="../../pytorch/">PyTorch</a>
+      
     <a href="../../tensorflow/">TensorFlow</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">DuckDB</div>
+      
     <a href="../../duckdb/">Overview</a>
+      
     <a href="../../duckdb/sql/">SQL Reference</a>
+      
     <a href="../../duckdb/rest/">REST Namespace</a>
+      
     <a href="../../duckdb/cloud/">Cloud Storage</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Huggingface</div>
+      
     <a href="../../huggingface/">Home</a>
+      
     <a href="../../huggingface/examples/">Examples</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Apache Spark</div>
-    <a href="../../spark/">Welcome</a>
-    <a href="../../spark/install/">Install</a>
-    <a href="../../spark/config/">Config</a>
-    <a href="../../spark/performance/">Performance</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">DDL</div>
-    <a href="../../spark/operations/ddl/create-namespace/">CREATE NAMESPACE</a>
-    <a href="../../spark/operations/ddl/drop-namespace/">DROP NAMESPACE</a>
-    <a href="../../spark/operations/ddl/show-namespaces/">SHOW NAMESPACES</a>
-    <a href="../../spark/operations/ddl/describe-namespace/">DESCRIBE NAMESPACE</a>
-    <a href="../../spark/operations/ddl/create-table/">CREATE TABLE</a>
-    <a href="../../spark/operations/ddl/show-tables/">SHOW TABLES</a>
-    <a href="../../spark/operations/ddl/describe-table/">DESCRIBE TABLE</a>
-    <a href="../../spark/operations/ddl/alter-table/">ALTER TABLE</a>
-    <a href="../../spark/operations/ddl/set-unenforced-primary-key/">SET UNENFORCED PRIMARY KEY</a>
-    <a href="../../spark/operations/ddl/show-tblproperties/">SHOW TBLPROPERTIES</a>
-    <a href="../../spark/operations/ddl/drop-table/">DROP TABLE</a>
-    <a href="../../spark/operations/ddl/create-index/">CREATE INDEX</a>
-    <a href="../../spark/operations/ddl/drop-index/">DROP INDEX</a>
-    <a href="../../spark/operations/ddl/refresh-index/">REFRESH INDEX</a>
-    <a href="../../spark/operations/ddl/show-indexes/">SHOW INDEXES</a>
-    <a href="../../spark/operations/ddl/optimize-index/">OPTIMIZE INDEX</a>
-    <a href="../../spark/operations/ddl/create-branch/">CREATE BRANCH</a>
-    <a href="../../spark/operations/ddl/drop-branch/">DROP BRANCH</a>
-    <a href="../../spark/operations/ddl/show-branches/">SHOW BRANCHES</a>
-    <a href="../../spark/operations/ddl/create-tag/">CREATE TAG</a>
-    <a href="../../spark/operations/ddl/drop-tag/">DROP TAG</a>
-    <a href="../../spark/operations/ddl/show-tags/">SHOW TAGS</a>
-    <a href="../../spark/operations/ddl/optimize/">OPTIMIZE</a>
-    <a href="../../spark/operations/ddl/vacuum/">VACUUM</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">DQL</div>
-    <a href="../../spark/operations/dql/select/">SELECT</a>
-    <a href="../../spark/operations/dql/fts/">Full-Text Search</a>
-    <a href="../../spark/operations/dql/vector-search/">VECTOR_SEARCH</a>
-    <a href="../../spark/operations/dql/search/">SEARCH</a>
-    <a href="../../spark/operations/dql/hybrid-search/">HYBRID_SEARCH</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">DML</div>
-    <a href="../../spark/operations/dml/insert-into/">INSERT INTO</a>
-    <a href="../../spark/operations/dml/insert-overwrite/">INSERT OVERWRITE</a>
-    <a href="../../spark/operations/dml/update/">UPDATE SET</a>
-    <a href="../../spark/operations/dml/delete/">DELETE FROM</a>
-    <a href="../../spark/operations/dml/add-columns/">ADD COLUMNS FROM</a>
-    <a href="../../spark/operations/dml/update-columns/">UPDATE COLUMNS FROM</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Vendors</div>
-    <a href="../../spark/vendors/databricks/">Databricks</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Ray</div>
+      
     <a href="../">Welcome</a>
+      
     <a href="../read/">Read</a>
+      
     <a href="../write/">Write</a>
+      
     <a class="active" href="./">Index</a>
+      
     <a href="../compaction/">Compaction</a>
+      
     <a href="../data-evolution/">Data Evolution</a>
+      
     <a href="../examples/">Examples</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Trino</div>
+      
     <a href="../../trino/">Welcome</a>
+      
     <a href="../../trino/install/">Install</a>
+      
     <a href="../../trino/config/">Config</a>
+      
     <a href="../../trino/performance/">Performance</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Operations</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../trino/operations/data-types/">Data Types</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">DDL</div>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DDL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../trino/operations/ddl/show-schemas/">SHOW SCHEMAS</a>
+        
     <a href="../../trino/operations/ddl/create-schema/">CREATE SCHEMA</a>
+        
     <a href="../../trino/operations/ddl/drop-schema/">DROP SCHEMA</a>
+        
     <a href="../../trino/operations/ddl/show-tables/">SHOW TABLES</a>
+        
     <a href="../../trino/operations/ddl/describe-table/">DESCRIBE</a>
+        
     <a href="../../trino/operations/ddl/create-table/">CREATE TABLE / REPLACE TABLE</a>
+        
+    <a href="../../trino/operations/ddl/alter-table/">ALTER TABLE</a>
+        
     <a href="../../trino/operations/ddl/drop-table/">DROP TABLE</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">DML</div>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DML</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../trino/operations/dml/insert/">INSERT</a>
+        
     <a href="../../trino/operations/dml/update/">UPDATE</a>
+        
     <a href="../../trino/operations/dml/delete/">DELETE</a>
+        
     <a href="../../trino/operations/dml/merge/">MERGE</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">DQL</div>
+        
+    <a href="../../trino/operations/dml/truncate/">TRUNCATE TABLE</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DQL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../trino/operations/dql/select/">SELECT</a>
-  </div><div class="ld-sidenav__group">
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Procedures</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../../trino/operations/procedures/vacuum/">VACUUM</a>
+      </div>
+    </details>
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Lance Context</div>
+      
     <a href="../../context/">Home</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Guide</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Guide</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../context/guide/quickstart/">Quickstart</a>
+        
     <a href="../../context/guide/rollouts/">Rollouts (RolloutDB)</a>
+        
     <a href="../../context/guide/storage/">Storage backends</a>
+        
+    <a href="../../context/guide/sql/">SQL queries</a>
+        
+    <a href="../../context/guide/sql-tpch/">TPC-H benchmark</a>
+        
     <a href="../../context/guide/development/">Development</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Specs</div>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Specs</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../context/specs/rollout-schema-design/">Rollout schema</a>
+        
     <a href="../../context/specs/rollout-deployment/">Rollout deployment</a>
+        
     <a href="../../context/specs/rollout-blob-streaming/">Blob streaming</a>
+        
     <a href="../../context/specs/datagen-checkpoint-schema/">Datagen checkpoints</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Design</div>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Design</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../../context/design/partitioned-namespace/">Partitioned namespace</a>
+        
     <a href="../../context/design/auto-dream/">Auto-dream</a>
+        
     <a href="../../context/design/using-datagen-store/">Using the datagen store</a>
+        
+    <a href="../../context/design/sql-owner-recovery/">SQL query owner recovery</a>
+        
+    <a href="../../context/design/sql-stage-cache/">SQL stage cache</a>
+        
+    <a href="../../context/design/sql-result-spool/">SQL result spool</a>
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
+    <div class="ld-sidenav__label">Apache Flink</div>
+      
+    <a href="../../flink/">Welcome</a>
+      
+    <a href="../../flink/install/">Install</a>
+      
+    <a href="../../flink/config/">Config</a>
+      
+    <a href="../../flink/performance/">Performance</a>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DDL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../../flink/operations/ddl/create-catalog/">CREATE CATALOG</a>
+        
+    <a href="../../flink/operations/ddl/create-table/">CREATE TABLE</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DQL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../../flink/operations/dql/select/">SELECT</a>
+        
+    <a href="../../flink/operations/dql/vector-search/">Vector Search</a>
+        
+    <a href="../../flink/operations/dql/time-travel/">Time Travel</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DML</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../../flink/operations/dml/insert-into/">INSERT INTO</a>
+      </div>
+    </details>
+      </div>
+    </details>
   </div>
     </aside>
 
@@ -375,15 +512,18 @@
 </span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">namespace_properties</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">table_id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="n">ray_remote_args</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="n">metric</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"l2"</span><span class="p">,</span>
-</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="n">num_partitions</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="n">num_sub_vectors</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="n">sample_rate</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span><span class="p">,</span>
-</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="n">ivf_centroids</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="s2">"pyarrow.Array"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="n">pq_codebook</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="s2">"pyarrow.Array"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="n">rabitq_model</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"lance.LanceDataset"</span><span class="p">:</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="n">max_task_retries</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="n">training_ray_remote_args</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="n">accelerator</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="n">metric</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"l2"</span><span class="p">,</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="n">num_partitions</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="n">num_sub_vectors</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="n">sample_rate</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span><span class="p">,</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="n">ivf_centroids</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="s2">"pyarrow.Array"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    <span class="n">pq_codebook</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="s2">"pyarrow.Array"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    <span class="n">rabitq_model</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"lance.LanceDataset"</span><span class="p">:</span>
 </span></code></pre></div>
 <h4 id="parameters_1">Parameters<a class="headerlink" href="#parameters_1" title="Permanent link">&para;</a></h4>
 <table>
@@ -458,7 +598,22 @@
 <tr>
 <td><code>ray_remote_args</code></td>
 <td><code>Dict[str, Any]</code>, optional</td>
-<td>Ray task options (e.g., <code>num_cpus</code>, <code>resources</code>). <code>num_cpus</code> also sizes Lance's compute thread pool on each worker (<code>LANCE_CPU_THREADS</code>), so several workers can share a node without oversubscribing it</td>
+<td>Ray actor options for the workers (e.g., <code>num_cpus</code>, <code>resources</code>). <code>num_cpus</code> also sizes Lance's compute thread pool on each worker (<code>LANCE_CPU_THREADS</code>), so several workers can share a node without oversubscribing it. Add <code>max_restarts</code> so a worker whose process crashes is restarted instead of dropped</td>
+</tr>
+<tr>
+<td><code>max_task_retries</code></td>
+<td><code>int</code>, optional</td>
+<td>How many times a failed fragment batch is resubmitted to another idle worker before the build fails, default is 0. Batches are retried as soon as they fail</td>
+</tr>
+<tr>
+<td><code>training_ray_remote_args</code></td>
+<td><code>Dict[str, Any]</code>, optional</td>
+<td>When set, Phase 1 (IVF/PQ training and the RaBitQ model) runs as a Ray task with these options instead of on the driver, e.g. <code>{"num_cpus": 16, "memory": 64 * 2**30}</code> to keep a small head node out of k-means, or <code>{"num_gpus": 1}</code> with <code>accelerator="cuda"</code> to train on a GPU node. The dataset is handed to the task pinned to the version the build was planned on</td>
+</tr>
+<tr>
+<td><code>accelerator</code></td>
+<td><code>str</code> or <code>torch.Device</code>, optional</td>
+<td>Accelerator for Phase 1 IVF centroid training, e.g. <code>"cuda"</code> or <code>"mps"</code>. Not forwarded to fragment workers, whose builds run on CPU</td>
 </tr>
 <tr>
 <td><code>metric</code></td>
@@ -935,6 +1090,7 @@ are rejected by the fallback instead of silently producing a distance.</p>
 <li>For very large datasets, use Ray worker nodes with sufficient CPU and memory. Increasing <code>num_workers</code> can improve index build speed when there are enough segment batches to process, but requires more cluster resources.</li>
 <li><code>num_segments</code> determines the number of index segments. More segments can slow FTS queries because more index segments need to be loaded during search.</li>
 <li><code>num_segments</code> is capped at the number of fragments, and <code>num_workers</code> is capped at the number of non-empty segment batches.</li>
+<li>Index segments cover contiguous ranges in dataset fragment-ID order. Row counts are balanced within this constraint by minimizing the largest segment's row count. If that initial layout has fewer segments than requested, the heaviest multi-fragment segment is split near its row-count midpoint, avoiding avoidable singleton tail segments. This preserves opportunities to compact adjacent small fragments within each segment; compaction still cannot cross different index-coverage boundaries. Equivalent index builds with the same selected fragments, row counts, and segment count use the same boundaries.</li>
 </ul>
 <h3 id="important-notes">Important Notes<a class="headerlink" href="#important-notes" title="Permanent link">&para;</a></h3>
 <ul>

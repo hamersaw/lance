@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/community/project-specific/lance/docs/">
+
 <link rel="icon" href="../../../../logo/logo.png">
 <link rel="stylesheet" href="../../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../../..">Home</a>
       <a class="ld-toptab" href="../../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../../guide/spark/">User Guide</a>
       <a class="ld-toptab" href="../../../../format/">Specification</a>
       <a class="ld-toptab" href="../../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../../../integrations/">Integrations</a>
@@ -70,30 +71,64 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+    <a class="ld-sidenav__feature" href="../../../contributors/">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="16" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/><circle cx="9.5" cy="11" r="2.2"/><path d="M6.5 17.5c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4"/></svg>
+    <span>Contributor Roster</span>
+    <span class="ld-sidenav__feature-arrow" aria-hidden="true">→</span>
+  </a>
+          <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Community</div>
+      
     <a href="../../../">Lance Community Governance</a>
+      
     <a href="../../../maintainers/">Maintainers</a>
+      
     <a href="../../../pmc/">PMC</a>
+      
     <a href="../../../communication/">Communication</a>
+      
     <a href="../../../voting/">Voting</a>
+      
     <a href="../../../contributing/">Contributing</a>
+      
     <a href="../../../release/">Release</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Project Specific Guidelines</div>
+      
     <a href="../../">Project Specific Guidelines</a>
-    <a href="../../namespace/">Lance Namespace</a>
-    <a href="../../namespace-impls/">Lance Namespace Impls</a>
-    <a href="../../ray/">Lance Ray</a>
-    <a href="../../spark/">Lance Spark</a>
-    <a href="../../trino/">Lance Trino</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Lance</div>
+      
+    <details class="ld-sidenav__sub" open="open">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Lance</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../general/">General</a>
+        
     <a href="../release/">Release</a>
+        
     <a href="../rust/">Rust</a>
+        
     <a href="../python/">Python</a>
+        
+    <a href="../java/">Java</a>
+        
     <a class="active" href="./">Docs</a>
+      </div>
+    </details>
+      
+    <a href="../../namespace/">Lance Namespace</a>
+      
+    <a href="../../namespace-impls/">Lance Namespace Impls</a>
+      
+    <a href="../../ray/">Lance Ray</a>
+      
+    <a href="../../spark/">Lance Spark</a>
+      
+    <a href="../../trino/">Lance Trino</a>
   </div>
     </aside>
 
@@ -108,15 +143,17 @@
 
       <article class="ld-article">
         <h2 id="contributing-to-documentation">Contributing to Documentation<a class="headerlink" href="#contributing-to-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="main-website">Main website<a class="headerlink" href="#main-website" title="Permanent link">&para;</a></h3>
-<p>The main documentation website is built using <a href="https://squidfunk.github.io/mkdocs-material/">mkdocs-material</a>.
-To build the docs, first install requirements:</p>
+<h3 id="main-website">Main Website<a class="headerlink" href="#main-website" title="Permanent link">&para;</a></h3>
+<p>The main documentation website is built with <a href="https://www.mkdocs.org/">MkDocs</a> using a custom theme in <code>docs/theme/</code> and managed with <a href="https://docs.astral.sh/uv/">uv</a>.</p>
+<p>To build and serve the documentation locally:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>docs
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uv<span class="w"> </span>sync<span class="w"> </span>--dev
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>make<span class="w"> </span>serve
 </span></code></pre></div>
-<p>Then build and start the docs server:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </span>serve
+<p>The documentation server will be available at <code>http://localhost:8000</code>. To build the static site into <code>docs/site/</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>docs
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>make<span class="w"> </span>build
 </span></code></pre></div>
+<p>Both <code>make serve</code> and <code>make build</code> run <code>./make-full-website.sh</code> first. When sibling checkouts of external subprojects (such as <code>lance-namespace</code>, <code>lance-spark</code>, <code>lance-ray</code>, <code>lance-duckdb</code>, <code>lance-trino</code>, <code>lance-huggingface</code>, <code>lance-context</code>, or <code>lance-flink</code>) are available under <code>$HOME/oss/</code> or configured via <code>LANCE_*_REPO</code> environment variables, their documentation is assembled into the site; otherwise placeholder pages are used so the local site remains buildable. Run <code>./make-full-website.sh --help</code> for the full list of repository environment variables, and <code>./clean-full-website.sh</code> to reset generated multi-repo content.</p>
 <h3 id="python-generated-doc">Python Generated Doc<a class="headerlink" href="#python-generated-doc" title="Permanent link">&para;</a></h3>
 <p>Python code documentation is built using Sphinx in <a href="https://github.com/lance-format/lance-python-doc">lance-python-doc</a>,
 and published through <a href="https://lance-format.github.io/lance-python-doc/">Github Pages</a> in ReadTheDocs style.</p>
@@ -129,9 +166,9 @@ You can find the doc page for the specific project at <a href="https://javadoc.i
       </article>
 
       <div class="ld-pagenav">
-        <a href="../python/">
+        <a href="../java/">
           <div class="ld-pagenav__k">← Previous</div>
-          <div class="ld-pagenav__t">Python</div>
+          <div class="ld-pagenav__t">Java</div>
         </a>
         <a class="next" href="../../namespace/">
           <div class="ld-pagenav__k">Next →</div>
@@ -142,7 +179,7 @@ You can find the doc page for the specific project at <a href="https://javadoc.i
 
     <aside class="ld-toc" aria-label="On this page">
       <div class="ld-toc__label">On this page</div>
-      <a class="ld-toc__h2" href="#main-website">Main website</a>
+      <a class="ld-toc__h2" href="#main-website">Main Website</a>
       <a class="ld-toc__h2" href="#python-generated-doc">Python Generated Doc</a>
       <a class="ld-toc__h2" href="#rust-generated-doc">Rust Generated Doc</a>
       <a class="ld-toc__h2" href="#java-generated-doc">Java Generated Doc</a>

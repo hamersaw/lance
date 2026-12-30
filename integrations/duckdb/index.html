@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/integrations/duckdb/">
+
 <link rel="icon" href="../../logo/logo.png">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../..">Home</a>
       <a class="ld-toptab" href="../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../guide/spark/">User Guide</a>
       <a class="ld-toptab" href="../../format/">Specification</a>
       <a class="ld-toptab" href="../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab active" href="../">Integrations</a>
@@ -70,129 +71,265 @@
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
-        <div class="ld-sidenav__group">
+        
+          <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Integrations</div>
+      
     <a href="../">Overview</a>
+      
     <a href="../datafusion/">Apache DataFusion</a>
+      
     <a href="https://github.com/lance-format/pglance" target="_blank" rel="noopener">PostgreSQL <span class="ext">↗</span></a>
+      
     <a href="../pytorch/">PyTorch</a>
+      
     <a href="../tensorflow/">TensorFlow</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">DuckDB</div>
+      
     <a class="active" href="./">Overview</a>
+      
     <a href="sql/">SQL Reference</a>
+      
     <a href="rest/">REST Namespace</a>
+      
     <a href="cloud/">Cloud Storage</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Huggingface</div>
+      
     <a href="../huggingface/">Home</a>
+      
     <a href="../huggingface/examples/">Examples</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Apache Spark</div>
-    <a href="../spark/">Welcome</a>
-    <a href="../spark/install/">Install</a>
-    <a href="../spark/config/">Config</a>
-    <a href="../spark/performance/">Performance</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">DDL</div>
-    <a href="../spark/operations/ddl/create-namespace/">CREATE NAMESPACE</a>
-    <a href="../spark/operations/ddl/drop-namespace/">DROP NAMESPACE</a>
-    <a href="../spark/operations/ddl/show-namespaces/">SHOW NAMESPACES</a>
-    <a href="../spark/operations/ddl/describe-namespace/">DESCRIBE NAMESPACE</a>
-    <a href="../spark/operations/ddl/create-table/">CREATE TABLE</a>
-    <a href="../spark/operations/ddl/show-tables/">SHOW TABLES</a>
-    <a href="../spark/operations/ddl/describe-table/">DESCRIBE TABLE</a>
-    <a href="../spark/operations/ddl/alter-table/">ALTER TABLE</a>
-    <a href="../spark/operations/ddl/set-unenforced-primary-key/">SET UNENFORCED PRIMARY KEY</a>
-    <a href="../spark/operations/ddl/show-tblproperties/">SHOW TBLPROPERTIES</a>
-    <a href="../spark/operations/ddl/drop-table/">DROP TABLE</a>
-    <a href="../spark/operations/ddl/create-index/">CREATE INDEX</a>
-    <a href="../spark/operations/ddl/drop-index/">DROP INDEX</a>
-    <a href="../spark/operations/ddl/refresh-index/">REFRESH INDEX</a>
-    <a href="../spark/operations/ddl/show-indexes/">SHOW INDEXES</a>
-    <a href="../spark/operations/ddl/optimize-index/">OPTIMIZE INDEX</a>
-    <a href="../spark/operations/ddl/create-branch/">CREATE BRANCH</a>
-    <a href="../spark/operations/ddl/drop-branch/">DROP BRANCH</a>
-    <a href="../spark/operations/ddl/show-branches/">SHOW BRANCHES</a>
-    <a href="../spark/operations/ddl/create-tag/">CREATE TAG</a>
-    <a href="../spark/operations/ddl/drop-tag/">DROP TAG</a>
-    <a href="../spark/operations/ddl/show-tags/">SHOW TAGS</a>
-    <a href="../spark/operations/ddl/optimize/">OPTIMIZE</a>
-    <a href="../spark/operations/ddl/vacuum/">VACUUM</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">DQL</div>
-    <a href="../spark/operations/dql/select/">SELECT</a>
-    <a href="../spark/operations/dql/fts/">Full-Text Search</a>
-    <a href="../spark/operations/dql/vector-search/">VECTOR_SEARCH</a>
-    <a href="../spark/operations/dql/search/">SEARCH</a>
-    <a href="../spark/operations/dql/hybrid-search/">HYBRID_SEARCH</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">DML</div>
-    <a href="../spark/operations/dml/insert-into/">INSERT INTO</a>
-    <a href="../spark/operations/dml/insert-overwrite/">INSERT OVERWRITE</a>
-    <a href="../spark/operations/dml/update/">UPDATE SET</a>
-    <a href="../spark/operations/dml/delete/">DELETE FROM</a>
-    <a href="../spark/operations/dml/add-columns/">ADD COLUMNS FROM</a>
-    <a href="../spark/operations/dml/update-columns/">UPDATE COLUMNS FROM</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Vendors</div>
-    <a href="../spark/vendors/databricks/">Databricks</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Ray</div>
+      
     <a href="../ray/">Welcome</a>
+      
     <a href="../ray/read/">Read</a>
+      
     <a href="../ray/write/">Write</a>
+      
     <a href="../ray/distributed-indexing/">Index</a>
+      
     <a href="../ray/compaction/">Compaction</a>
+      
     <a href="../ray/data-evolution/">Data Evolution</a>
+      
     <a href="../ray/examples/">Examples</a>
-  </div><div class="ld-sidenav__group">
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Trino</div>
+      
     <a href="../trino/">Welcome</a>
+      
     <a href="../trino/install/">Install</a>
+      
     <a href="../trino/config/">Config</a>
+      
     <a href="../trino/performance/">Performance</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Operations</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../trino/operations/data-types/">Data Types</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">DDL</div>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DDL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../trino/operations/ddl/show-schemas/">SHOW SCHEMAS</a>
+        
     <a href="../trino/operations/ddl/create-schema/">CREATE SCHEMA</a>
+        
     <a href="../trino/operations/ddl/drop-schema/">DROP SCHEMA</a>
+        
     <a href="../trino/operations/ddl/show-tables/">SHOW TABLES</a>
+        
     <a href="../trino/operations/ddl/describe-table/">DESCRIBE</a>
+        
     <a href="../trino/operations/ddl/create-table/">CREATE TABLE / REPLACE TABLE</a>
+        
+    <a href="../trino/operations/ddl/alter-table/">ALTER TABLE</a>
+        
     <a href="../trino/operations/ddl/drop-table/">DROP TABLE</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">DML</div>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DML</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../trino/operations/dml/insert/">INSERT</a>
+        
     <a href="../trino/operations/dml/update/">UPDATE</a>
+        
     <a href="../trino/operations/dml/delete/">DELETE</a>
+        
     <a href="../trino/operations/dml/merge/">MERGE</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">DQL</div>
+        
+    <a href="../trino/operations/dml/truncate/">TRUNCATE TABLE</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DQL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../trino/operations/dql/select/">SELECT</a>
-  </div><div class="ld-sidenav__group">
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Procedures</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../trino/operations/procedures/vacuum/">VACUUM</a>
+      </div>
+    </details>
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Lance Context</div>
+      
     <a href="../context/">Home</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Guide</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Guide</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../context/guide/quickstart/">Quickstart</a>
+        
     <a href="../context/guide/rollouts/">Rollouts (RolloutDB)</a>
+        
     <a href="../context/guide/storage/">Storage backends</a>
+        
+    <a href="../context/guide/sql/">SQL queries</a>
+        
+    <a href="../context/guide/sql-tpch/">TPC-H benchmark</a>
+        
     <a href="../context/guide/development/">Development</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Specs</div>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Specs</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../context/specs/rollout-schema-design/">Rollout schema</a>
+        
     <a href="../context/specs/rollout-deployment/">Rollout deployment</a>
+        
     <a href="../context/specs/rollout-blob-streaming/">Blob streaming</a>
+        
     <a href="../context/specs/datagen-checkpoint-schema/">Datagen checkpoints</a>
-  </div><div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Design</div>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Design</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../context/design/partitioned-namespace/">Partitioned namespace</a>
+        
     <a href="../context/design/auto-dream/">Auto-dream</a>
+        
     <a href="../context/design/using-datagen-store/">Using the datagen store</a>
+        
+    <a href="../context/design/sql-owner-recovery/">SQL query owner recovery</a>
+        
+    <a href="../context/design/sql-stage-cache/">SQL stage cache</a>
+        
+    <a href="../context/design/sql-result-spool/">SQL result spool</a>
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
+    <div class="ld-sidenav__label">Apache Flink</div>
+      
+    <a href="../flink/">Welcome</a>
+      
+    <a href="../flink/install/">Install</a>
+      
+    <a href="../flink/config/">Config</a>
+      
+    <a href="../flink/performance/">Performance</a>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DDL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../flink/operations/ddl/create-catalog/">CREATE CATALOG</a>
+        
+    <a href="../flink/operations/ddl/create-table/">CREATE TABLE</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DQL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../flink/operations/dql/select/">SELECT</a>
+        
+    <a href="../flink/operations/dql/vector-search/">Vector Search</a>
+        
+    <a href="../flink/operations/dql/time-travel/">Time Travel</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DML</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../flink/operations/dml/insert-into/">INSERT INTO</a>
+      </div>
+    </details>
+      </div>
+    </details>
   </div>
     </aside>
 
@@ -207,16 +344,20 @@
       <article class="ld-article">
         <h1 id="lance-extension">Lance Extension<a class="headerlink" href="#lance-extension" title="Permanent link">&para;</a></h1>
 <p>The Lance extension provides support for managing Lance tables and querying them in SQL, via DuckDB.</p>
+<p>Lance is a DuckDB core extension with no independent lance-duckdb version
+number. Releases follow DuckDB, and binaries target the corresponding DuckDB
+build and platform. See the <a href="duckdb-compatibility.md">version and release policy</a>.</p>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
 <p>To install and load the extension, run these commands in your DuckDB CLI:</p>
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">INSTALL</span><span class="w"> </span><span class="n">lance</span><span class="p">;</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">LOAD</span><span class="w"> </span><span class="n">lance</span><span class="p">;</span>
 </span></code></pre></div>
-<blockquote>
-<p>If you already have a version of the extension installed locally, run the following command to update it to the latest version:</p>
-</blockquote>
+<p>To refresh installed extensions from their repositories for your current DuckDB
+build, run:</p>
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">EXTENSIONS</span><span class="p">;</span>
 </span></code></pre></div>
+<p>This does not upgrade DuckDB or select an independent lance-duckdb release.
+Availability depends on DuckDB publishing a compatible Lance artifact.</p>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
 <p>All examples below reuse a small dataset with three rows (duck, horse, dragon)
 and a <code>vector</code> column with representative values. In the real world, you'd have
@@ -227,9 +368,9 @@ a high-dimensional array generated by an embedding model, and a much larger Lanc
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="k">VALUES</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">      </span><span class="p">(</span><span class="s1">'duck'</span><span class="p">,</span><span class="w"> </span><span class="s1">'quack'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[]),</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="p">(</span><span class="s1">'horse'</span><span class="p">,</span><span class="w"> </span><span class="s1">'neigh'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">5</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[]),</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="p">(</span><span class="s1">'dragon'</span><span class="p">,</span><span class="w"> </span><span class="s1">'roar'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[])</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">      </span><span class="p">(</span><span class="s1">'duck'</span><span class="p">,</span><span class="w"> </span><span class="s1">'quack'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[</span><span class="mi">3</span><span class="p">]),</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="p">(</span><span class="s1">'horse'</span><span class="p">,</span><span class="w"> </span><span class="s1">'neigh'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">5</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[</span><span class="mi">3</span><span class="p">]),</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="p">(</span><span class="s1">'dragon'</span><span class="p">,</span><span class="w"> </span><span class="s1">'roar'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="n">animal</span><span class="p">,</span><span class="w"> </span><span class="n">noise</span><span class="p">,</span><span class="w"> </span><span class="n">vector</span><span class="p">)</span>
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">)</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'./lance_duck.lance'</span><span class="w"> </span><span class="p">(</span><span class="n">FORMAT</span><span class="w"> </span><span class="n">lance</span><span class="p">,</span><span class="w"> </span><span class="k">mode</span><span class="w"> </span><span class="s1">'overwrite'</span><span class="p">);</span>
 </span></code></pre></div>
@@ -242,7 +383,7 @@ a high-dimensional array generated by an embedding model, and a much larger Lanc
 <p>This returns:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>┌─────────┬─────────┬─────────────────┐
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>│ animal  │  noise  │     vector      │
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>│ varchar │ varchar │     float[]     │
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>│ varchar │ varchar │     float[3]    │
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>├─────────┼─────────┼─────────────────┤
 </span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>│ duck    │ quack   │ [0.9, 0.7, 0.1] │
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>│ horse   │ neigh   │ [0.3, 0.1, 0.5] │
@@ -264,23 +405,20 @@ To access object store URIs (such as <code>s3://...</code>), configure a <code>T
 </span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">  </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
 </span></code></pre></div>
 <h3 id="vector-search">Vector search<a class="headerlink" href="#vector-search" title="Permanent link">&para;</a></h3>
+<p>The examples use fixed-size <code>FLOAT[3]</code> vectors. Search scores below are rounded.</p>
 <p>The extension lets you run fast vector search on the Lance table. This returns the <code>_distance</code> (smaller is closer, so sort in ascending order for nearest neighbors). The example vector here is similar to the query "duck".</p>
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">animal</span><span class="p">,</span><span class="w"> </span><span class="n">noise</span><span class="p">,</span><span class="w"> </span><span class="n">vector</span><span class="p">,</span><span class="w"> </span><span class="n">_distance</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">lance_vector_search</span><span class="p">(</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="s1">'./lance_duck.lance'</span><span class="p">,</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="s1">'vector'</span><span class="p">,</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">2</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[],</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">2</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="n">prefilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">  </span><span class="p">)</span>
 </span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">  </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">_distance</span><span class="w"> </span><span class="k">ASC</span><span class="p">;</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>┌─────────┬─────────┬─────────────────┐
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>│ animal  │  noise  │     vector      │
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>│ varchar │ varchar │     float[]     │
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>├─────────┼─────────┼─────────────────┤
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>│ duck    │ quack   │ [0.9, 0.7, 0.1] │
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>└─────────┴─────────┴─────────────────┘
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>animal  noise  vector           _distance
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>duck    quack  [0.9, 0.7, 0.1]  0.02
 </span></code></pre></div>
 <p>From a performance standpoint, the extension pushes down projections, filters and more to the Lance level where possible. This ensures that you get all the performance benefits of using Lance as the vector store.</p>
 <h3 id="full-text-search">Full-text search<a class="headerlink" href="#full-text-search" title="Permanent link">&para;</a></h3>
@@ -296,12 +434,8 @@ is sorted in descending order to get the most relevant results.</p>
 </span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">  </span><span class="p">)</span>
 </span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">  </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">_score</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>┌─────────┬─────────┬─────────────────┐
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>│ animal  │  noise  │     vector      │
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>│ varchar │ varchar │     float[]     │
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>├─────────┼─────────┼─────────────────┤
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>│ dragon  │ roar    │ [0.5, 0.2, 0.7] │
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>└─────────┴─────────┴─────────────────┘
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>animal  noise  vector           _score
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>dragon  roar   [0.5, 0.2, 0.7]  0.9808292
 </span></code></pre></div>
 <p>Just like in the case with vector search, the search operations are happening at the Lance level, although the instructions came in from DuckDB via SQL.</p>
 <h3 id="hybrid-search">Hybrid search<a class="headerlink" href="#hybrid-search" title="Permanent link">&para;</a></h3>
@@ -311,7 +445,7 @@ to <code>_distance</code> / <code>_score</code>. To get the most relevant result
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">lance_hybrid_search</span><span class="p">(</span>
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="s1">'./lance_duck.lance'</span><span class="p">,</span>
 </span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="s1">'vector'</span><span class="p">,</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">2</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[],</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">2</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
 </span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="s1">'animal'</span><span class="p">,</span>
 </span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span><span class="s1">'the duck surprised the dragon'</span><span class="p">,</span>
 </span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
@@ -321,13 +455,9 @@ to <code>_distance</code> / <code>_score</code>. To get the most relevant result
 </span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">  </span><span class="p">)</span>
 </span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">  </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">_hybrid_score</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>┌─────────┬─────────┬─────────────────┐
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>│ animal  │  noise  │     vector      │
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>│ varchar │ varchar │     float[]     │
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>├─────────┼─────────┼─────────────────┤
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>│ duck    │ quack   │ [0.9, 0.7, 0.1] │
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>│ dragon  │ roar    │ [0.5, 0.2, 0.7] │
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>└─────────┴─────────┴─────────────────┘
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>animal  noise  vector           _hybrid_score  _distance  _score
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>duck    quack  [0.9, 0.7, 0.1]  0.75           0.02       0.9808292
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>dragon  roar   [0.5, 0.2, 0.7]  0.33088228     0.59       0.9808292
 </span></code></pre></div>
 <h3 id="organize-tables-via-lance-namespaces">Organize tables via Lance namespaces<a class="headerlink" href="#organize-tables-via-lance-namespaces" title="Permanent link">&para;</a></h3>
 <p>A <a href="https://lance.org/format/namespace/">namespace</a> is an open specification that describes access to and operations on a collection of Lance tables.
@@ -340,9 +470,9 @@ using <code>CREATE TABLE</code> or <code>CREATE TABLE AS SELECT</code>. The data
 </span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
 </span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">    </span><span class="k">VALUES</span>
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">      </span><span class="p">(</span><span class="s1">'duck'</span><span class="p">,</span><span class="w"> </span><span class="s1">'quack'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[]),</span>
-</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">      </span><span class="p">(</span><span class="s1">'horse'</span><span class="p">,</span><span class="w"> </span><span class="s1">'neigh'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">5</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[]),</span>
-</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">      </span><span class="p">(</span><span class="s1">'dragon'</span><span class="p">,</span><span class="w"> </span><span class="s1">'roar'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[])</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">      </span><span class="p">(</span><span class="s1">'duck'</span><span class="p">,</span><span class="w"> </span><span class="s1">'quack'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[</span><span class="mi">3</span><span class="p">]),</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">      </span><span class="p">(</span><span class="s1">'horse'</span><span class="p">,</span><span class="w"> </span><span class="s1">'neigh'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">5</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[</span><span class="mi">3</span><span class="p">]),</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">      </span><span class="p">(</span><span class="s1">'dragon'</span><span class="p">,</span><span class="w"> </span><span class="s1">'roar'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">.</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="p">]::</span><span class="nb">FLOAT</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
 </span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">  </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="n">animal</span><span class="p">,</span><span class="w"> </span><span class="n">noise</span><span class="p">,</span><span class="w"> </span><span class="n">vector</span><span class="p">);</span>
 </span></code></pre></div>
 <p>You can then query the namespace as follows:</p>
